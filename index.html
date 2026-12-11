@@ -735,15 +735,43 @@
             });
         }
 
-        function initSupabase() {
-            const raw = localStorage.getItem(STORAGE_KEY_PORTAL_SB);
-            if (!raw) return;
+        async function initSupabase() {
             try {
-                const { url, key } = JSON.parse(raw);
-                if (url && key && window.supabase) {
-                    supabaseClient = window.supabase.createClient(url, key);
+                const response = await fetch('/api/config', { cache: 'no-store' });
+                if (!response.ok) return;
+                const config = await response.json();
+                if (config.supabaseUrl && config.supabasePublishableKey && window.supabase) {
+                    supabaseClient = window.supabase.createClient(config.supabaseUrl, config.supabasePublishableKey);
+                    await loadPublicSiteSettings();
                 }
-            } catch (e) {}
+            } catch (error) {
+                console.warn('Supabase config unavailable; downloader remains available.');
+            }
+        }
+
+        async function loadPublicSiteSettings() {
+            if (!supabaseClient) return;
+            try {
+                const { data, error } = await supabaseClient.from('site_settings')
+                    .select('site_name,site_url,support_email,maintenance_mode,maintenance_message,allow_mp4,allow_mp3')
+                    .eq('id', true).maybeSingle();
+                if (error || !data) return;
+                document.title = data.site_name ? data.site_name + ' - All-in-One Downloader' : document.title;
+                document.querySelectorAll('[data-site-support-email]').forEach(el => {
+                    el.textContent = data.support_email || 'support@donldr.my.id';
+                    if (el.tagName === 'A') el.href = 'mailto:' + (data.support_email || 'support@donldr.my.id');
+                });
+                if (data.maintenance_mode) {
+                    const notice = document.createElement('div');
+                    notice.className = 'mx-auto my-3 max-w-5xl rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:bg-amber-950/40 dark:text-amber-200';
+                    notice.textContent = data.maintenance_message || 'Website sedang dalam pemeliharaan.';
+                    const main = document.querySelector('main');
+                    if (main) main.prepend(notice);
+                }
+                window.DONLDR_SITE_SETTINGS = data;
+            } catch (error) {
+                console.warn('Public website settings could not be loaded.');
+            }
         }
 
         function loadAdSenseConfig() {
