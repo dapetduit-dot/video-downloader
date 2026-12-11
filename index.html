@@ -855,31 +855,23 @@
             showToast(`Contoh tautan ${p.name} terdeteksi & siap diproses!`, 'info');
         }
 
-        function render10Articles() {
-            const grid = document.getElementById('articles-grid');
-            grid.innerHTML = TUTORIAL_ARTICLES_10.map(art => {
-                const slug = {"1":"download-tiktok-tanpa-watermark","2":"download-instagram-reels","3":"ubah-video-menjadi-mp3","4":"download-suno-ai","5":"download-video-x-twitter","6":"download-template-capcut","7":"download-pinterest-threads","8":"simpan-video-iphone","9":"mp4-1080p-vs-720p","10":"tips-aman-downloader-hak-cipta"}[art.id];
-                return `
-                <article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-xs hover:shadow-lg transition-all flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-3">
-                            <span class="px-2.5 py-1 rounded-lg bg-pink-50 dark:bg-pink-950/50 text-brand-pink text-[11px] font-bold">${art.category}</span>
-                            <span class="text-[11px] text-slate-400">${art.readTime}</span>
-                        </div>
-                        <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white leading-snug mb-2">
-                            <a href="/artikel/${slug}/" class="hover:text-brand-pink transition-colors">${art.title}</a>
-                        </h3>
-                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 line-clamp-3 leading-relaxed mb-4">${art.excerpt}</p>
-                    </div>
-                    <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
-                        <a href="/artikel/${slug}/" class="text-xs font-bold text-brand-pink hover:underline flex items-center gap-1"><span>Baca Artikel Lengkap</span><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></a>
-                        <span class="text-[11px] text-slate-400">#${art.id}</span>
-                    </div>
-                </article>`;
-            }).join('');
+        async function render10Articles() {
+            const grid=document.getElementById('articles-grid'); if(!grid)return;
+            const esc=s=>String(s||'').replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[c]));
+            try {
+                const cfg=await fetch('/api/config').then(r=>r.json());
+                if(window.supabase&&cfg.supabaseUrl){
+                    const db=window.supabase.createClient(cfg.supabaseUrl,cfg.supabasePublishableKey);
+                    const result=await db.from('blog_posts').select('title,slug,excerpt,category,author_name,published_at,updated_at').eq('status','published').order('published_at',{ascending:false}).limit(10);
+                    if(!result.error&&result.data&&result.data.length){
+                        grid.innerHTML=result.data.map(p=>'<article class=\"bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-xs hover:shadow-lg transition-all flex flex-col justify-between\"><div><span class=\"text-xs font-bold text-brand-pink\">'+esc(p.category)+'</span><h3 class=\"font-bold text-base sm:text-lg mt-2 mb-2\"><a href=\"/artikel/'+encodeURIComponent(p.slug)+'/\">'+esc(p.title)+'</a></h3><p class=\"text-xs sm:text-sm text-slate-600 dark:text-slate-400 mb-4\">'+esc(p.excerpt)+'</p></div><div class=\"pt-3 border-t border-slate-100 dark:border-slate-800\"><a href=\"/artikel/'+encodeURIComponent(p.slug)+'/\" class=\"text-xs font-bold text-brand-pink\">Baca Artikel Lengkap →</a></div></article>').join('');
+                        lucide.createIcons(); return;
+                    }
+                }
+            } catch(e){console.warn('Artikel CMS tidak dapat dimuat.',e);}
+            grid.innerHTML=TUTORIAL_ARTICLES_10.map(a=>'<article class=\"bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-xs\"><span class=\"text-xs font-bold text-brand-pink\">'+esc(a.category)+'</span><h3 class=\"font-bold text-base sm:text-lg mt-2 mb-2\">'+esc(a.title)+'</h3><p class=\"text-xs sm:text-sm text-slate-600 dark:text-slate-400 mb-4\">'+esc(a.excerpt)+'</p><a href=\"/blog/\" class=\"text-xs font-bold text-brand-pink\">Jelajahi Blog & Panduan →</a></article>').join('');
             lucide.createIcons();
         }
-
         let activeArticleSampleUrl = '';
         function openArticleModal(articleId) {
             const art = TUTORIAL_ARTICLES_10.find(a => a.id === articleId);
