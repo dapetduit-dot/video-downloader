@@ -60,15 +60,12 @@
                     <p class="text-xs text-slate-500">donldr.my.id</p>
                 </div>
             </div>
-            <p class="text-xs text-slate-500 mb-5">Masukkan kata sandi administrator untuk mengelola portal utama, Google AdSense, statistik routing, dan database Supabase. (Default demo: <code class="bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded font-bold text-brand-pink">admin123</code>)</p>
+            <p class="text-xs text-slate-500 mb-5">Masuk dengan akun administrator Supabase yang sudah diizinkan untuk portal utama.</p>
             <form id="admin-login-form" class="space-y-4">
-                <div>
-                    <label class="block text-xs font-semibold uppercase text-slate-500 mb-1.5">Password Administrator</label>
-                    <input type="password" id="admin-password-input" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-pink">
-                </div>
-                <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-brand-pink to-blue-600 text-white font-bold text-sm hover:opacity-95 transition shadow-md">
-                    Masuk ke Dashboard Portal
-                </button>
+                <div><label class="block text-xs font-semibold uppercase text-slate-500 mb-1.5">Email Administrator</label><input type="email" id="admin-email-input" required autocomplete="username" value="damolkasepatu@gmail.com" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"></div>
+                <div><label class="block text-xs font-semibold uppercase text-slate-500 mb-1.5">Password</label><div class="relative"><input type="password" id="admin-password-input" required autocomplete="current-password" placeholder="Password Supabase" class="w-full px-4 py-3 pr-12 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"><button type="button" onclick="togglePasswordVisibility('admin-password-input', this)" aria-label="Tampilkan password" class="absolute inset-y-0 right-3 flex items-center text-slate-500"><i data-lucide="eye" class="w-4 h-4"></i></button></div></div>
+                <div class="rounded-xl border border-slate-200 dark:border-slate-700 p-3 space-y-2"><p class="text-xs font-semibold">Koneksi Supabase portal</p><input id="login-sb-url" type="url" value="https://fndwamuakkrpzjgglddb.supabase.co" class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs"><input id="login-sb-key" type="password" autocomplete="off" placeholder="Publishable key / anon public key" class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs"><p class="text-[11px] text-slate-500">Gunakan key publik (publishable/anon), bukan service_role atau secret key. Key disimpan di browser ini.</p></div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-brand-pink to-blue-600 text-white font-bold text-sm">Masuk ke Dashboard Portal</button>
             </form>
             <div class="mt-5 pt-4 border-t border-slate-200 dark:border-slate-800 text-center">
                 <a href="index.html" class="text-xs font-semibold text-slate-500 hover:text-brand-pink transition">&larr; Kembali ke Portal Utama</a>
@@ -443,6 +440,15 @@ CREATE POLICY "Public can read site settings" ON public.site_settings FOR SELECT
 -- Jangan buat policy UPDATE/INSERT publik. Gunakan autentikasi admin dan policy berbasis role sebelum mengaktifkan penyimpanan cloud.</pre>
                             <button type="button" onclick="copySiteSettingsSql()" class="mt-3 px-4 py-2 rounded-lg bg-slate-800 text-xs font-semibold">Salin SQL</button>
                         </div>
+                        <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm max-w-4xl mt-6">
+                            <h2 class="text-lg font-bold mb-1">Keamanan Akun Administrator</h2>
+                            <p class="text-xs text-slate-500 mb-5">Ubah password akun Supabase yang digunakan untuk masuk ke dashboard.</p>
+                            <form id="admin-new-password-form" class="space-y-4 max-w-xl">
+                                <div><label class="block text-xs font-semibold uppercase text-slate-500 mb-1.5">Password Baru</label><div class="relative"><input id="admin-new-password" type="password" minlength="8" required autocomplete="new-password" placeholder="Minimal 8 karakter" class="w-full px-3.5 py-2.5 pr-12 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"><button type="button" onclick="togglePasswordVisibility('admin-new-password', this)" aria-label="Tampilkan password" class="absolute inset-y-0 right-3 flex items-center text-slate-500"><i data-lucide="eye" class="w-4 h-4"></i></button></div></div>
+                                <div><label class="block text-xs font-semibold uppercase text-slate-500 mb-1.5">Konfirmasi Password Baru</label><div class="relative"><input id="admin-confirm-password" type="password" minlength="8" required autocomplete="new-password" placeholder="Ulangi password baru" class="w-full px-3.5 py-2.5 pr-12 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"><button type="button" onclick="togglePasswordVisibility('admin-confirm-password', this)" aria-label="Tampilkan password" class="absolute inset-y-0 right-3 flex items-center text-slate-500"><i data-lucide="eye" class="w-4 h-4"></i></button></div></div>
+                                <button type="submit" class="px-6 py-2.5 rounded-xl bg-brand-pink hover:bg-rose-600 text-white font-semibold text-sm">Simpan Password Baru</button>
+                            </form>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -453,7 +459,6 @@ CREATE POLICY "Public can read site settings" ON public.site_settings FOR SELECT
         const STORAGE_KEY_PORTAL_LOGS = 'donldr_portal_logs_v1';
         const STORAGE_KEY_PORTAL_ADS = 'donldr_portal_ads_v1';
         const STORAGE_KEY_PORTAL_SB = 'donldr_portal_sb_v1';
-        const STORAGE_KEY_PORTAL_AUTH = 'donldr_portal_admin_auth';
 
         let supabaseClient = null;
         let trafficChartInstance = null;
@@ -511,20 +516,55 @@ CREATE POLICY "Public can read site settings" ON public.site_settings FOR SELECT
             document.getElementById('theme-toggle-desk')?.addEventListener('click', toggleFn);
         }
 
-        function checkAdminSession() {
-            if (sessionStorage.getItem(STORAGE_KEY_PORTAL_AUTH) === 'true') {
+        function togglePasswordVisibility(inputId, button) {
+            const input = document.getElementById(inputId);
+            if (!input) return;
+            const reveal = input.type === 'password';
+            input.type = reveal ? 'text' : 'password';
+            const icon = button?.querySelector('i');
+            if (icon) { icon.setAttribute('data-lucide', reveal ? 'eye-off' : 'eye'); lucide.createIcons(); }
+            button?.setAttribute('aria-label', reveal ? 'Sembunyikan password' : 'Tampilkan password');
+        }
+
+        async function checkAdminSession() {
+            if (!supabaseClient) return;
+            try {
+                const { data: { session }, error } = await supabaseClient.auth.getSession();
+                if (error || !session) return;
+                const { data: { user }, error: userError } = await supabaseClient.auth.getUser();
+                if (userError || !user?.email) return;
+                const { data: admin, error: adminError } = await supabaseClient.from('admin_users').select('email').eq('email', user.email.toLowerCase()).maybeSingle();
+                if (adminError || !admin) { await supabaseClient.auth.signOut(); showToast('Akun ini tidak memiliki izin administrator portal.', 'error'); return; }
                 document.getElementById('admin-login-screen').classList.add('hidden');
                 document.getElementById('admin-dashboard-wrapper').classList.remove('hidden');
                 refreshAdminDashboard();
-            }
+            } catch (err) { console.error('Pemeriksaan sesi admin gagal:', err); }
         }
 
-        function logoutAdmin() {
-            sessionStorage.removeItem(STORAGE_KEY_PORTAL_AUTH);
+        async function logoutAdmin() {
+            if (supabaseClient) await supabaseClient.auth.signOut();
             document.getElementById('admin-dashboard-wrapper').classList.add('hidden');
             document.getElementById('admin-login-screen').classList.remove('hidden');
             document.getElementById('admin-password-input').value = '';
             showToast('Sesi Admin Portal telah berakhir.', 'info');
+        }
+
+        async function changeAdminPassword(event) {
+            event.preventDefault();
+            if (!supabaseClient) return showToast('Koneksi Supabase belum tersedia.', 'error');
+            const password = document.getElementById('admin-new-password').value;
+            const confirm = document.getElementById('admin-confirm-password').value;
+            if (password.length < 8) return showToast('Password baru minimal 8 karakter.', 'error');
+            if (password !== confirm) return showToast('Konfirmasi password tidak sama.', 'error');
+            const { data: { user }, error: userError } = await supabaseClient.auth.getUser();
+            if (userError || !user?.email) return showToast('Sesi admin tidak valid. Masuk kembali.', 'error');
+            const { data: admin, error: adminError } = await supabaseClient.from('admin_users').select('email').eq('email', user.email.toLowerCase()).maybeSingle();
+            if (adminError || !admin) return showToast('Akun tidak memiliki izin administrator.', 'error');
+            const { error } = await supabaseClient.auth.updateUser({ password });
+            if (error) return showToast('Gagal mengubah password: ' + error.message, 'error');
+            document.getElementById('admin-new-password').value = '';
+            document.getElementById('admin-confirm-password').value = '';
+            showToast('Password administrator berhasil diperbarui.', 'success');
         }
 
         function initSupabase() {
@@ -583,17 +623,31 @@ CREATE POLICY "Public can read site settings" ON public.site_settings FOR SELECT
         }
 
         function setupAdminListeners() {
-            document.getElementById('admin-login-form').addEventListener('submit', (e) => {
+            document.getElementById('admin-login-form').addEventListener('submit', async (e) => {
                 e.preventDefault();
-                const pass = document.getElementById('admin-password-input').value;
-                if (pass === 'admin123') {
-                    sessionStorage.setItem(STORAGE_KEY_PORTAL_AUTH, 'true');
-                    checkAdminSession();
+                const email = document.getElementById('admin-email-input').value.trim().toLowerCase();
+                const password = document.getElementById('admin-password-input').value;
+                const url = document.getElementById('login-sb-url').value.trim();
+                let key = document.getElementById('login-sb-key').value.trim();
+                if (!key) { try { key = JSON.parse(localStorage.getItem(STORAGE_KEY_PORTAL_SB) || '{}').key || ''; } catch (_) {} }
+                if (!email || !password) return showToast('Email dan password wajib diisi.', 'error');
+                if (url !== 'https://fndwamuakkrpzjgglddb.supabase.co') return showToast('Gunakan project Supabase portal utama DONLDR.', 'error');
+                if (!key) return showToast('Masukkan publishable/anon key Supabase portal.', 'error');
+                try {
+                    localStorage.setItem(STORAGE_KEY_PORTAL_SB, JSON.stringify({url, key}));
+                    initSupabase();
+                    const { error } = await supabaseClient.auth.signInWithPassword({email, password});
+                    if (error) return showToast('Login gagal: ' + error.message, 'error');
+                    const { data: { user }, error: userError } = await supabaseClient.auth.getUser();
+                    if (userError || !user?.email) { await supabaseClient.auth.signOut(); return showToast('Tidak dapat memverifikasi akun.', 'error'); }
+                    const { data: admin, error: adminError } = await supabaseClient.from('admin_users').select('email').eq('email', user.email.toLowerCase()).maybeSingle();
+                    if (adminError || !admin) { await supabaseClient.auth.signOut(); return showToast('Akun belum terdaftar sebagai admin portal.', 'error'); }
+                    await checkAdminSession();
+                    document.getElementById('admin-password-input').value = '';
                     showToast('Selamat datang di Portal Control Center!', 'success');
-                } else {
-                    showToast('Password salah! Gunakan: admin123', 'error');
-                }
+                } catch (err) { showToast('Koneksi Supabase gagal: ' + err.message, 'error'); }
             });
+            document.getElementById('admin-new-password-form')?.addEventListener('submit', changeAdminPassword);
 
             document.getElementById('adsense-form').addEventListener('submit', (e) => {
                 e.preventDefault();
