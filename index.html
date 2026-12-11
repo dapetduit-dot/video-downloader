@@ -1,1028 +1,595 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>SaveVidPro — All-in-One Social Media & AI Music Downloader</title>
-    <meta name="description" content="Download video TikTok tanpa watermark, Instagram Reels, Facebook, YouTube & Shorts, X, Threads, Pinterest, SnackVideo, dan lagu Suno AI dalam satu dashboard cepat.">
-    <meta name="theme-color" content="#0F172A">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="SaveVidPro">
-    <link rel="manifest" href="manifest.json" id="pwaManifestLink">
-    <link rel="apple-touch-icon" href="https://placehold.co/192x192/4F46E5/FFFFFF?text=SV">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- HIGH SEO META TAGS PORTAL UTAMA -->
+    <title>donldr.my.id - Portal Download Video & Audio Media Sosial Gratis HD</title>
+    <meta name="description" content="donldr.my.id adalah portal utama pengunduh video dan musik gratis tanpa watermark untuk TikTok, Instagram, YouTube, Facebook, dan X dalam kualitas Full HD & MP3.">
+    <meta name="keywords" content="donldr.my.id, video downloader, tiktok downloader, instagram downloader, youtube mp3, download video tanpa watermark, all in one downloader">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://donldr.my.id/">
+    
+    <!-- Favicon Portal Utama donldr.my.id (SVG Data URI) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fe2c55'/%3E%3Cstop offset='100%25' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2309090b'/%3E%3Cpath d='M32 16v22m0 0l-9-9m9 9l9-9M18 46h28' stroke='url(%23g)' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+    
+    <!-- Open Graph / Social Media SEO -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="donldr.my.id - Portal Download Video & Audio HD Gratis">
+    <meta property="og:description" content="Satu pintu untuk mengunduh video & musik dari berbagai platform media sosial favorit Anda secara gratis, cepat, dan tanpa watermark.">
+    <meta property="og:url" content="https://donldr.my.id/">
+    <meta property="og:image" content="https://placehold.co/1200x630/09090b/fe2c55?text=donldr.my.id+Portal">
+    
+    <!-- Schema.org JSON-LD (WebSite + ItemList Tools untuk High CTR Sitelinks) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "donldr.my.id",
+      "url": "https://donldr.my.id/",
+      "description": "Portal pusat aplikasi pengunduh video dan audio media sosial gratis tanpa watermark.",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://tiktok.donldr.my.id/?url={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
 
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <!-- Font Awesome 6 -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
     <script>
         tailwind.config = {
+            darkMode: 'class',
             theme: {
                 extend: {
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            pink: '#fe2c55',
+                            cyan: '#25f4ee',
+                            blue: '#2563eb'
+                        }
                     }
                 }
             }
         }
     </script>
 
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Google AdSense Auto Ads Placeholder -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0000000000000000" crossorigin="anonymous"></script>
+
     <style>
-        /* Transisi mulus untuk sidebar collapse */
-        #sidebar {
-            transition: width 0.25s cubic-bezier(0.4, 0, 0.2, 1), transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        .ad-container {
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 16px 16px;
         }
-        /* Saat sidebar diciutkan di desktop (w-20), sembunyikan teks label */
-        .sidebar-collapsed .nav-label,
-        .sidebar-collapsed .brand-text,
-        .sidebar-collapsed .sidebar-section-title,
-        .sidebar-collapsed .sidebar-badge {
-            display: none;
+        .dark .ad-container {
+            background-image: radial-gradient(#334155 1px, transparent 1px);
         }
-        .sidebar-collapsed .nav-item {
-            justify-content: center;
-            padding-left: 0;
-            padding-right: 0;
-        }
-        .sidebar-collapsed .brand-wrapper {
-            justify-content: center;
-            padding-left: 0;
-            padding-right: 0;
-        }
-        /* Custom scrollbar tipis untuk sidebar */
-        .thin-scroll::-webkit-scrollbar {
-            width: 4px;
-        }
-        .thin-scroll::-webkit-scrollbar-thumb {
-            background: rgba(148, 163, 184, 0.3);
-            border-radius: 9999px;
+        .hero-mesh {
+            background-image: 
+                radial-gradient(at 15% 20%, rgba(254, 44, 85, 0.12) 0px, transparent 50%),
+                radial-gradient(at 85% 15%, rgba(37, 99, 235, 0.12) 0px, transparent 50%),
+                radial-gradient(at 50% 80%, rgba(37, 244, 238, 0.08) 0px, transparent 50%);
         }
     </style>
 </head>
-<body class="bg-slate-100 text-slate-900 font-sans antialiased overflow-x-hidden">
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 flex flex-col min-h-screen">
 
-    <!-- OVERLAY MOBILE SIDEBAR -->
-    <div id="mobileBackdrop" onclick="toggleMobileSidebar()" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-40 hidden lg:hidden"></div>
+    <!-- NOTIFICATION TOAST -->
+    <div id="toast-container" class="fixed bottom-20 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
-    <div class="min-h-screen flex">
+    <!-- NAVBAR -->
+    <header class="sticky top-0 z-40 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Brand Logo donldr.my.id -->
+            <a href="https://donldr.my.id/" class="flex items-center gap-2.5 group">
+                <div class="w-9 h-9 rounded-xl bg-zinc-950 border border-zinc-800 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
+                        <defs>
+                            <linearGradient id="logoGrad" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#fe2c55"/>
+                                <stop offset="100%" stop-color="#38bdf8"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14" stroke="url(#logoGrad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <span class="font-extrabold text-lg sm:text-xl tracking-tight">donldr.<span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-pink to-blue-500">my.id</span></span>
+            </a>
 
-        <!-- ============================================================== -->
-        <!-- SIDEBAR NAVIGASI LAYAKNYA DASHBOARD ADMIN (COLLAPSIBLE ICON)   -->
-        <!-- ============================================================== -->
-        <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-64 bg-slate-900 text-slate-300 flex flex-col border-r border-slate-800 -translate-x-full lg:translate-x-0 shrink-0 select-none">
-            
-            <!-- Brand Header + Tombol Collapse -->
-            <div class="brand-wrapper h-16 px-4 flex items-center justify-between border-b border-slate-800/90 shrink-0">
-                <a href="#" onclick="selectPlatform('all')" class="flex items-center gap-3 min-w-0">
-                    <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center text-white font-black text-base shadow-lg shadow-indigo-600/30 shrink-0">
-                        <i class="fa-solid fa-cloud-arrow-down"></i>
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+                <a href="#tools" class="hover:text-brand-pink transition-colors">Semua Alat</a>
+                <a href="#keunggulan" class="hover:text-brand-pink transition-colors">Keunggulan</a>
+                <a href="#faq" class="hover:text-brand-pink transition-colors">FAQ</a>
+                <button onclick="openLegalModal('privacy')" class="hover:text-brand-pink transition-colors">Kebijakan Privasi</button>
+            </nav>
+
+            <!-- Status & Theme Toggle -->
+            <div class="flex items-center gap-2.5">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-bold">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                    <span>All Systems Online</span>
+                </div>
+
+                <button id="theme-toggle" aria-label="Toggle Dark Mode" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+                    <i data-lucide="moon" class="w-5 h-5 dark:hidden"></i>
+                    <i data-lucide="sun" class="w-5 h-5 hidden dark:block text-amber-400"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow hero-mesh">
+        <!-- AD SLOT 1: TOP LEADERBOARD (ABOVE THE FOLD) -->
+        <div class="max-w-5xl mx-auto px-4 pt-4">
+            <div class="text-[10px] uppercase tracking-widest text-slate-400 text-center mb-1">Advertisement</div>
+            <div class="ad-container min-h-[90px] w-full rounded-xl border border-dashed border-slate-300 dark:border-slate-700 flex items-center justify-center p-3 bg-white/60 dark:bg-slate-900/60">
+                <span class="text-xs text-slate-400 font-medium">Google AdSense Responsive Leaderboard (728x90 / 320x100)</span>
+            </div>
+        </div>
+
+        <!-- HERO SECTION & SMART URL ROUTER -->
+        <section class="py-12 sm:py-16 px-4 sm:px-6 max-w-4xl mx-auto text-center">
+            <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-slate-900 dark:text-white mb-4 leading-tight">
+                Satu Portal untuk Download Semua <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-pink via-purple-500 to-blue-500">Video & Musik HD</span>
+            </h1>
+            <p class="text-slate-600 dark:text-slate-400 text-base sm:text-lg max-w-2xl mx-auto mb-8">
+                Tempel tautan video atau pilih platform favorit Anda di bawah ini. Sistem pintar <strong>donldr.my.id</strong> akan mengarahkan Anda ke server unduhan tercepat secara otomatis.
+            </p>
+
+            <!-- SMART LINK DETECTOR FORM -->
+            <div class="bg-white dark:bg-slate-900 p-3 sm:p-4 rounded-2xl shadow-xl shadow-slate-200/70 dark:shadow-none border-2 border-slate-200 dark:border-slate-800 focus-within:border-brand-pink transition-all">
+                <form id="smart-router-form" class="flex flex-col sm:flex-row gap-3">
+                    <div class="relative flex-grow flex items-center">
+                        <i data-lucide="sparkles" class="w-5 h-5 text-brand-pink absolute left-4 pointer-events-none"></i>
+                        <input 
+                            type="url" 
+                            id="portal-url-input" 
+                            required
+                            placeholder="Tempel link TikTok, Instagram, YouTube, atau FB di sini..." 
+                            class="w-full pl-11 pr-24 py-3.5 sm:py-4 rounded-xl bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none text-sm sm:text-base"
+                        >
+                        <button 
+                            type="button" 
+                            id="portal-paste-btn"
+                            class="absolute right-2 px-3 py-1.5 rounded-lg bg-slate-200/80 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-xs font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-1.5 transition"
+                        >
+                            <i data-lucide="clipboard-paste" class="w-3.5 h-3.5"></i>
+                            <span>Tempel</span>
+                        </button>
                     </div>
-                    <div class="brand-text truncate">
-                        <span id="appBrandName" class="font-black text-lg tracking-tight text-white block leading-none">SaveVid<span class="text-indigo-400">Pro</span></span>
-                        <span class="text-[10px] font-medium text-slate-400 tracking-wider uppercase">All-in-One Suite</span>
+                    <button 
+                        type="submit" 
+                        class="px-7 py-3.5 sm:py-4 rounded-xl bg-gradient-to-r from-brand-pink to-blue-600 hover:opacity-95 text-white font-bold text-base shadow-lg shadow-pink-500/20 flex items-center justify-center gap-2 transition-all active:scale-95 shrink-0"
+                    >
+                        <span>Deteksi & Unduh</span>
+                        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- TOOLS DIRECTORY GRID (EKOSISTEM SUBDOMAIN DONLDR.MY.ID) -->
+        <section id="tools" class="py-8 px-4 sm:px-6 max-w-6xl mx-auto">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
+                <div>
+                    <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">Pilih Layanan Downloader</h2>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">Klik kartu layanan di bawah ini untuk membuka alat pengunduh khusus.</p>
+                </div>
+                <span class="text-xs font-semibold text-slate-400">6 Platform Didukung</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                
+                <!-- CARD 1: TIKTOK DOWNLOADER (AKTIF - tiktok.donldr.my.id) -->
+                <a href="https://tiktok.donldr.my.id" class="group relative bg-white dark:bg-slate-900 rounded-2xl p-6 border-2 border-brand-pink/40 hover:border-brand-pink shadow-lg shadow-pink-500/5 hover:shadow-pink-500/15 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-zinc-950 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+                                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none">
+                                    <path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z" fill="#25f4ee" transform="translate(-0.6, -0.6)"/>
+                                    <path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z" fill="#fe2c55" transform="translate(0.6, 0.6)"/>
+                                    <path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z" fill="#ffffff"/>
+                                </svg>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-[11px] font-bold flex items-center gap-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span> Aktif • Populer
+                            </span>
+                        </div>
+                        <h3 class="font-extrabold text-lg text-slate-900 dark:text-white group-hover:text-brand-pink transition-colors">TikTok Downloader</h3>
+                        <p class="text-xs font-mono text-slate-400 mb-2">tiktok.donldr.my.id</p>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Unduh video TikTok tanpa watermark resolusi Full HD 1080p dan ekstrak audio MP3 320kbps gratis.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-bold text-brand-pink">
+                        <span>Buka TikTok Downloader</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
                     </div>
                 </a>
-                <!-- Tombol tutup di mobile -->
-                <button onclick="toggleMobileSidebar()" class="lg:hidden w-8 h-8 rounded-lg bg-slate-800 text-slate-300 flex items-center justify-center">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
 
-            <!-- Menu Platform di Sidebar -->
-            <div class="flex-grow overflow-y-auto thin-scroll py-4 px-3 space-y-1" id="sidebarMenuContainer">
-                <p class="sidebar-section-title px-3 pb-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-500">Utama</p>
-                
-                <button data-platform="all" onclick="selectPlatform('all')" title="Semua Platform (Auto Detect)" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 text-white shadow-md shadow-indigo-600/20 transition">
-                    <span class="w-6 text-center text-base shrink-0"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
-                    <span class="nav-label truncate">Auto Detect (Semua)</span>
-                </button>
-
-                <p class="sidebar-section-title px-3 pt-4 pb-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-500">Platform Downloader</p>
-
-                <button data-platform="tiktok" onclick="selectPlatform('tiktok')" title="TikTok Tanpa Watermark" class="nav-item platform-nav w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/80 hover:text-white transition">
-                    <span class="flex items-center gap-3 min-w-0">
-                        <span class="w-6 text-center text-base text-cyan-400 shrink-0"><i class="fa-brands fa-tiktok"></i></span>
-                        <span class="nav-label truncate">TikTok</span>
-                    </span>
-                    <span class="sidebar-badge text-[10px] font-bold px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-400">No WM</span>
-                </button>
-
-                <button data-platform="instagram" onclick="selectPlatform('instagram')" title="Instagram Reels & Foto" class="nav-item platform-nav w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/80 hover:text-white transition">
-                    <span class="flex items-center gap-3 min-w-0">
-                        <span class="w-6 text-center text-base text-pink-500 shrink-0"><i class="fa-brands fa-instagram"></i></span>
-                        <span class="nav-label truncate">IG Reels & Post</span>
-                    </span>
-                </button>
-
-                <button data-platform="facebook" onclick="selectPlatform('facebook')" title="Facebook Video & Reels" class="nav-item platform-nav w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/80 hover:text-white transition">
-                    <span class="flex items-center gap-3 min-w-0">
-                        <span class="w-6 text-center text-base text-blue-500 shrink-0"><i class="fa-brands fa-facebook"></i></span>
-                        <span class="nav-label truncate">Facebook</span>
-                    </span>
-                </button>
-
-                <button data-platform="youtube" onclick="selectPlatform('youtube')" title="YouTube & YT Shorts" class="nav-item platform-nav w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/80 hover:text-white transition">
-                    <span class="flex items-center gap-3 min-w-0">
-                        <span class="w-6 text-center text-base text-red-500 shrink-0"><i class="fa-brands fa-youtube"></i></span>
-                        <span class="nav-label truncate">YouTube & Shorts</span>
-                    </span>
-                </button>
-
-                <button data-platform="x" onclick="selectPlatform('x')" title="X (Twitter) Video & GIF" class="nav-item platform-nav w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/80 hover:text-white transition">
-                    <span class="flex items-center gap-3 min-w-0">
-                        <span class="w-6 text-center text-base text-white shrink-0"><i class="fa-brands fa-x-twitter"></i></span>
-                        <span class="nav-label truncate">X (Twitter)</span>
-                    </span>
-                </button>
-
-                <button data-platform="threads" onclick="selectPlatform('threads')" title="Threads Video & Media" class="nav-item platform-nav w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/80 hover:text-white transition">
-                    <span class="flex items-center gap-3 min-w-0">
-                        <span class="w-6 text-center text-base text-slate-200 shrink-0"><i class="fa-brands fa-threads"></i></span>
-                        <span class="nav-label truncate">Threads</span>
-                    </span>
-                </button>
-
-                <button data-platform="pinterest" onclick="selectPlatform('pinterest')" title="Pinterest Video, Foto & GIF" class="nav-item platform-nav w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/80 hover:text-white transition">
-                    <span class="flex items-center gap-3 min-w-0">
-                        <span class="w-6 text-center text-base text-rose-500 shrink-0"><i class="fa-brands fa-pinterest"></i></span>
-                        <span class="nav-label truncate">Pinterest</span>
-                    </span>
-                </button>
-
-                <button data-platform="snackvideo" onclick="selectPlatform('snackvideo')" title="SnackVideo Tanpa Watermark" class="nav-item platform-nav w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/80 hover:text-white transition">
-                    <span class="flex items-center gap-3 min-w-0">
-                        <span class="w-6 text-center text-base text-amber-400 shrink-0"><i class="fa-solid fa-clapperboard"></i></span>
-                        <span class="nav-label truncate">SnackVideo</span>
-                    </span>
-                </button>
-
-                <button data-platform="suno" onclick="selectPlatform('suno')" title="Suno AI Music MP3 & WAV" class="nav-item platform-nav w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/80 hover:text-white transition">
-                    <span class="flex items-center gap-3 min-w-0">
-                        <span class="w-6 text-center text-base text-orange-400 shrink-0"><i class="fa-solid fa-music"></i></span>
-                        <span class="nav-label truncate">Suno AI Music</span>
-                    </span>
-                    <span class="sidebar-badge text-[10px] font-bold px-1.5 py-0.5 rounded bg-orange-500/20 text-orange-300">AI</span>
-                </button>
-            </div>
-
-            <!-- Footer Sidebar: Install PWA & Collapse Toggle -->
-            <div class="p-3 border-t border-slate-800 space-y-2 shrink-0">
-                <button id="installPwaBtn" onclick="installPWA()" title="Install Aplikasi (PWA)" class="hidden nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold bg-emerald-600/20 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-600 hover:text-white transition">
-                    <span class="w-6 text-center text-sm shrink-0"><i class="fa-solid fa-mobile-screen-button"></i></span>
-                    <span class="nav-label truncate">Install Aplikasi</span>
-                </button>
-
-                <button onclick="toggleSidebarCollapse()" title="Sembunyikan / Tampilkan Label Sidebar" class="hidden lg:flex nav-item w-full items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:bg-slate-800 hover:text-white transition">
-                    <span class="w-6 text-center text-sm shrink-0"><i id="collapseIcon" class="fa-solid fa-angles-left"></i></span>
-                    <span class="nav-label truncate">Ciutkan Sidebar</span>
-                </button>
-            </div>
-        </aside>
-
-        <!-- ============================================================== -->
-        <!-- AREA KONTEN KANAN (TOPBAR + WORKSPACE DOWNLOADER + ADS)        -->
-        <!-- ============================================================== -->
-        <div class="flex-grow flex flex-col min-w-0">
-
-            <!-- Topbar Dashboard -->
-            <header class="h-16 bg-white border-b border-slate-200 sticky top-0 z-30 px-4 sm:px-6 flex items-center justify-between gap-4 shadow-2xs">
-                <div class="flex items-center gap-3 min-w-0">
-                    <!-- Tombol Hamburger Mobile -->
-                    <button onclick="toggleMobileSidebar()" class="lg:hidden w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center shrink-0">
-                        <i class="fa-solid fa-bars"></i>
-                    </button>
-                    <!-- Tombol Ciutkan Sidebar Desktop -->
-                    <button onclick="toggleSidebarCollapse()" class="hidden lg:flex w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 items-center justify-center shrink-0" title="Mode Ikon Saja">
-                        <i class="fa-solid fa-bars-staggered"></i>
-                    </button>
-
-                    <div class="min-w-0">
-                        <div class="flex items-center gap-2 text-xs text-slate-400">
-                            <span>Downloader</span>
-                            <i class="fa-solid fa-chevron-right text-[9px]"></i>
-                            <span id="breadcrumbPlatform" class="font-bold text-indigo-600">Semua Platform</span>
+                <!-- CARD 2: INSTAGRAM DOWNLOADER -->
+                <div onclick="handleUpcomingTool('Instagram Reels & Story Downloader', 'ig.donldr.my.id')" class="cursor-pointer group bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 hover:border-purple-500/50 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                                <i data-lucide="instagram" class="w-6 h-6"></i>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 text-[11px] font-bold">Segera Hadir</span>
                         </div>
-                        <h2 id="topbarSubtitle" class="text-sm sm:text-base font-extrabold text-slate-900 truncate">
-                            All-in-One Media Downloader
-                        </h2>
-                    </div>
-                </div>
-
-                <!-- Status Server & PWA Quick Action (Tidak ada tombol admin di beranda) -->
-                <div class="flex items-center gap-2.5 shrink-0">
-                    <button id="topbarInstallBtn" onclick="installPWA()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-600 text-xs font-bold border border-indigo-200 transition">
-                        <i class="fa-solid fa-download"></i>
-                        <span>Install App</span>
-                    </button>
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold">
-                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                        <span class="hidden sm:inline">Server Online</span>
-                        <span class="sm:hidden">HD</span>
-                    </span>
-                </div>
-            </header>
-
-            <!-- SLOT IKLAN 1: TOP LEADERBOARD -->
-            <div id="adSlot1" class="max-w-6xl mx-auto w-full px-4 sm:px-6 pt-4">
-                <div class="w-full bg-white border-2 border-dashed border-slate-300 rounded-xl p-3 flex flex-col items-center justify-center min-h-[84px] text-center">
-                    <span class="text-[10px] uppercase tracking-widest font-semibold text-slate-400 bg-slate-100 px-2 py-0.5 rounded mb-1">Advertisement • Top Leaderboard (728x90 / Responsive)</span>
-                    <p id="adText1" class="text-xs text-slate-500">Slot Iklan Utama Atas (Dikelola dari Dashboard Admin)</p>
-                </div>
-            </div>
-
-            <!-- MAIN WORKSPACE GRID -->
-            <main class="flex-grow max-w-6xl mx-auto w-full px-4 sm:px-6 py-6 grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
-
-                <!-- KOLOM UTAMA (8/12) -->
-                <div class="xl:col-span-9 flex flex-col gap-6">
-
-                    <!-- HERO CARD DINAMIS SESUAI PLATFORM TERPILIH -->
-                    <section id="heroCard" class="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white rounded-3xl shadow-xl p-6 sm:p-9 text-center relative overflow-hidden transition-all duration-300">
-                        <div class="absolute -top-24 -right-24 w-60 h-60 bg-indigo-500/20 rounded-full blur-3xl pointer-events-none"></div>
-                        <div class="absolute -bottom-24 -left-24 w-56 h-56 bg-cyan-500/15 rounded-full blur-3xl pointer-events-none"></div>
-
-                        <!-- Pill Icon Platform Aktif -->
-                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-xs border border-white/15 text-xs font-bold text-white mb-4">
-                            <i id="heroBadgeIcon" class="fa-solid fa-wand-magic-sparkles text-indigo-300"></i>
-                            <span id="heroBadgeText">Deteksi Otomatis 9 Platform</span>
-                        </div>
-
-                        <h1 id="heroTitle" class="text-2xl sm:text-4xl font-black tracking-tight mb-3 text-white">
-                            All-in-One Video & Audio Downloader
-                        </h1>
-                        <p id="heroDesc" class="text-sm sm:text-base text-slate-300 max-w-xl mx-auto mb-7">
-                            Tempel tautan dari TikTok, IG Reels, Facebook, YouTube & Shorts, X, Threads, Pinterest, SnackVideo, atau Suno AI untuk mengunduh kualitas HD tanpa watermark.
+                        <h3 class="font-extrabold text-lg text-slate-900 dark:text-white group-hover:text-purple-500 transition-colors">Instagram Downloader</h3>
+                        <p class="text-xs font-mono text-slate-400 mb-2">ig.donldr.my.id</p>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Simpan video Instagram Reels, Foto Carousel HD, dan IG Story publik langsung ke galeri tanpa login.
                         </p>
-
-                        <!-- Form Input Universal -->
-                        <form id="universalForm" class="max-w-2xl mx-auto relative z-10">
-                            <div class="flex flex-col sm:flex-row gap-2 p-2 bg-white rounded-2xl shadow-xl border-2 border-transparent focus-within:border-indigo-400 transition">
-                                <div class="relative flex-grow flex items-center min-w-0 bg-slate-50 sm:bg-transparent rounded-xl sm:rounded-none px-2 sm:px-0">
-                                    <i id="inputPlatformIcon" class="fa-solid fa-link text-indigo-600 pl-2 sm:pl-3.5 text-base sm:text-lg shrink-0"></i>
-                                    <input 
-                                        type="url" 
-                                        id="mediaUrlInput" 
-                                        placeholder="Tempel tautan video, foto, atau lagu di sini..." 
-                                        class="w-full min-w-0 bg-transparent px-2.5 py-3 text-sm sm:text-base text-slate-900 placeholder-slate-400 focus:outline-none"
-                                        required
-                                    >
-                                    <button type="button" onclick="handlePaste()" class="mr-1 px-3 py-1.5 bg-slate-200/80 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shrink-0">
-                                        <i class="fa-regular fa-paste text-indigo-600"></i>
-                                        <span>Tempel</span>
-                                    </button>
-                                </div>
-                                <button type="submit" id="submitBtn" class="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white font-bold px-7 py-3.5 rounded-xl shadow-lg transition flex items-center justify-center gap-2 shrink-0">
-                                    <span>Download</span>
-                                    <i class="fa-solid fa-download"></i>
-                                </button>
-                            </div>
-                        </form>
-
-                        <!-- Quick Platform Chips di Bawah Input -->
-                        <div id="quickChipsContainer" class="flex flex-wrap items-center justify-center gap-1.5 mt-5">
-                            <button type="button" data-chip="tiktok" onclick="selectPlatform('tiktok')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-semibold text-slate-200 transition"><i class="fa-brands fa-tiktok mr-1"></i>TikTok</button>
-                            <button type="button" data-chip="instagram" onclick="selectPlatform('instagram')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-semibold text-slate-200 transition"><i class="fa-brands fa-instagram mr-1"></i>Reels</button>
-                            <button type="button" data-chip="facebook" onclick="selectPlatform('facebook')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-semibold text-slate-200 transition"><i class="fa-brands fa-facebook mr-1"></i>Facebook</button>
-                            <button type="button" data-chip="youtube" onclick="selectPlatform('youtube')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-semibold text-slate-200 transition"><i class="fa-brands fa-youtube mr-1"></i>Shorts</button>
-                            <button type="button" data-chip="x" onclick="selectPlatform('x')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-semibold text-slate-200 transition"><i class="fa-brands fa-x-twitter mr-1"></i>X</button>
-                            <button type="button" data-chip="threads" onclick="selectPlatform('threads')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-semibold text-slate-200 transition"><i class="fa-brands fa-threads mr-1"></i>Threads</button>
-                            <button type="button" data-chip="pinterest" onclick="selectPlatform('pinterest')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-semibold text-slate-200 transition"><i class="fa-brands fa-pinterest mr-1"></i>Pinterest</button>
-                            <button type="button" data-chip="snackvideo" onclick="selectPlatform('snackvideo')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-semibold text-slate-200 transition"><i class="fa-solid fa-clapperboard mr-1"></i>Snack</button>
-                            <button type="button" data-chip="suno" onclick="selectPlatform('suno')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-semibold text-slate-200 transition"><i class="fa-solid fa-music mr-1"></i>Suno AI</button>
-                        </div>
-
-                        <!-- Notifikasi Inline -->
-                        <div id="statusMessage" class="hidden max-w-2xl mx-auto mt-4 p-3 rounded-xl text-xs sm:text-sm font-medium"></div>
-                    </section>
-
-                    <!-- SLOT IKLAN 2: BELOW INPUT HIGH-CTR -->
-                    <div id="adSlot2" class="w-full bg-white border-2 border-dashed border-slate-300 rounded-2xl p-4 flex flex-col items-center justify-center min-h-[130px] text-center">
-                        <span class="text-[10px] uppercase tracking-widest font-semibold text-slate-400 bg-slate-100 px-2 py-0.5 rounded mb-1">Advertisement • High-CTR Below Input (336x280 / Native)</span>
-                        <p id="adText2" class="text-xs text-slate-500">Slot Iklan Utama Tepat di Bawah Form Download</p>
                     </div>
-
-                    <!-- LOADING SPINNER -->
-                    <div id="loadingState" class="hidden bg-white rounded-2xl border border-slate-200 p-8 text-center shadow-sm">
-                        <div class="inline-block w-11 h-11 border-4 border-indigo-100 border-t-indigo-600 rounded-full animate-spin mb-3"></div>
-                        <p id="loadingTitle" class="font-bold text-slate-800">Menganalisis Tautan Media...</p>
-                        <p class="text-xs text-slate-400 mt-1">Mengambil kualitas HD terbaik & menghapus watermark</p>
-                    </div>
-
-                    <!-- HASIL EKSTRAKSI MEDIA -->
-                    <section id="resultSection" class="hidden bg-white rounded-2xl shadow-lg border border-indigo-100 overflow-hidden">
-                        <div class="bg-slate-900 text-white px-6 py-3.5 flex items-center justify-between">
-                            <span class="text-xs font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-2">
-                                <i class="fa-solid fa-circle-check"></i> <span id="resultPlatformBadge">Media Siap Diunduh</span>
-                            </span>
-                            <button onclick="resetDownloader()" class="text-xs font-semibold text-slate-300 hover:text-white transition">
-                                <i class="fa-solid fa-rotate-left mr-1"></i> Unduh Link Lain
-                            </button>
-                        </div>
-
-                        <div class="p-6 flex flex-col md:flex-row gap-6 items-center">
-                            <!-- Preview Media -->
-                            <div class="w-48 sm:w-56 shrink-0 relative rounded-2xl overflow-hidden bg-slate-900 aspect-[9/13] shadow-md border border-slate-200">
-                                <img id="mediaThumb" src="https://placehold.co/360x520/0F172A/818CF8?text=Media+Preview" alt="Preview Media" class="w-full h-full object-cover">
-                                <div id="mediaDuration" class="absolute bottom-2.5 right-2.5 bg-black/80 text-white text-xs px-2.5 py-1 rounded-lg font-semibold">
-                                    HD
-                                </div>
-                            </div>
-
-                            <!-- Info & Tombol Download -->
-                            <div class="flex-grow w-full">
-                                <div class="flex items-center gap-2 mb-1.5">
-                                    <span id="resultTag" class="px-2.5 py-0.5 bg-indigo-100 text-indigo-700 text-[11px] font-bold rounded-md">HD Original</span>
-                                    <span id="mediaAuthor" class="text-xs font-bold text-slate-600">@creator</span>
-                                </div>
-                                <h3 id="mediaTitle" class="font-bold text-base sm:text-lg text-slate-900 line-clamp-2 mb-4">
-                                    Judul media akan tampil di sini...
-                                </h3>
-
-                                <!-- SLOT IKLAN 3: INSIDE RESULT BOX -->
-                                <div id="adSlot3" class="w-full bg-amber-50 border border-dashed border-amber-300 rounded-xl p-2.5 mb-4 text-center">
-                                    <span class="text-[10px] font-bold text-amber-600 uppercase block">Sponsored Link</span>
-                                    <p id="adText3" class="text-xs text-amber-900 font-semibold">⚡ Download Kecepatan Penuh Tanpa Batas (Klik Iklan)</p>
-                                </div>
-
-                                <div class="space-y-2.5">
-                                    <a id="btnDownloadHd" href="#" target="_blank" rel="noopener noreferrer" onclick="openAdModal(event, 'Video / Media Kualitas HD (Tanpa Watermark)')" class="w-full flex items-center justify-between p-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold shadow-md shadow-indigo-600/20 transition">
-                                        <span class="flex items-center gap-2.5">
-                                            <i class="fa-solid fa-film"></i>
-                                            <span id="labelBtnHd">Download MP4 HD (No Watermark)</span>
-                                        </span>
-                                        <span id="badgeBtnHd" class="text-xs bg-black/25 px-2.5 py-1 rounded-lg">1080p HD</span>
-                                    </a>
-
-                                    <a id="btnDownloadSd" href="#" target="_blank" rel="noopener noreferrer" onclick="openAdModal(event, 'Media Standard / Foto HD')" class="w-full flex items-center justify-between p-3.5 rounded-xl bg-slate-900 hover:bg-black text-white font-semibold shadow-sm transition">
-                                        <span class="flex items-center gap-2.5">
-                                            <i class="fa-solid fa-download text-indigo-400"></i>
-                                            <span id="labelBtnSd">Download MP4 Standard / Foto</span>
-                                        </span>
-                                        <span id="badgeBtnSd" class="text-xs bg-white/15 px-2.5 py-1 rounded-lg">MP4 / JPG</span>
-                                    </a>
-
-                                    <a id="btnDownloadAudio" href="#" target="_blank" rel="noopener noreferrer" onclick="openAdModal(event, 'Audio Original (MP3)')" class="w-full flex items-center justify-between p-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold border border-slate-200 transition">
-                                        <span class="flex items-center gap-2.5">
-                                            <i class="fa-solid fa-music text-indigo-600"></i>
-                                            <span id="labelBtnAudio">Download Audio / Lagu (MP3)</span>
-                                        </span>
-                                        <span class="text-xs bg-slate-200 px-2.5 py-1 rounded-lg text-slate-600">MP3</span>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-
-                    <!-- RIWAYAT UNDUHAN LOKAL (Tersimpan di Browser Pengguna) -->
-                    <section id="historySection" class="hidden bg-white rounded-2xl border border-slate-200 p-5">
-                        <div class="flex items-center justify-between mb-3">
-                            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 flex items-center gap-2">
-                                <i class="fa-solid fa-clock-rotate-left text-indigo-600"></i> Riwayat Unduhan Terakhir Anda
-                            </h3>
-                            <button onclick="clearHistory()" class="text-xs font-semibold text-rose-500 hover:text-rose-700">Hapus Riwayat</button>
-                        </div>
-                        <div id="historyList" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-                    </section>
-
-                    <!-- SLOT IKLAN 4: MULTIPLEX NATIVE GRID -->
-                    <section id="adSlot4" class="bg-white rounded-2xl border border-slate-200 p-5">
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Rekomendasi Sponsor (Multiplex Ads)</span>
-                            <span class="text-[10px] text-slate-400">AdSense / MGID</span>
-                        </div>
-                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                            <div class="bg-slate-100 border border-dashed border-slate-300 rounded-xl p-3 text-center h-28 flex flex-col justify-center">
-                                <span class="text-xs font-semibold text-slate-500">Native Ad #1</span>
-                                <span class="text-[10px] text-slate-400 mt-1">Sponsor</span>
-                            </div>
-                            <div class="bg-slate-100 border border-dashed border-slate-300 rounded-xl p-3 text-center h-28 flex flex-col justify-center">
-                                <span class="text-xs font-semibold text-slate-500">Native Ad #2</span>
-                                <span class="text-[10px] text-slate-400 mt-1">Sponsor</span>
-                            </div>
-                            <div class="bg-slate-100 border border-dashed border-slate-300 rounded-xl p-3 text-center h-28 flex flex-col justify-center">
-                                <span class="text-xs font-semibold text-slate-500">Native Ad #3</span>
-                                <span class="text-[10px] text-slate-400 mt-1">Sponsor</span>
-                            </div>
-                            <div class="bg-slate-100 border border-dashed border-slate-300 rounded-xl p-3 text-center h-28 flex flex-col justify-center">
-                                <span class="text-xs font-semibold text-slate-500">Native Ad #4</span>
-                                <span class="text-[10px] text-slate-400 mt-1">Sponsor</span>
-                            </div>
-                        </div>
-                    </section>
-
-                </div>
-
-                <!-- KOLOM KANAN: SIDEBAR SKYSCRAPER AD & INFO RINGKAS (3/12) -->
-                <aside class="xl:col-span-3 flex flex-col gap-5 sticky top-20">
-                    <!-- SLOT IKLAN 5: RIGHT SIDEBAR AD -->
-                    <div id="adSlot5" class="w-full bg-white border-2 border-dashed border-slate-300 rounded-2xl p-4 flex flex-col items-center justify-center min-h-[340px] text-center">
-                        <span class="text-[10px] uppercase tracking-widest font-semibold text-slate-400 bg-slate-100 px-2 py-0.5 rounded mb-2">Sidebar Ad (300x250 / 160x600)</span>
-                        <p id="adText5" class="text-xs text-slate-500">Slot Iklan Kanan Sticky</p>
-                    </div>
-
-                    <!-- Kartu Panduan Singkat -->
-                    <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
-                        <h3 class="font-extrabold text-sm text-slate-900 flex items-center gap-2">
-                            <i class="fa-solid fa-circle-info text-indigo-600"></i> Cara Penggunaan
-                        </h3>
-                        <ol class="text-xs text-slate-600 space-y-2 list-decimal list-inside">
-                            <li>Salin tautan video, foto, atau lagu Suno AI.</li>
-                            <li>Klik tombol <strong>Tempel</strong> di kolom input utama.</li>
-                            <li>Tekan <strong>Download</strong> dan pilih resolusi HD atau MP3.</li>
-                        </ol>
-                    </div>
-                </aside>
-
-            </main>
-
-            <!-- FOOTER BERSIH (TANPA LINK ADMIN) -->
-            <footer class="bg-white border-t border-slate-200 mt-auto pb-20 pt-6 px-4 sm:px-6">
-                <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
-                    <p>&copy; 2026 <span id="footerBrandName">SaveVidPro</span>. All-in-One Media & AI Downloader.</p>
-                    <div class="flex flex-wrap justify-center gap-4 font-medium">
-                        <a href="#panduan" onclick="showMessage('Gunakan tautan publik dari platform yang didukung.', 'info')" class="hover:text-indigo-600">Panduan</a>
-                        <a href="#privasi" onclick="showMessage('Kami tidak menyimpan file media Anda di server.', 'info')" class="hover:text-indigo-600">Privasi</a>
-                        <a href="#dmca" onclick="showMessage('Seluruh hak cipta media dimiliki oleh kreator asli.', 'info')" class="hover:text-indigo-600">DMCA</a>
+                    <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-bold text-slate-500 group-hover:text-purple-500">
+                        <span>Dalam Pengembangan</span>
+                        <i data-lucide="clock" class="w-4 h-4"></i>
                     </div>
                 </div>
-            </footer>
-        </div>
-    </div>
 
-    <!-- SLOT IKLAN 6: STICKY BOTTOM ANCHOR AD -->
-    <div id="stickyBottomAd" class="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur border-t border-slate-300 shadow-lg z-40 px-3 py-2 flex items-center justify-center">
-        <div class="max-w-3xl w-full bg-slate-100 border border-dashed border-slate-300 rounded-lg h-12 flex items-center justify-between px-4">
-            <div class="text-left truncate pr-2">
-                <span class="text-[9px] uppercase font-bold text-indigo-600 block">Sticky Anchor Ad (320x50 / 728x90)</span>
-                <span id="adText6" class="text-xs text-slate-700 font-medium truncate block">Iklan melayang di bawah layar (bisa ditutup)</span>
+                <!-- CARD 3: YOUTUBE VIDEO & MP3 -->
+                <div onclick="handleUpcomingTool('YouTube Video & MP3 Converter', 'yt.donldr.my.id')" class="cursor-pointer group bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 hover:border-rose-500/50 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-red-600 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                                <i data-lucide="youtube" class="w-6 h-6"></i>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 text-[11px] font-bold">Segera Hadir</span>
+                        </div>
+                        <h3 class="font-extrabold text-lg text-slate-900 dark:text-white group-hover:text-red-500 transition-colors">YouTube Shorts & MP3</h3>
+                        <p class="text-xs font-mono text-slate-400 mb-2">yt.donldr.my.id</p>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Konversi video YouTube dan YouTube Shorts menjadi file MP4 HD atau audio MP3 berkecepatan tinggi.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-bold text-slate-500 group-hover:text-red-500">
+                        <span>Dalam Pengembangan</span>
+                        <i data-lucide="clock" class="w-4 h-4"></i>
+                    </div>
+                </div>
+
+                <!-- CARD 4: FACEBOOK VIDEO DOWNLOADER -->
+                <div onclick="handleUpcomingTool('Facebook Reels & Video HD', 'fb.donldr.my.id')" class="cursor-pointer group bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 hover:border-blue-500/50 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-blue-600 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                                <i data-lucide="facebook" class="w-6 h-6"></i>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 text-[11px] font-bold">Segera Hadir</span>
+                        </div>
+                        <h3 class="font-extrabold text-lg text-slate-900 dark:text-white group-hover:text-blue-500 transition-colors">Facebook Downloader</h3>
+                        <p class="text-xs font-mono text-slate-400 mb-2">fb.donldr.my.id</p>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Unduh video Facebook Watch dan FB Reels dalam resolusi 720p dan 1080p Full HD tanpa aplikasi tambahan.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-bold text-slate-500 group-hover:text-blue-500">
+                        <span>Dalam Pengembangan</span>
+                        <i data-lucide="clock" class="w-4 h-4"></i>
+                    </div>
+                </div>
+
+                <!-- CARD 5: X / TWITTER DOWNLOADER -->
+                <div onclick="handleUpcomingTool('X / Twitter Video & GIF Saver', 'x.donldr.my.id')" class="cursor-pointer group bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 hover:border-slate-500 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-zinc-900 dark:bg-zinc-800 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                                <span class="font-black text-xl">𝕏</span>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 text-[11px] font-bold">Segera Hadir</span>
+                        </div>
+                        <h3 class="font-extrabold text-lg text-slate-900 dark:text-white">X / Twitter Downloader</h3>
+                        <p class="text-xs font-mono text-slate-400 mb-2">x.donldr.my.id</p>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Simpan video dan GIF dari postingan X (Twitter) dengan berbagai pilihan resolusi MP4 secara instan.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-bold text-slate-500">
+                        <span>Dalam Pengembangan</span>
+                        <i data-lucide="clock" class="w-4 h-4"></i>
+                    </div>
+                </div>
+
+                <!-- CARD 6: PINTEREST VIDEO & IMAGE -->
+                <div onclick="handleUpcomingTool('Pinterest Video & Pin HD', 'pin.donldr.my.id')" class="cursor-pointer group bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 hover:border-rose-600/50 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-rose-600 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                                <i data-lucide="pin" class="w-6 h-6"></i>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 text-[11px] font-bold">Segera Hadir</span>
+                        </div>
+                        <h3 class="font-extrabold text-lg text-slate-900 dark:text-white group-hover:text-rose-500 transition-colors">Pinterest Downloader</h3>
+                        <p class="text-xs font-mono text-slate-400 mb-2">pin.donldr.my.id</p>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Unduh video ide Pinterest, GIF, dan gambar resolusi asli tanpa terkompresi langsung ke perangkat Anda.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-bold text-slate-500 group-hover:text-rose-500">
+                        <span>Dalam Pengembangan</span>
+                        <i data-lucide="clock" class="w-4 h-4"></i>
+                    </div>
+                </div>
+
             </div>
-            <button onclick="document.getElementById('stickyBottomAd').remove()" class="w-7 h-7 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-600 flex items-center justify-center text-xs shrink-0" title="Tutup Iklan">
-                <i class="fa-solid fa-xmark"></i>
+
+            <!-- AD SLOT 2: MID-CONTENT MULTIPLEX / RECTANGLE AD -->
+            <div class="mt-12 max-w-4xl mx-auto">
+                <div class="text-[10px] uppercase tracking-widest text-slate-400 text-center mb-1">Sponsored Content</div>
+                <div class="ad-container min-h-[120px] w-full rounded-xl border border-dashed border-slate-300 dark:border-slate-700 flex items-center justify-center p-4 bg-white/70 dark:bg-slate-900/70">
+                    <span class="text-xs text-slate-400">Google AdSense Multiplex / Display Responsive Unit</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- KEUNGGULAN ECOSYSTEM DONLDR.MY.ID -->
+        <section id="keunggulan" class="py-12 bg-white dark:bg-slate-900/60 border-t border-slate-200 dark:border-slate-800 mt-8">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mb-3">Mengapa Memilih donldr.my.id?</h2>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base">Infrastruktur ringan berbasis edge-cloud untuk memastikan kecepatan unduh maksimal di seluruh perangkat.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+                        <div class="w-11 h-11 rounded-xl bg-pink-100 dark:bg-pink-950/60 text-brand-pink flex items-center justify-center mb-4">
+                            <i data-lucide="zap" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2">Kecepatan Server Tinggi</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Diproses menggunakan jaringan CDN global sehingga konversi tautan video dan MP3 berlangsung hanya dalam hitungan detik.</p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+                        <div class="w-11 h-11 rounded-xl bg-blue-100 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-4">
+                            <i data-lucide="shield-check" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2">Aman & Tanpa Registrasi</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Tidak perlu membuat akun, memasang aplikasi tambahan, atau memberikan akses ke akun media sosial pribadi Anda.</p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+                        <div class="w-11 h-11 rounded-xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-4">
+                            <i data-lucide="smartphone" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2">Kompatibel Semua Perangkat</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Berjalan lancar di browser Android (Chrome), iPhone/iPad (Safari), Windows, maupun macOS tanpa kendala.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEO FAQ SECTION -->
+        <section id="faq" class="py-12 max-w-4xl mx-auto px-4 sm:px-6">
+            <h2 class="text-2xl font-extrabold text-center mb-8">Pertanyaan Umum (FAQ)</h2>
+            <div class="space-y-3" itemscope itemtype="https://schema.org/FAQPage">
+                <details class="group bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 open:ring-1 open:ring-brand-pink/40" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="font-semibold cursor-pointer flex items-center justify-between list-none" itemprop="name">
+                        <span>Apa itu donldr.my.id?</span>
+                        <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform"></i>
+                    </summary>
+                    <div class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <p itemprop="text"><strong>donldr.my.id</strong> adalah portal utama yang menghubungkan berbagai alat pengunduh media sosial gratis, dimulai dari <strong>tiktok.donldr.my.id</strong> untuk mengunduh video TikTok tanpa watermark dalam kualitas HD dan MP3.</p>
+                    </div>
+                </details>
+
+                <details class="group bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4 open:ring-1 open:ring-brand-pink/40" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                    <summary class="font-semibold cursor-pointer flex items-center justify-between list-none" itemprop="name">
+                        <span>Apakah ada batasan jumlah unduhan harian?</span>
+                        <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform"></i>
+                    </summary>
+                    <div class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+                        <p itemprop="text">Tidak ada batasan sama sekali. Anda dapat menggunakan seluruh alat pengunduh di ekosistem donldr.my.id secara gratis tanpa kuota harian.</p>
+                    </div>
+                </details>
+            </div>
+        </section>
+    </main>
+
+    <!-- AD SLOT 3: STICKY ANCHOR AD (BOTTOM SCREEN) -->
+    <div id="ad-anchor-wrapper" class="fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] transition-transform duration-300">
+        <div class="max-w-4xl mx-auto px-3 py-1.5 relative flex items-center justify-center">
+            <button onclick="dismissAnchorAd()" aria-label="Tutup Iklan Bawah" class="absolute -top-6 right-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-500 hover:text-slate-800 dark:hover:text-white rounded-t-lg px-2 py-0.5 text-[10px] font-bold shadow-sm flex items-center gap-1">
+                <span>Tutup</span>
+                <i data-lucide="chevron-down" class="w-3 h-3"></i>
             </button>
+            <div class="ad-container min-h-[50px] sm:min-h-[60px] w-full rounded-lg border border-dashed border-slate-300 dark:border-slate-700 flex items-center justify-center px-3 py-1 bg-slate-50/70 dark:bg-slate-800/40">
+                <span class="text-[11px] text-slate-400 font-medium">Google AdSense Sticky Anchor Banner (320x50 / 728x90)</span>
+            </div>
         </div>
     </div>
 
-    <!-- MODAL KONFIRMASI UNDUHAN + SLOT IKLAN 7 -->
-    <div id="downloadModal" class="hidden fixed inset-0 bg-slate-950/75 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl text-center relative">
-            <button onclick="closeModal()" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-            <div class="w-12 h-12 bg-indigo-600 text-white rounded-full flex items-center justify-center mx-auto mb-3 text-xl shadow-md">
-                <i class="fa-solid fa-cloud-arrow-down"></i>
+    <!-- MODAL KEBIJAKAN PRIVASI & KETENTUAN LAYANAN (STANDAR GOOGLE ADSENSE) -->
+    <div id="legal-modal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-3xl max-h-[85vh] rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col overflow-hidden">
+            <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-900/90">
+                <div class="flex items-center gap-2">
+                    <button onclick="switchLegalTab('privacy')" id="legal-tab-privacy" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-brand-pink text-white transition">
+                        Kebijakan Privasi
+                    </button>
+                    <button onclick="switchLegalTab('terms')" id="legal-tab-terms" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition">
+                        Ketentuan Layanan
+                    </button>
+                </div>
+                <button onclick="closeLegalModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-200/50 dark:hover:bg-slate-800 transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
             </div>
-            <h3 class="font-extrabold text-lg text-slate-900 mb-1">File Anda Siap Diunduh!</h3>
-            <p id="modalFormatText" class="text-xs text-slate-500 mb-4">MP4 Full HD (1080p)</p>
 
-            <div id="adSlot7" class="w-full bg-slate-100 border-2 border-dashed border-slate-300 rounded-xl h-44 flex flex-col items-center justify-center mb-4 p-3">
-                <span class="text-[10px] font-bold uppercase text-slate-400">Modal Ad Slot (300x250)</span>
-                <p id="adText7" class="text-xs text-slate-500 mt-1">Iklan tampil sebelum unduhan dimulai</p>
+            <div class="p-6 overflow-y-auto text-sm text-slate-600 dark:text-slate-300 space-y-4 leading-relaxed">
+                <div id="legal-content-privacy" class="space-y-4">
+                    <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">Kebijakan Privasi (Privacy Policy) - donldr.my.id</h2>
+                    <p class="text-xs text-slate-400">Terakhir diperbarui: Desember 2026</p>
+                    <p>Di <strong>donldr.my.id</strong> (beserta seluruh subdomain layanannya), privasi pengunjung kami adalah prioritas utama. Dokumen ini menjelaskan jenis informasi yang dikumpulkan dan digunakan oleh jaringan situs kami.</p>
+                    
+                    <h3 class="font-bold text-slate-900 dark:text-white text-base">1. File Log & Analitik</h3>
+                    <p>Kami menggunakan file log standar untuk menganalisis tren dan menjaga performa server. Kami tidak pernah menyimpan salinan media berhak cipta di server kami.</p>
+
+                    <h3 class="font-bold text-slate-900 dark:text-white text-base">2. Cookie Google AdSense</h3>
+                    <p>Google sebagai vendor pihak ketiga menggunakan cookie DART untuk menayangkan iklan berdasarkan kunjungan pengguna ke <strong>donldr.my.id</strong> dan situs web lainnya. Anda dapat menonaktifkan penggunaan cookie DART melalui <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer" class="text-brand-pink underline">Kebijakan Privasi Iklan Google</a>.</p>
+                </div>
+
+                <div id="legal-content-terms" class="hidden space-y-4">
+                    <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">Ketentuan Layanan (Terms of Service) - donldr.my.id</h2>
+                    <p class="text-xs text-slate-400">Terakhir diperbarui: Desember 2026</p>
+                    <p>Dengan mengakses portal <strong>donldr.my.id</strong>, Anda menyetujui bahwa alat yang disediakan hanya digunakan untuk mengunduh konten publik untuk penggunaan pribadi dan non-komersial.</p>
+                    <p>Seluruh hak cipta atas konten media tetap menjadi milik masing-masing kreator asli dan platform terkait. Portal ini bersifat independen dan tidak berafiliasi dengan TikTok, Meta (Instagram/Facebook), Google (YouTube), maupun X Corp.</p>
+                </div>
             </div>
 
-            <a id="finalDownloadLink" href="#" target="_blank" rel="noopener noreferrer" onclick="closeModal()" class="block w-full py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-sm shadow-md transition">
-                Mulai Unduhan Sekarang
-            </a>
+            <div class="p-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/90 flex justify-end">
+                <button onclick="closeLegalModal()" class="px-5 py-2 rounded-xl bg-slate-900 dark:bg-brand-pink text-white text-xs sm:text-sm font-bold hover:opacity-90 transition">
+                    Saya Mengerti & Tutup
+                </button>
+            </div>
         </div>
     </div>
 
-    <!-- JAVASCRIPT CORE + PWA + SINKRONISASI ADMIN -->
+    <!-- FOOTER -->
+    <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-8 pb-24 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+            <div class="flex items-center gap-2">
+                <span class="font-bold text-slate-800 dark:text-slate-200">donldr.my.id</span>
+                <span>&copy; 2026. All-in-One Media Downloader Portal.</span>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-5">
+                <a href="https://tiktok.donldr.my.id" class="hover:text-brand-pink transition font-semibold">TikTok Downloader</a>
+                <button onclick="openLegalModal('privacy')" class="hover:text-brand-pink transition font-medium">Kebijakan Privasi</button>
+                <button onclick="openLegalModal('terms')" class="hover:text-brand-pink transition font-medium">Ketentuan Layanan</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
     <script>
-        // ============================================================
-        // 1. KONFIGURASI DEFAULT & SINKRONISASI DARI MIMIN.HTML
-        // ============================================================
-        const DEFAULT_API_ENDPOINT = "https://savidpro.vercel.app/api/download";
-        const STORAGE_CONFIG_KEY = "savevidpro_admin_config_v1";
-        const STORAGE_HISTORY_KEY = "savevidpro_download_history_v1";
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            initTheme();
+            setupSmartRouter();
+        });
 
-        function getAppConfig() {
-            try {
-                const saved = localStorage.getItem(STORAGE_CONFIG_KEY);
-                if (saved) return JSON.parse(saved);
-            } catch (e) {}
-            return {
-                brandName: "SaveVidPro",
-                apiEndpoint: DEFAULT_API_ENDPOINT,
-                adsEnabled: true,
-                adTexts: {
-                    ad1: "Slot Iklan Utama Atas (Dikelola dari Dashboard Admin)",
-                    ad2: "Slot Iklan Utama Tepat di Bawah Form Download",
-                    ad3: "⚡ Download Kecepatan Penuh Tanpa Batas (Klik Iklan)",
-                    ad5: "Slot Iklan Kanan Sticky",
-                    ad6: "Iklan melayang di bawah layar (bisa ditutup)",
-                    ad7: "Iklan tampil sebelum unduhan dimulai"
-                },
-                enabledPlatforms: {
-                    tiktok: true,
-                    instagram: true,
-                    facebook: true,
-                    youtube: true,
-                    x: true,
-                    threads: true,
-                    pinterest: true,
-                    snackvideo: true,
-                    suno: true
-                }
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = {
+                success: 'bg-emerald-600 text-white',
+                error: 'bg-rose-600 text-white',
+                info: 'bg-slate-900 dark:bg-slate-800 text-white border border-slate-700'
             };
+            toast.className = `${colors[type] || colors.info} px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center justify-between gap-3 pointer-events-auto transform transition-all duration-300 translate-y-2 opacity-0`;
+            toast.innerHTML = `<span>${message}</span>`;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
         }
 
-        const appConfig = getAppConfig();
-
-        // Terapkan konfigurasi dari mimin.html ke tampilan beranda
-        function applyAdminConfig() {
-            if (appConfig.brandName) {
-                document.getElementById('appBrandName').textContent = appConfig.brandName;
-                document.getElementById('footerBrandName').textContent = appConfig.brandName;
-                document.title = `${appConfig.brandName} — All-in-One Social Media & AI Music Downloader`;
+        function initTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
             }
+            document.getElementById('theme-toggle').addEventListener('click', () => {
+                document.documentElement.classList.toggle('dark');
+                const isDark = document.documentElement.classList.contains('dark');
+                localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            });
+        }
 
-            // Atur visibilitas iklan & teks iklan
-            const adIds = ['adSlot1', 'adSlot2', 'adSlot3', 'adSlot4', 'adSlot5', 'stickyBottomAd', 'adSlot7'];
-            adIds.forEach(id => {
-                const el = document.getElementById(id);
-                if (el) el.style.display = appConfig.adsEnabled ? '' : 'none';
+        function setupSmartRouter() {
+            document.getElementById('portal-paste-btn').addEventListener('click', async () => {
+                try {
+                    const text = await navigator.clipboard.readText();
+                    document.getElementById('portal-url-input').value = text;
+                    showToast('Tautan berhasil ditempel!', 'success');
+                } catch (err) {
+                    showToast('Silakan tempel tautan secara manual (Ctrl+V / Tekan Lama).', 'info');
+                }
             });
 
-            if (appConfig.adTexts) {
-                if (appConfig.adTexts.ad1) document.getElementById('adText1').textContent = appConfig.adTexts.ad1;
-                if (appConfig.adTexts.ad2) document.getElementById('adText2').textContent = appConfig.adTexts.ad2;
-                if (appConfig.adTexts.ad3) document.getElementById('adText3').textContent = appConfig.adTexts.ad3;
-                if (appConfig.adTexts.ad5) document.getElementById('adText5').textContent = appConfig.adTexts.ad5;
-                if (appConfig.adTexts.ad6) document.getElementById('adText6').textContent = appConfig.adTexts.ad6;
-                if (appConfig.adTexts.ad7) document.getElementById('adText7').textContent = appConfig.adTexts.ad7;
-            }
+            document.getElementById('smart-router-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const rawUrl = document.getElementById('portal-url-input').value.trim().toLowerCase();
 
-            // Sembunyikan platform yang dinonaktifkan admin
-            if (appConfig.enabledPlatforms) {
-                Object.entries(appConfig.enabledPlatforms).forEach(([plat, isEnabled]) => {
-                    const navBtn = document.querySelector(`.platform-nav[data-platform="${plat}"]`);
-                    const chipBtn = document.querySelector(`[data-chip="${plat}"]`);
-                    if (navBtn) navBtn.style.display = isEnabled ? '' : 'none';
-                    if (chipBtn) chipBtn.style.display = isEnabled ? '' : 'none';
-                });
-            }
-        }
-
-        // ============================================================
-        // 2. DATA TEMA & KONFIGURASI TIAP PLATFORM
-        // ============================================================
-        const PLATFORMS = {
-            all: {
-                name: "Semua Platform",
-                title: "All-in-One Video & Audio Downloader",
-                desc: "Tempel tautan dari TikTok, IG Reels, Facebook, YouTube & Shorts, X, Threads, Pinterest, SnackVideo, atau Suno AI untuk mengunduh kualitas HD.",
-                placeholder: "Tempel tautan video, foto, atau lagu di sini...",
-                badge: "Deteksi Otomatis 9 Platform",
-                icon: "fa-solid fa-wand-magic-sparkles",
-                heroClass: "from-slate-900 via-indigo-950 to-slate-900",
-                btnClass: "bg-indigo-600 hover:bg-indigo-700"
-            },
-            tiktok: {
-                name: "TikTok",
-                title: "TikTok Video & MP3 Downloader Tanpa Watermark",
-                desc: "Simpan video TikTok kualitas Full HD (MP4) tanpa logo/tanda air atau ekstrak musiknya (MP3) dalam hitungan detik.",
-                placeholder: "Tempel tautan TikTok (https://vt.tiktok.com/...)",
-                badge: "TikTok No Watermark HD",
-                icon: "fa-brands fa-tiktok",
-                heroClass: "from-slate-950 via-zinc-900 to-rose-950",
-                btnClass: "bg-rose-600 hover:bg-rose-700"
-            },
-            instagram: {
-                name: "Instagram Reels",
-                title: "Instagram Reels, Video & Foto Downloader",
-                desc: "Unduh video Instagram Reels, postingan feed, carousel, dan foto resolusi asli (1080p) gratis tanpa login.",
-                placeholder: "Tempel tautan Reels atau IG (https://www.instagram.com/reel/...)",
-                badge: "Instagram Reels & Post HD",
-                icon: "fa-brands fa-instagram",
-                heroClass: "from-purple-900 via-pink-700 to-orange-600",
-                btnClass: "bg-pink-600 hover:bg-pink-700"
-            },
-            facebook: {
-                name: "Facebook",
-                title: "Facebook Video & FB Reels Downloader",
-                desc: "Unduh video publik Facebook, FB Reels, dan tautan pendek fb.watch dalam resolusi Full HD 1080p atau SD.",
-                placeholder: "Tempel tautan Facebook (https://www.facebook.com/... atau fb.watch)",
-                badge: "Facebook & Reels HD",
-                icon: "fa-brands fa-facebook",
-                heroClass: "from-blue-900 via-blue-700 to-sky-800",
-                btnClass: "bg-blue-600 hover:bg-blue-700"
-            },
-            youtube: {
-                name: "YouTube & Shorts",
-                title: "YouTube & YT Shorts Downloader HD & MP3",
-                desc: "Unduh video YouTube maupun video vertikal YouTube Shorts resolusi 1080p Full HD, 720p, atau konversi ke MP3.",
-                placeholder: "Tempel tautan YouTube atau Shorts (https://youtube.com/shorts/...)",
-                badge: "YouTube 1080p & Shorts",
-                icon: "fa-brands fa-youtube",
-                heroClass: "from-neutral-950 via-red-950 to-neutral-900",
-                btnClass: "bg-red-600 hover:bg-red-700"
-            },
-            x: {
-                name: "X (Twitter)",
-                title: "X (Twitter) Video & GIF Downloader",
-                desc: "Simpan video dari postingan X (Twitter) dan animasi GIF ke dalam format MP4 berkualitas tinggi (1080p / 720p).",
-                placeholder: "Tempel tautan X atau Twitter (https://x.com/.../status/...)",
-                badge: "X / Twitter Video & GIF",
-                icon: "fa-brands fa-x-twitter",
-                heroClass: "from-black via-slate-900 to-sky-950",
-                btnClass: "bg-sky-500 hover:bg-sky-600"
-            },
-            threads: {
-                name: "Threads",
-                title: "Threads Video, Foto & Voice Downloader",
-                desc: "Unduh video dari postingan Threads (by Instagram), foto resolusi asli, dan rekaman suara ke format MP4/MP3.",
-                placeholder: "Tempel tautan Threads (https://www.threads.net/@.../post/...)",
-                badge: "Threads Media HD",
-                icon: "fa-brands fa-threads",
-                heroClass: "from-neutral-950 via-neutral-900 to-zinc-800",
-                btnClass: "bg-neutral-900 hover:bg-black"
-            },
-            pinterest: {
-                name: "Pinterest",
-                title: "Pinterest Video MP4, Foto HD & GIF Downloader",
-                desc: "Simpan video Pinterest MP4 kualitas HD, gambar wallpaper resolusi asli (JPG/PNG), dan animasi GIF dari pinterest.com atau pin.it.",
-                placeholder: "Tempel tautan Pinterest (https://pin.it/... atau pinterest.com)",
-                badge: "Pinterest Video • Foto • GIF",
-                icon: "fa-brands fa-pinterest",
-                heroClass: "from-red-900 via-rose-700 to-red-800",
-                btnClass: "bg-rose-600 hover:bg-rose-700"
-            },
-            snackvideo: {
-                name: "SnackVideo",
-                title: "SnackVideo Downloader Tanpa Watermark",
-                desc: "Unduh video SnackVideo kualitas HD (MP4) tanpa logo watermark dan simpan musiknya (MP3) dari snackvideo.com atau sck.io.",
-                placeholder: "Tempel tautan SnackVideo (https://sck.io/... atau snackvideo.com)",
-                badge: "SnackVideo No Watermark",
-                icon: "fa-solid fa-clapperboard",
-                heroClass: "from-amber-700 via-orange-600 to-yellow-600",
-                btnClass: "bg-orange-600 hover:bg-orange-700"
-            },
-            suno: {
-                name: "Suno AI Music",
-                title: "Suno AI Music & Song Downloader (MP3 / WAV / MP4)",
-                desc: "Ekstrak lagu buatan Suno AI langsung dari CDN dalam format MP3 320kbps, WAV Lossless, Video MP4, dan Cover Art HD.",
-                placeholder: "Tempel tautan lagu Suno AI (https://suno.com/song/...)",
-                badge: "Suno AI Studio Audio",
-                icon: "fa-solid fa-music",
-                heroClass: "from-orange-900 via-pink-900 to-purple-950",
-                btnClass: "bg-orange-600 hover:bg-orange-700"
-            }
-        };
-
-        let activePlatform = "all";
-
-        // ============================================================
-        // 3. INTERAKSI SIDEBAR (COLLAPSE ICON MODE & MOBILE DRAWER)
-        // ============================================================
-        const sidebar = document.getElementById('sidebar');
-        const mobileBackdrop = document.getElementById('mobileBackdrop');
-        const collapseIcon = document.getElementById('collapseIcon');
-
-        function toggleSidebarCollapse() {
-            const isCollapsed = sidebar.classList.toggle('sidebar-collapsed');
-            if (isCollapsed) {
-                sidebar.classList.remove('w-64');
-                sidebar.classList.add('w-20');
-                collapseIcon.classList.replace('fa-angles-left', 'fa-angles-right');
-            } else {
-                sidebar.classList.remove('w-20');
-                sidebar.classList.add('w-64');
-                collapseIcon.classList.replace('fa-angles-right', 'fa-angles-left');
-            }
-        }
-
-        function toggleMobileSidebar() {
-            const isClosed = sidebar.classList.contains('-translate-x-full');
-            if (isClosed) {
-                sidebar.classList.remove('-translate-x-full');
-                mobileBackdrop.classList.remove('hidden');
-            } else {
-                sidebar.classList.add('-translate-x-full');
-                mobileBackdrop.classList.add('hidden');
-            }
-        }
-
-        function selectPlatform(key) {
-            const cfg = PLATFORMS[key] || PLATFORMS.all;
-            activePlatform = key;
-
-            // Update status aktif di sidebar
-            document.querySelectorAll('.nav-item[data-platform]').forEach(btn => {
-                if (btn.dataset.platform === key) {
-                    btn.classList.add('bg-indigo-600', 'text-white', 'shadow-md');
-                    btn.classList.remove('text-slate-300', 'hover:bg-slate-800/80');
+                if (rawUrl.includes('tiktok.com')) {
+                    showToast('Tautan TikTok terdeteksi! Mengalihkan ke tiktok.donldr.my.id...', 'success');
+                    setTimeout(() => {
+                        window.location.href = `https://tiktok.donldr.my.id/?url=${encodeURIComponent(document.getElementById('portal-url-input').value.trim())}`;
+                    }, 800);
+                } else if (rawUrl.includes('instagram.com')) {
+                    showToast('Modul Instagram Downloader (ig.donldr.my.id) sedang dalam tahap rilis!', 'info');
+                } else if (rawUrl.includes('youtube.com') || rawUrl.includes('youtu.be')) {
+                    showToast('Modul YouTube Downloader (yt.donldr.my.id) sedang dalam tahap rilis!', 'info');
+                } else if (rawUrl.includes('facebook.com') || rawUrl.includes('fb.watch')) {
+                    showToast('Modul Facebook Downloader (fb.donldr.my.id) sedang dalam tahap rilis!', 'info');
+                } else if (rawUrl.includes('twitter.com') || rawUrl.includes('x.com')) {
+                    showToast('Modul X/Twitter Downloader (x.donldr.my.id) sedang dalam tahap rilis!', 'info');
                 } else {
-                    btn.classList.remove('bg-indigo-600', 'text-white', 'shadow-md');
-                    btn.classList.add('text-slate-300', 'hover:bg-slate-800/80');
+                    showToast('Saat ini server aktif mendukung tautan TikTok. Mengalihkan ke TikTok Downloader...', 'info');
+                    setTimeout(() => {
+                        window.location.href = 'https://tiktok.donldr.my.id';
+                    }, 1200);
                 }
             });
-
-            // Update Hero Card & Topbar
-            document.getElementById('breadcrumbPlatform').textContent = cfg.name;
-            document.getElementById('topbarSubtitle').textContent = cfg.title;
-            document.getElementById('heroBadgeIcon').className = `${cfg.icon} text-white`;
-            document.getElementById('heroBadgeText').textContent = cfg.badge;
-            document.getElementById('heroTitle').textContent = cfg.title;
-            document.getElementById('heroDesc').textContent = cfg.desc;
-            document.getElementById('mediaUrlInput').placeholder = cfg.placeholder;
-            document.getElementById('inputPlatformIcon').className = `${cfg.icon} text-indigo-600 pl-2 sm:pl-3.5 text-base sm:text-lg shrink-0`;
-
-            const heroCard = document.getElementById('heroCard');
-            heroCard.className = `bg-gradient-to-br ${cfg.heroClass} text-white rounded-3xl shadow-xl p-6 sm:p-9 text-center relative overflow-hidden transition-all duration-300`;
-
-            // Tutup drawer mobile otomatis setelah memilih platform
-            if (window.innerWidth < 1024 && !sidebar.classList.contains('-translate-x-full')) {
-                toggleMobileSidebar();
-            }
-
-            document.getElementById('mediaUrlInput').focus();
         }
 
-        // ============================================================
-        // 4. DETEKSI PLATFORM OTOMATIS & EKSTRAKSI MEDIA
-        // ============================================================
-        function detectPlatformFromUrl(url) {
-            const lower = url.toLowerCase();
-            if (lower.includes('tiktok.com')) return 'tiktok';
-            if (lower.includes('instagram.com') || lower.includes('instagr.am')) return 'instagram';
-            if (lower.includes('facebook.com') || lower.includes('fb.watch') || lower.includes('fb.com')) return 'facebook';
-            if (lower.includes('youtube.com') || lower.includes('youtu.be')) return 'youtube';
-            if (lower.includes('x.com') || lower.includes('twitter.com') || lower.includes('t.co')) return 'x';
-            if (lower.includes('threads.net') || lower.includes('threads.com')) return 'threads';
-            if (lower.includes('pinterest.') || lower.includes('pin.it')) return 'pinterest';
-            if (lower.includes('snackvideo.com') || lower.includes('sck.io') || lower.includes('kwai')) return 'snackvideo';
-            if (lower.includes('suno.com') || lower.includes('suno.ai')) return 'suno';
-            return 'all';
+        function handleUpcomingTool(name, domain) {
+            showToast(`${name} (${domain}) segera hadir! Gunakan TikTok Downloader yang sudah aktif.`, 'info');
         }
 
-        const form = document.getElementById('universalForm');
-        const urlInput = document.getElementById('mediaUrlInput');
-        const loadingState = document.getElementById('loadingState');
-        const resultSection = document.getElementById('resultSection');
-        const statusMessage = document.getElementById('statusMessage');
-
-        async function handlePaste() {
-            try {
-                const text = await navigator.clipboard.readText();
-                urlInput.value = text;
-                const detected = detectPlatformFromUrl(text);
-                if (detected !== 'all') selectPlatform(detected);
-                showMessage('Tautan berhasil ditempel!', 'success');
-            } catch (err) {
-                urlInput.focus();
-                showMessage('Silakan tekan Ctrl+V atau tahan kolom input untuk menempel tautan.', 'info');
-            }
+        function dismissAnchorAd() {
+            const anchor = document.getElementById('ad-anchor-wrapper');
+            if (anchor) anchor.classList.add('translate-y-full');
         }
 
-        function showMessage(msg, type) {
-            statusMessage.textContent = msg;
-            statusMessage.classList.remove('hidden', 'bg-red-500/20', 'border-red-400/50', 'bg-emerald-500/20', 'border-emerald-400/50', 'bg-white/15', 'border-white/30', 'border');
-            statusMessage.classList.add('border', 'text-white');
-            if (type === 'error') statusMessage.classList.add('bg-red-500/20', 'border-red-400/50');
-            else if (type === 'success') statusMessage.classList.add('bg-emerald-500/20', 'border-emerald-400/50');
-            else statusMessage.classList.add('bg-white/15', 'border-white/30');
-
-            setTimeout(() => statusMessage.classList.add('hidden'), 4500);
+        function openLegalModal(tab = 'privacy') {
+            document.getElementById('legal-modal').classList.remove('hidden');
+            switchLegalTab(tab);
         }
 
-        function saveToHistory(item) {
-            try {
-                let history = JSON.parse(localStorage.getItem(STORAGE_HISTORY_KEY) || "[]");
-                history = history.filter(h => h.url !== item.url);
-                history.unshift(item);
-                if (history.length > 6) history = history.slice(0, 6);
-                localStorage.setItem(STORAGE_HISTORY_KEY, JSON.stringify(history));
-                renderHistory();
-            } catch (e) {}
+        function closeLegalModal() {
+            document.getElementById('legal-modal').classList.add('hidden');
         }
 
-        function renderHistory() {
-            try {
-                const history = JSON.parse(localStorage.getItem(STORAGE_HISTORY_KEY) || "[]");
-                const sec = document.getElementById('historySection');
-                const list = document.getElementById('historyList');
-                if (!history.length) {
-                    sec.classList.add('hidden');
-                    return;
-                }
-                sec.classList.remove('hidden');
-                list.innerHTML = history.map(item => `
-                    <div class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
-                        <img src="${item.thumb || 'https://placehold.co/80x80/0F172A/818CF8?text=HD'}" class="w-12 h-12 rounded-lg object-cover shrink-0 bg-slate-900" alt="Thumb">
-                        <div class="min-w-0 flex-grow">
-                            <span class="text-[10px] font-bold uppercase text-indigo-600">${item.platform}</span>
-                            <p class="text-xs font-bold text-slate-800 truncate">${item.title}</p>
-                        </div>
-                        <a href="${item.downloadUrl}" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-lg bg-indigo-100 hover:bg-indigo-600 text-indigo-600 hover:text-white flex items-center justify-center text-xs shrink-0 transition" title="Unduh Ulang">
-                            <i class="fa-solid fa-download"></i>
-                        </a>
-                    </div>
-                `).join('');
-            } catch (e) {}
-        }
+        function switchLegalTab(tab) {
+            const privacyContent = document.getElementById('legal-content-privacy');
+            const termsContent = document.getElementById('legal-content-terms');
+            const privacyBtn = document.getElementById('legal-tab-privacy');
+            const termsBtn = document.getElementById('legal-tab-terms');
 
-        function clearHistory() {
-            localStorage.removeItem(STORAGE_HISTORY_KEY);
-            renderHistory();
-        }
-
-        form.addEventListener('submit', async function(e) {
-            e.preventDefault();
-            const url = urlInput.value.trim();
-            if (!url) return;
-
-            const detectedKey = detectPlatformFromUrl(url);
-            if (detectedKey !== 'all' && appConfig.enabledPlatforms && appConfig.enabledPlatforms[detectedKey] === false) {
-                showMessage(`Platform ${PLATFORMS[detectedKey].name} sedang dinonaktifkan sementara oleh Admin.`, 'error');
-                return;
-            }
-
-            if (detectedKey !== 'all') {
-                selectPlatform(detectedKey);
-            }
-
-            const platName = PLATFORMS[detectedKey]?.name || "Sosial Media";
-            document.getElementById('loadingTitle').textContent = `Memproses Tautan ${platName}...`;
-
-            resultSection.classList.add('hidden');
-            loadingState.classList.remove('hidden');
-
-            try {
-                // 1. TIKTOK: Gunakan TikWM Public API langsung (cepat & hemat kuota Vercel)
-                if (detectedKey === 'tiktok') {
-                    const tikRes = await fetch(`https://www.tikwm.com/api/?url=${encodeURIComponent(url)}&hd=1`);
-                    const tikJson = await tikRes.json();
-                    if (tikJson.code === 0 && tikJson.data) {
-                        const v = tikJson.data;
-                        renderResult({
-                            platform: "TikTok",
-                            title: v.title || "Video TikTok Tanpa Watermark",
-                            author: v.author?.unique_id ? `@${v.author.unique_id}` : "@tiktok_creator",
-                            thumb: v.cover,
-                            hdUrl: v.hdplay || v.play,
-                            sdUrl: v.play,
-                            audioUrl: v.music,
-                            originalUrl: url
-                        });
-                        return;
-                    }
-                }
-
-                // 2. SUNO AI: Ekstrak langsung dari CDN jika URL mengandung UUID
-                if (detectedKey === 'suno') {
-                    const uuidMatch = url.match(/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/i);
-                    if (uuidMatch) {
-                        const id = uuidMatch[1];
-                        renderResult({
-                            platform: "Suno AI Music",
-                            title: `Suno AI Track (${id.slice(0, 8)})`,
-                            author: "@suno_creator",
-                            thumb: `https://cdn2.suno.ai/image_${id}.jpeg`,
-                            hdUrl: `https://cdn1.suno.ai/${id}.mp3`,
-                            sdUrl: `https://cdn1.suno.ai/${id}.mp4`,
-                            audioUrl: `https://cdn1.suno.ai/${id}.mp3`,
-                            isAudioPrimary: true,
-                            originalUrl: url
-                        });
-                        return;
-                    }
-                }
-
-                // 3. SEMUA PLATFORM LAINNYA -> Panggil API Vercel Anda (savidpro.vercel.app)
-                const backendUrl = appConfig.apiEndpoint || DEFAULT_API_ENDPOINT;
-                const response = await fetch(`${backendUrl}?url=${encodeURIComponent(url)}`);
-                const data = await response.json();
-
-                if (!response.ok) {
-                    throw new Error(data.detail || `Gagal mengambil media dari ${platName}. Pastikan tautan bersifat publik.`);
-                }
-
-                renderResult({
-                    platform: platName,
-                    title: data.title || `Media ${platName} Siap Diunduh`,
-                    author: data.author ? `@${data.author}` : `@creator`,
-                    thumb: data.thumbnail || data.image_url,
-                    hdUrl: data.download_url,
-                    sdUrl: data.sd_url || data.image_url || data.download_url,
-                    audioUrl: data.audio_url || data.download_url,
-                    originalUrl: url
-                });
-
-            } catch (error) {
-                loadingState.classList.add('hidden');
-                showMessage(error.message || 'Terjadi kesalahan saat memproses tautan. Coba periksa koneksi atau link Anda.', 'error');
-            }
-        });
-
-        function renderResult(res) {
-            loadingState.classList.add('hidden');
-
-            document.getElementById('resultPlatformBadge').textContent = `${res.platform} Siap Diunduh`;
-            document.getElementById('resultTag').textContent = `${res.platform} HD`;
-            document.getElementById('mediaTitle').textContent = res.title;
-            document.getElementById('mediaAuthor').textContent = res.author;
-            document.getElementById('mediaThumb').src = res.thumb || 'https://placehold.co/360x520/0F172A/818CF8?text=Media+Preview';
-
-            if (res.isAudioPrimary) {
-                document.getElementById('labelBtnHd').textContent = "Download Audio MP3 (320kbps)";
-                document.getElementById('badgeBtnHd').textContent = "MP3 HD";
-                document.getElementById('labelBtnSd').textContent = "Download Video MP4 (Visualizer)";
-                document.getElementById('badgeBtnSd').textContent = "MP4";
+            if (tab === 'privacy') {
+                privacyContent.classList.remove('hidden');
+                termsContent.classList.add('hidden');
+                privacyBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-brand-pink text-white transition';
+                termsBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition';
             } else {
-                document.getElementById('labelBtnHd').textContent = "Download MP4 HD (No Watermark)";
-                document.getElementById('badgeBtnHd').textContent = "1080p HD";
-                document.getElementById('labelBtnSd').textContent = "Download MP4 Standard / Foto";
-                document.getElementById('badgeBtnSd').textContent = "MP4 / JPG";
+                termsContent.classList.remove('hidden');
+                privacyContent.classList.add('hidden');
+                termsBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-brand-pink text-white transition';
+                privacyBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition';
             }
-
-            document.getElementById('btnDownloadHd').href = res.hdUrl || '#';
-            document.getElementById('btnDownloadSd').href = res.sdUrl || res.hdUrl || '#';
-            document.getElementById('btnDownloadAudio').href = res.audioUrl || res.hdUrl || '#';
-
-            resultSection.classList.remove('hidden');
-            resultSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-
-            saveToHistory({
-                platform: res.platform,
-                title: res.title,
-                thumb: res.thumb,
-                downloadUrl: res.hdUrl,
-                url: res.originalUrl
-            });
         }
-
-        function resetDownloader() {
-            urlInput.value = '';
-            resultSection.classList.add('hidden');
-            urlInput.focus();
-        }
-
-        function openAdModal(event, formatLabel) {
-            const targetUrl = event.currentTarget.getAttribute('href');
-            if (!targetUrl || targetUrl === '#') {
-                event.preventDefault();
-                showMessage('Tautan unduhan tidak tersedia.', 'error');
-                return;
-            }
-            if (!appConfig.adsEnabled) return; // Langsung unduh jika iklan dimatikan di admin
-            event.preventDefault();
-            document.getElementById('modalFormatText').textContent = formatLabel;
-            document.getElementById('finalDownloadLink').href = targetUrl;
-            document.getElementById('downloadModal').classList.remove('hidden');
-        }
-
-        function closeModal() {
-            document.getElementById('downloadModal').classList.add('hidden');
-        }
-
-        // ============================================================
-        // 5. DUKUNGAN PWA (INSTALL PROMPT & SERVICE WORKER DINAMIS)
-        // ============================================================
-        let deferredPrompt = null;
-
-        window.addEventListener('beforeinstallprompt', (e) => {
-            e.preventDefault();
-            deferredPrompt = e;
-            document.getElementById('installPwaBtn').classList.remove('hidden');
-            document.getElementById('topbarInstallBtn').classList.remove('hidden');
-        });
-
-        async function installPWA() {
-            if (!deferredPrompt) {
-                showMessage('Untuk menginstal aplikasi: ketuk menu browser (⋮ / Bagikan) lalu pilih "Tambahkan ke Layar Utama / Install App".', 'info');
-                return;
-            }
-            deferredPrompt.prompt();
-            const { outcome } = await deferredPrompt.userChoice;
-            if (outcome === 'accepted') {
-                document.getElementById('installPwaBtn').classList.add('hidden');
-                document.getElementById('topbarInstallBtn').classList.add('hidden');
-            }
-            deferredPrompt = null;
-        }
-
-        // Daftarkan Service Worker inline agar PWA bekerja bahkan tanpa file sw.js terpisah
-        if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
-            const swCode = `
-                const CACHE_NAME = 'savevidpro-pwa-v1';
-                self.addEventListener('install', (e) => self.skipWaiting());
-                self.addEventListener('activate', (e) => e.waitUntil(clients.claim()));
-                self.addEventListener('fetch', (e) => {
-                    if (e.request.method !== 'GET') return;
-                    e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
-                });
-            `;
-            const swBlob = new Blob([swCode], { type: 'application/javascript' });
-            const swUrl = URL.createObjectURL(swBlob);
-            navigator.serviceWorker.register(swUrl).catch(() => {});
-        }
-
-        // Inisialisasi saat halaman dimuat
-        applyAdminConfig();
-        renderHistory();
     </script>
 </body>
 </html>
