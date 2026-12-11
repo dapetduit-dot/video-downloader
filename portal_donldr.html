@@ -6,7 +6,7 @@
     <meta name="robots" content="noindex, nofollow">
     <title>Admin Control Center - donldr.my.id</title>
 
-    <!-- Favicon Portal Utama donldr.my.id (SVG Data URI) -->
+    <!-- Favicon Portal Utama donldr.my.id -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fe2c55'/%3E%3Cstop offset='100%25' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2309090b'/%3E%3Cpath d='M32 16v22m0 0l-9-9m9 9l9-9M18 46h28' stroke='url(%23g)' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
 
     <!-- Google Fonts: Inter -->
@@ -60,12 +60,15 @@
                     <p class="text-xs text-slate-500">donldr.my.id</p>
                 </div>
             </div>
-            <p class="text-xs text-slate-500 mb-5">Masuk dengan akun administrator Supabase yang sudah diizinkan untuk portal utama.</p>
+            <p class="text-xs text-slate-500 mb-5">Masukkan kata sandi administrator untuk mengelola portal utama, RapidAPI/API Gratis, Google AdSense, dan Supabase. (Default demo: <code class="bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded font-bold text-brand-pink">admin123</code>)</p>
             <form id="admin-login-form" class="space-y-4">
-                <div><label class="block text-xs font-semibold uppercase text-slate-500 mb-1.5">Email Administrator</label><input type="email" id="admin-email-input" required autocomplete="username" value="damolkasepatu@gmail.com" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"></div>
-                <div><label class="block text-xs font-semibold uppercase text-slate-500 mb-1.5">Password</label><div class="relative"><input type="password" id="admin-password-input" required autocomplete="current-password" placeholder="Password Supabase" class="w-full px-4 py-3 pr-12 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"><button type="button" onclick="togglePasswordVisibility('admin-password-input', this)" aria-label="Tampilkan password" class="absolute inset-y-0 right-3 flex items-center text-slate-500"><i data-lucide="eye" class="w-4 h-4"></i></button></div></div>
-                <div id="login-sb-config-status" class="rounded-xl border border-emerald-200 bg-emerald-50 dark:bg-emerald-950/30 dark:border-emerald-900 p-3"><p class="text-xs font-semibold text-emerald-700 dark:text-emerald-300"><i data-lucide="check-circle-2" class="inline w-4 h-4 mr-1"></i>Koneksi Supabase dikelola aman melalui konfigurasi Cloudflare.</p></div>
-                <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-brand-pink to-blue-600 text-white font-bold text-sm">Masuk ke Dashboard Portal</button>
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-slate-500 mb-1.5">Password Administrator</label>
+                    <input type="password" id="admin-password-input" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-pink">
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-brand-pink to-blue-600 text-white font-bold text-sm hover:opacity-95 transition shadow-md">
+                    Masuk ke Dashboard Portal
+                </button>
             </form>
             <div class="mt-5 pt-4 border-t border-slate-200 dark:border-slate-800 text-center">
                 <a href="index.html" class="text-xs font-semibold text-slate-500 hover:text-brand-pink transition">&larr; Kembali ke Portal Utama</a>
@@ -140,8 +143,8 @@
                                 <span>Analitik & Statistik</span>
                             </button>
                             <button onclick="switchAdminTab('api')" id="tab-btn-api" class="admin-tab-btn w-full px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-3 transition">
-                                <i data-lucide="plug-zap" class="w-4 h-4 text-brand-pink"></i>
-                                <span>RapidAPI & API Engine</span>
+                                <i data-lucide="cpu" class="w-4 h-4 text-amber-500"></i>
+                                <span>RapidAPI & API Gratis</span>
                             </button>
                             <button onclick="switchAdminTab('adsense')" id="tab-btn-adsense" class="admin-tab-btn w-full px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-3 transition">
                                 <i data-lucide="badge-dollar-sign" class="w-4 h-4 text-emerald-500"></i>
@@ -158,10 +161,6 @@
                             <button onclick="switchAdminTab('seo')" id="tab-btn-seo" class="admin-tab-btn w-full px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-3 transition">
                                 <i data-lucide="search" class="w-4 h-4 text-purple-500"></i>
                                 <span>Pengaturan SEO</span>
-                            </button>
-                            <button onclick="switchAdminTab('website')" id="tab-btn-website" class="admin-tab-btn w-full px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-3 transition">
-                                <i data-lucide="settings-2" class="w-4 h-4 text-brand-pink"></i>
-                                <span>Pengaturan Website</span>
                             </button>
                         </nav>
                     </div>
@@ -185,7 +184,7 @@
                     <div class="hidden lg:flex items-center justify-between bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm mb-6">
                         <div>
                             <h1 class="text-xl font-extrabold text-slate-900 dark:text-white">Dashboard Administrator — donldr.my.id</h1>
-                            <p class="text-xs text-slate-500 mt-0.5">Pantau trafik portal utama, deteksi tautan platform, dan pendapatan Google AdSense.</p>
+                            <p class="text-xs text-slate-500 mt-0.5">Pantau trafik portal utama, konfigurasi RapidAPI/API Gratis, dan pendapatan Google AdSense.</p>
                         </div>
                         <div class="flex items-center gap-3">
                             <button id="theme-toggle-desk" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
@@ -252,6 +251,66 @@
                                 <h3 class="font-bold text-base mb-4">Platform Paling Banyak Dicari</h3>
                                 <div class="relative h-64 w-full flex items-center justify-center">
                                     <canvas id="platformChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB BARU: RAPIDAPI & API ENGINE GRATIS -->
+                    <div id="admin-tab-api" class="admin-tab-content hidden space-y-6">
+                        <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+                            <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                                <div class="flex items-center justify-between mb-3">
+                                    <h2 class="text-lg font-bold">Integrasi RapidAPI (Opsional / Prioritas)</h2>
+                                    <span class="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-[11px] font-bold">Free Tier Supported</span>
+                                </div>
+                                <p class="text-xs text-slate-500 mb-5">Secara bawaan, website sudah memakai <strong>API Gratis Tanpa Key</strong> (TikWM, Suno CDN, & Cobalt). Jika Anda punya akun RapidAPI gratis (seperti <em>Social Download All In One</em>), masukkan di sini sebagai server utama:</p>
+
+                                <form id="rapidapi-form" class="space-y-4">
+                                    <div>
+                                        <label class="block text-xs font-semibold uppercase text-slate-500 mb-1.5">X-RapidAPI-Host</label>
+                                        <input type="text" id="rapidapi-host" placeholder="zm-api.p.rapidapi.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-mono">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold uppercase text-slate-500 mb-1.5">X-RapidAPI-Key</label>
+                                        <input type="password" id="rapidapi-key" placeholder="Masukkan API Key dari rapidapi.com..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-mono">
+                                    </div>
+                                    <div class="flex items-center gap-3 pt-2">
+                                        <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-pink hover:bg-rose-600 text-white font-semibold text-sm transition">
+                                            Simpan RapidAPI
+                                        </button>
+                                        <button type="button" onclick="resetRapidApi()" class="px-4 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold text-sm transition">
+                                            Hapus Key
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+
+                            <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+                                <h3 class="text-lg font-bold">Status API Gratis Aktif (Tanpa Key)</h3>
+                                <p class="text-xs text-slate-500">Sistem otomatis menjalankan urutan mesin berikut ketika pengunjung mengklik tombol unduh:</p>
+                                <div class="space-y-2.5 text-xs">
+                                    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 flex items-center justify-between">
+                                        <div>
+                                            <div class="font-bold text-slate-900 dark:text-white">1. TikWM & TiklyDown Public API</div>
+                                            <div class="text-slate-500">Khusus TikTok HD No Watermark & MP3</div>
+                                        </div>
+                                        <span class="px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-400 font-bold">Aktif</span>
+                                    </div>
+                                    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 flex items-center justify-between">
+                                        <div>
+                                            <div class="font-bold text-slate-900 dark:text-white">2. Suno AI Direct CDN Resolver</div>
+                                            <div class="text-slate-500">Ekstrak langsung MP3 & MP4 dari suno.com</div>
+                                        </div>
+                                        <span class="px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-400 font-bold">Aktif</span>
+                                    </div>
+                                    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 flex items-center justify-between">
+                                        <div>
+                                            <div class="font-bold text-slate-900 dark:text-white">3. Cobalt Open Multi-Platform API</div>
+                                            <div class="text-slate-500">Instagram, YouTube, FB, X, Reddit, Vimeo, SoundCloud</div>
+                                        </div>
+                                        <span class="px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-400 font-bold">Aktif</span>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -337,32 +396,6 @@
                         </div>
                     </div>
 
-                    <!-- TAB API: RAPIDAPI CONFIGURATION (SERVER-SIDE ONLY) -->
-                    <div id="admin-tab-api" class="admin-tab-content hidden space-y-6">
-                        <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
-                            <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
-                                <h2 class="text-lg font-bold mb-2">RapidAPI Pro Engine</h2>
-                                <p class="text-xs text-slate-500 mb-5">RapidAPI opsional. API Key tidak disimpan di browser dan tidak ditampilkan pada dashboard. Konfigurasi dilakukan melalui Cloudflare Pages Environment Variables.</p>
-                                <div class="space-y-3 text-sm">
-                                    <div class="flex items-center justify-between gap-3 rounded-xl bg-slate-50 dark:bg-slate-800 p-3"><span class="text-slate-500">Status konfigurasi server</span><strong id="rapidapi-server-status">Memeriksa…</strong></div>
-                                    <div class="flex items-center justify-between gap-3 rounded-xl bg-slate-50 dark:bg-slate-800 p-3"><span class="text-slate-500">RapidAPI Host</span><strong id="rapidapi-server-host" class="font-mono text-xs">—</strong></div>
-                                    <button type="button" onclick="checkRapidApiServerStatus()" class="px-5 py-2.5 rounded-xl bg-brand-pink hover:bg-rose-600 text-white font-semibold text-sm">Periksa Status API</button>
-                                </div>
-                            </div>
-                            <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
-                                <h3 class="text-lg font-bold mb-2">Cara mengaktifkan RapidAPI</h3>
-                                <ol class="list-decimal pl-5 space-y-2 text-xs text-slate-500">
-                                    <li>Buka Cloudflare Dashboard → Workers & Pages → <strong>donldr-portal</strong>.</li>
-                                    <li>Pilih Settings → Variables and Secrets.</li>
-                                    <li>Tambahkan <code>RAPIDAPI_HOST</code> sebagai Text variable.</li>
-                                    <li>Tambahkan <code>RAPIDAPI_KEY</code> sebagai Secret, lalu masukkan API Key dari RapidAPI.</li>
-                                    <li>Redeploy project agar konfigurasi aktif.</li>
-                                </ol>
-                                <p class="text-xs text-amber-600 dark:text-amber-400 mt-4">Jangan masukkan API Key ke form frontend, localStorage, atau file GitHub.</p>
-                            </div>
-                        </div>
-                    </div>
-
                     <!-- TAB 4: SUPABASE CONNECTION & SQL SCHEMA -->
                     <div id="admin-tab-supabase" class="admin-tab-content hidden space-y-6">
                         <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
@@ -373,15 +406,15 @@
                                 <form id="supabase-form" class="space-y-4">
                                     <div>
                                         <label class="block text-xs font-semibold uppercase text-slate-500 mb-1.5">Supabase Project URL</label>
-                                        <input type="url" id="sb-url" readonly placeholder="Dikelola melalui Cloudflare" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+                                        <input type="url" id="sb-url" placeholder="https://xyzcompany.supabase.co" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
                                     </div>
                                     <div>
                                         <label class="block text-xs font-semibold uppercase text-slate-500 mb-1.5">Supabase Anon / Public Key</label>
-                                        <input type="text" id="sb-anon-key" readonly placeholder="Dikelola melalui Cloudflare" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+                                        <input type="password" id="sb-anon-key" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
                                     </div>
                                     <div class="flex items-center gap-3 pt-2">
                                         <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition">
-                                            Periksa Koneksi
+                                            Hubungkan & Simpan
                                         </button>
                                         <button type="button" onclick="disconnectSupabase()" class="px-4 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold text-sm transition">
                                             Reset
@@ -435,51 +468,6 @@ CREATE POLICY "Allow public read portal_logs" ON portal_logs FOR SELECT USING (t
                             </form>
                         </div>
                     </div>
-
-                    <div id="admin-tab-website" class="admin-tab-content hidden space-y-6">
-                        <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm max-w-4xl">
-                            <h2 class="text-lg font-bold mb-1">Pengaturan Identitas & Kontak Website</h2>
-                            <p class="text-xs text-slate-500 mb-5">Kelola identitas, kontak, dan tautan portal. Saat ini perubahan disimpan sebagai draft lokal pada browser admin; belum mengubah halaman publik secara otomatis.</p>
-                            <form id="website-settings-form" class="space-y-4">
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                    <div><label class="block text-xs font-semibold uppercase text-slate-500 mb-1.5">Nama Website</label><input id="site-name" required maxlength="80" value="DONLDR" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"></div>
-                                    <div><label class="block text-xs font-semibold uppercase text-slate-500 mb-1.5">Email Dukungan</label><input id="site-email" type="email" value="support@donldr.my.id" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"></div>
-                                    <div><label class="block text-xs font-semibold uppercase text-slate-500 mb-1.5">URL Website Utama</label><input id="site-url" type="url" value="https://donldr.my.id" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"></div>
-                                    <div><label class="block text-xs font-semibold uppercase text-slate-500 mb-1.5">URL Logo (opsional)</label><input id="site-logo" type="url" placeholder="https://donldr.my.id/assets/logo.png" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"></div>
-                                </div>
-                                <div><label class="block text-xs font-semibold uppercase text-slate-500 mb-1.5">Deskripsi Singkat</label><textarea id="site-description" rows="3" maxlength="300" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">Portal utama DONLDR untuk mengakses alat pengunduh media sosial.</textarea></div>
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                    <div><label class="block text-xs font-semibold uppercase text-slate-500 mb-1.5">URL Instagram (opsional)</label><input id="site-instagram" type="url" placeholder="https://instagram.com/..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"></div>
-                                    <div><label class="block text-xs font-semibold uppercase text-slate-500 mb-1.5">URL Facebook (opsional)</label><input id="site-facebook" type="url" placeholder="https://facebook.com/..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"></div>
-                                </div>
-                                <label class="flex items-center gap-3 text-sm"><input id="site-maintenance" type="checkbox" class="w-4 h-4 accent-rose-500"> Mode pemeliharaan (hanya penanda pengaturan; tidak memblokir pengunjung)</label>
-                                <div class="flex flex-wrap gap-3 pt-2"><button type="submit" class="px-6 py-2.5 rounded-xl bg-brand-pink hover:bg-rose-600 text-white font-semibold text-sm">Simpan Pengaturan Website</button><button type="button" onclick="loadWebsiteSettings()" class="px-5 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-sm font-semibold">Muat Ulang</button></div>
-                            </form>
-                            <div id="website-settings-status" class="mt-4 text-xs text-amber-600 dark:text-amber-400">Mode draft lokal: perubahan hanya tersimpan di browser ini dan belum diterapkan ke halaman publik.</div>
-                        </div>
-                        <div class="bg-slate-900 text-slate-200 p-6 rounded-2xl border border-slate-800 shadow-sm max-w-4xl">
-                            <h3 class="font-bold text-sm text-brand-cyan mb-2">SQL Pengaturan Website</h3>
-                            <p class="text-xs text-slate-400 mb-3">Jalankan sekali di Supabase SQL Editor. Kebijakan membaca data publik dan hanya admin terautentikasi yang boleh mengubahnya perlu disesuaikan sebelum penggunaan produksi.</p>
-                            <pre id="site-settings-sql" class="text-[11px] font-mono bg-slate-950 p-3.5 rounded-xl overflow-x-auto text-emerald-400 border border-slate-800 leading-relaxed">CREATE TABLE IF NOT EXISTS public.site_settings (
-  key TEXT PRIMARY KEY,
-  value JSONB NOT NULL DEFAULT '{}'::jsonb,
-  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
-ALTER TABLE public.site_settings ENABLE ROW LEVEL SECURITY;
-CREATE POLICY "Public can read site settings" ON public.site_settings FOR SELECT USING (true);
--- Jangan buat policy UPDATE/INSERT publik. Gunakan autentikasi admin dan policy berbasis role sebelum mengaktifkan penyimpanan cloud.</pre>
-                            <button type="button" onclick="copySiteSettingsSql()" class="mt-3 px-4 py-2 rounded-lg bg-slate-800 text-xs font-semibold">Salin SQL</button>
-                        </div>
-                        <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm max-w-4xl mt-6">
-                            <h2 class="text-lg font-bold mb-1">Keamanan Akun Administrator</h2>
-                            <p class="text-xs text-slate-500 mb-5">Ubah password akun Supabase yang digunakan untuk masuk ke dashboard.</p>
-                            <form id="admin-new-password-form" class="space-y-4 max-w-xl">
-                                <div><label class="block text-xs font-semibold uppercase text-slate-500 mb-1.5">Password Baru</label><div class="relative"><input id="admin-new-password" type="password" minlength="8" required autocomplete="new-password" placeholder="Minimal 8 karakter" class="w-full px-3.5 py-2.5 pr-12 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"><button type="button" onclick="togglePasswordVisibility('admin-new-password', this)" aria-label="Tampilkan password" class="absolute inset-y-0 right-3 flex items-center text-slate-500"><i data-lucide="eye" class="w-4 h-4"></i></button></div></div>
-                                <div><label class="block text-xs font-semibold uppercase text-slate-500 mb-1.5">Konfirmasi Password Baru</label><div class="relative"><input id="admin-confirm-password" type="password" minlength="8" required autocomplete="new-password" placeholder="Ulangi password baru" class="w-full px-3.5 py-2.5 pr-12 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"><button type="button" onclick="togglePasswordVisibility('admin-confirm-password', this)" aria-label="Tampilkan password" class="absolute inset-y-0 right-3 flex items-center text-slate-500"><i data-lucide="eye" class="w-4 h-4"></i></button></div></div>
-                                <button type="submit" class="px-6 py-2.5 rounded-xl bg-brand-pink hover:bg-rose-600 text-white font-semibold text-sm">Simpan Password Baru</button>
-                            </form>
-                        </div>
-                    </div>
                 </div>
             </div>
         </div>
@@ -488,6 +476,9 @@ CREATE POLICY "Public can read site settings" ON public.site_settings FOR SELECT
     <script>
         const STORAGE_KEY_PORTAL_LOGS = 'donldr_portal_logs_v1';
         const STORAGE_KEY_PORTAL_ADS = 'donldr_portal_ads_v1';
+        const STORAGE_KEY_PORTAL_SB = 'donldr_portal_sb_v1';
+        const STORAGE_KEY_PORTAL_API = 'donldr_portal_api_v1';
+        const STORAGE_KEY_PORTAL_AUTH = 'donldr_portal_admin_auth';
 
         let supabaseClient = null;
         let trafficChartInstance = null;
@@ -495,18 +486,19 @@ CREATE POLICY "Public can read site settings" ON public.site_settings FOR SELECT
 
         const seedPortalLogs = [
             { id: '1', input_url: 'https://vt.tiktok.com/ZSY12345/', platform: 'TikTok', target_subdomain: 'tiktok.donldr.my.id', device_type: 'Mobile', created_at: new Date(Date.now() - 3600000 * 1).toISOString() },
-            { id: '2', input_url: 'https://www.instagram.com/reel/C9x812/', platform: 'Instagram', target_subdomain: 'ig.donldr.my.id', device_type: 'Mobile', created_at: new Date(Date.now() - 3600000 * 3).toISOString() },
-            { id: '3', input_url: 'https://www.tiktok.com/@kreator/video/7391', platform: 'TikTok', target_subdomain: 'tiktok.donldr.my.id', device_type: 'Desktop', created_at: new Date(Date.now() - 3600000 * 6).toISOString() },
-            { id: '4', input_url: 'https://youtu.be/dQw4w9WgXcQ', platform: 'YouTube', target_subdomain: 'yt.donldr.my.id', device_type: 'Mobile', created_at: new Date(Date.now() - 3600000 * 14).toISOString() }
+            { id: '2', input_url: 'https://www.instagram.com/reel/C9x812/', platform: 'Instagram', target_subdomain: 'donldr.my.id', device_type: 'Mobile', created_at: new Date(Date.now() - 3600000 * 3).toISOString() },
+            { id: '3', input_url: 'https://suno.com/song/8a7b6c5d-1234', platform: 'Suno AI', target_subdomain: 'donldr.my.id', device_type: 'Desktop', created_at: new Date(Date.now() - 3600000 * 6).toISOString() },
+            { id: '4', input_url: 'https://youtu.be/dQw4w9WgXcQ', platform: 'YouTube', target_subdomain: 'donldr.my.id', device_type: 'Mobile', created_at: new Date(Date.now() - 3600000 * 14).toISOString() }
         ];
 
-        document.addEventListener('DOMContentLoaded', async () => {
+        document.addEventListener('DOMContentLoaded', () => {
             lucide.createIcons();
             initTheme();
             if (!localStorage.getItem(STORAGE_KEY_PORTAL_LOGS)) {
                 localStorage.setItem(STORAGE_KEY_PORTAL_LOGS, JSON.stringify(seedPortalLogs));
             }
-            await initSupabase();
+            initSupabase();
+            loadRapidApiConfig();
             loadAdSenseConfig();
             checkAdminSession();
             setupAdminListeners();
@@ -545,81 +537,69 @@ CREATE POLICY "Public can read site settings" ON public.site_settings FOR SELECT
             document.getElementById('theme-toggle-desk')?.addEventListener('click', toggleFn);
         }
 
-        function togglePasswordVisibility(inputId, button) {
-            const input = document.getElementById(inputId);
-            if (!input) return;
-            const reveal = input.type === 'password';
-            input.type = reveal ? 'text' : 'password';
-            const icon = button?.querySelector('i');
-            if (icon) { icon.setAttribute('data-lucide', reveal ? 'eye-off' : 'eye'); lucide.createIcons(); }
-            button?.setAttribute('aria-label', reveal ? 'Sembunyikan password' : 'Tampilkan password');
-        }
-
-        async function checkAdminSession() {
-            if (!supabaseClient) return;
-            try {
-                const { data: { session }, error } = await supabaseClient.auth.getSession();
-                if (error || !session) return;
-                const { data: { user }, error: userError } = await supabaseClient.auth.getUser();
-                if (userError || !user?.email) return;
-                const { data: admin, error: adminError } = await supabaseClient.from('admin_users').select('email').eq('email', user.email.toLowerCase()).maybeSingle();
-                if (adminError || !admin) { await supabaseClient.auth.signOut(); showToast('Akun ini tidak memiliki izin administrator portal.', 'error'); return; }
+        function checkAdminSession() {
+            if (sessionStorage.getItem(STORAGE_KEY_PORTAL_AUTH) === 'true') {
                 document.getElementById('admin-login-screen').classList.add('hidden');
                 document.getElementById('admin-dashboard-wrapper').classList.remove('hidden');
                 refreshAdminDashboard();
-            } catch (err) { console.error('Pemeriksaan sesi admin gagal:', err); }
+            }
         }
 
-        async function logoutAdmin() {
-            if (supabaseClient) await supabaseClient.auth.signOut();
+        function logoutAdmin() {
+            sessionStorage.removeItem(STORAGE_KEY_PORTAL_AUTH);
             document.getElementById('admin-dashboard-wrapper').classList.add('hidden');
             document.getElementById('admin-login-screen').classList.remove('hidden');
             document.getElementById('admin-password-input').value = '';
             showToast('Sesi Admin Portal telah berakhir.', 'info');
         }
 
-        async function changeAdminPassword(event) {
-            event.preventDefault();
-            if (!supabaseClient) return showToast('Koneksi Supabase belum tersedia.', 'error');
-            const password = document.getElementById('admin-new-password').value;
-            const confirm = document.getElementById('admin-confirm-password').value;
-            if (password.length < 8) return showToast('Password baru minimal 8 karakter.', 'error');
-            if (password !== confirm) return showToast('Konfirmasi password tidak sama.', 'error');
-            const { data: { user }, error: userError } = await supabaseClient.auth.getUser();
-            if (userError || !user?.email) return showToast('Sesi admin tidak valid. Masuk kembali.', 'error');
-            const { data: admin, error: adminError } = await supabaseClient.from('admin_users').select('email').eq('email', user.email.toLowerCase()).maybeSingle();
-            if (adminError || !admin) return showToast('Akun tidak memiliki izin administrator.', 'error');
-            const { error } = await supabaseClient.auth.updateUser({ password });
-            if (error) return showToast('Gagal mengubah password: ' + error.message, 'error');
-            document.getElementById('admin-new-password').value = '';
-            document.getElementById('admin-confirm-password').value = '';
-            showToast('Password administrator berhasil diperbarui.', 'success');
+        function loadRapidApiConfig() {
+            const raw = localStorage.getItem(STORAGE_KEY_PORTAL_API);
+            if (!raw) return;
+            try {
+                const { rapidApiHost, rapidApiKey } = JSON.parse(raw);
+                if (rapidApiHost) document.getElementById('rapidapi-host').value = rapidApiHost;
+                if (rapidApiKey) document.getElementById('rapidapi-key').value = rapidApiKey;
+            } catch (e) {}
         }
 
-        async function initSupabase() {
+        function resetRapidApi() {
+            localStorage.removeItem(STORAGE_KEY_PORTAL_API);
+            document.getElementById('rapidapi-host').value = '';
+            document.getElementById('rapidapi-key').value = '';
+            showToast('RapidAPI Key dihapus, menggunakan API Gratis.', 'info');
+        }
+
+        function initSupabase() {
+            const raw = localStorage.getItem(STORAGE_KEY_PORTAL_SB);
+            if (!raw) return;
             try {
-                const response = await fetch('/api/config', { cache: 'no-store' });
-                if (!response.ok) throw new Error('Konfigurasi server tidak tersedia (' + response.status + ')');
-                const config = await response.json();
-                if (!config.supabaseUrl || !config.supabasePublishableKey || !window.supabase) throw new Error('Konfigurasi Supabase belum lengkap.');
-                supabaseClient = window.supabase.createClient(config.supabaseUrl, config.supabasePublishableKey);
-                document.getElementById('sb-url').value = config.supabaseUrl;
-                document.getElementById('sb-anon-key').value = 'Publishable key dikelola oleh Cloudflare';
-                const badge = document.getElementById('db-status-badge');
-                badge.textContent = 'Supabase Connected';
-                badge.className = 'inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300';
-                const badgeMob = document.getElementById('db-status-badge-mobile');
-                if (badgeMob) { badgeMob.textContent = 'Supabase Connected'; badgeMob.className = 'text-[11px] font-semibold text-emerald-600 dark:text-emerald-400'; }
-            } catch (err) {
-                supabaseClient = null;
-                console.error('Supabase initialization failed:', err);
-                const badge = document.getElementById('db-status-badge');
-                if (badge) { badge.textContent = 'Supabase Unavailable'; badge.className = 'inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-rose-100 text-rose-800'; }
-            }
+                const { url, key } = JSON.parse(raw);
+                if (url && key && window.supabase) {
+                    supabaseClient = window.supabase.createClient(url, key);
+                    document.getElementById('sb-url').value = url;
+                    document.getElementById('sb-anon-key').value = key;
+                    const badge = document.getElementById('db-status-badge');
+                    badge.textContent = 'Supabase Connected';
+                    badge.className = 'inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300';
+                    const badgeMob = document.getElementById('db-status-badge-mobile');
+                    if (badgeMob) {
+                        badgeMob.textContent = 'Supabase Connected';
+                        badgeMob.className = 'text-[11px] font-semibold text-emerald-600 dark:text-emerald-400';
+                    }
+                }
+            } catch (err) {}
         }
 
         function disconnectSupabase() {
-            showToast('Koneksi Supabase dikelola dari Cloudflare Pages. Ubah konfigurasi melalui environment variables.', 'info');
+            localStorage.removeItem(STORAGE_KEY_PORTAL_SB);
+            supabaseClient = null;
+            document.getElementById('sb-url').value = '';
+            document.getElementById('sb-anon-key').value = '';
+            const badge = document.getElementById('db-status-badge');
+            badge.textContent = 'Local Demo Mode';
+            badge.className = 'inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300';
+            showToast('Koneksi Supabase direset ke mode lokal.', 'info');
         }
 
         function loadAdSenseConfig() {
@@ -633,32 +613,29 @@ CREATE POLICY "Public can read site settings" ON public.site_settings FOR SELECT
                 document.getElementById('ads-code-top').value = config.codeTop || '';
                 document.getElementById('ads-code-middle').value = config.codeMiddle || '';
                 document.getElementById('ads-code-anchor').value = config.codeAnchor || '';
-            } catch (e) {
-                console.error(e);
-            }
+            } catch (e) {}
         }
 
         function setupAdminListeners() {
-            document.getElementById('admin-login-form').addEventListener('submit', async (e) => {
+            document.getElementById('admin-login-form').addEventListener('submit', (e) => {
                 e.preventDefault();
-                const email = document.getElementById('admin-email-input').value.trim().toLowerCase();
-                const password = document.getElementById('admin-password-input').value;
-                if (!email || !password) return showToast('Email dan password wajib diisi.', 'error');
-                if (!supabaseClient) return showToast('Koneksi Supabase belum siap. Muat ulang halaman.', 'error');
-                try {
-                    const { error } = await supabaseClient.auth.signInWithPassword({email, password});
-                    if (error) return showToast('Login gagal: ' + error.message, 'error');
-                    const { data: { user }, error: userError } = await supabaseClient.auth.getUser();
-                    if (userError || !user?.email) { await supabaseClient.auth.signOut(); return showToast('Tidak dapat memverifikasi akun.', 'error'); }
-                    const { data: admin, error: adminError } = await supabaseClient.from('admin_users').select('email').eq('email', user.email.toLowerCase()).maybeSingle();
-                    if (adminError || !admin) { await supabaseClient.auth.signOut(); return showToast('Akun belum terdaftar sebagai admin portal.', 'error'); }
-                    await checkAdminSession();
-                    document.getElementById('admin-password-input').value = '';
+                const pass = document.getElementById('admin-password-input').value;
+                if (pass === 'admin123') {
+                    sessionStorage.setItem(STORAGE_KEY_PORTAL_AUTH, 'true');
+                    checkAdminSession();
                     showToast('Selamat datang di Portal Control Center!', 'success');
-                } catch (err) { showToast('Login gagal: ' + err.message, 'error'); }
+                } else {
+                    showToast('Password salah! Gunakan: admin123', 'error');
+                }
             });
-            document.getElementById('admin-new-password-form')?.addEventListener('submit', changeAdminPassword);
-            checkRapidApiServerStatus();
+
+            document.getElementById('rapidapi-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const rapidApiHost = document.getElementById('rapidapi-host').value.trim();
+                const rapidApiKey = document.getElementById('rapidapi-key').value.trim();
+                localStorage.setItem(STORAGE_KEY_PORTAL_API, JSON.stringify({ rapidApiHost, rapidApiKey }));
+                showToast('Konfigurasi RapidAPI berhasil disimpan!', 'success');
+            });
 
             document.getElementById('adsense-form').addEventListener('submit', (e) => {
                 e.preventDefault();
@@ -677,83 +654,22 @@ CREATE POLICY "Public can read site settings" ON public.site_settings FOR SELECT
 
             document.getElementById('supabase-form').addEventListener('submit', (e) => {
                 e.preventDefault();
-                showToast('Koneksi Supabase dikelola terpusat melalui Cloudflare Pages.', 'info');
+                const url = document.getElementById('sb-url').value.trim();
+                const key = document.getElementById('sb-anon-key').value.trim();
+                if (!url || !key) {
+                    showToast('URL dan Anon Key wajib diisi!', 'error');
+                    return;
+                }
+                localStorage.setItem(STORAGE_KEY_PORTAL_SB, JSON.stringify({ url, key }));
+                initSupabase();
+                refreshAdminDashboard();
+                showToast('Berhasil terhubung ke Supabase!', 'success');
             });
 
             document.getElementById('seo-form').addEventListener('submit', (e) => {
                 e.preventDefault();
                 showToast('Pengaturan SEO Portal berhasil disimpan!', 'success');
             });
-            document.getElementById('website-settings-form').addEventListener('submit', saveWebsiteSettings);
-            loadWebsiteSettings();
-        }
-
-        const STORAGE_KEY_SITE_SETTINGS = 'donldr_site_settings_v1';
-        const DEFAULT_SITE_SETTINGS = {
-            site_name:'DONLDR', support_email:'support@donldr.my.id', site_url:'https://donldr.my.id',
-            logo_url:'', description:'Portal utama DONLDR untuk mengakses alat pengunduh media sosial.',
-            instagram_url:'', facebook_url:'', maintenance:false
-        };
-
-        function loadWebsiteSettings() {
-            let config = {...DEFAULT_SITE_SETTINGS};
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY_SITE_SETTINGS);
-                if (raw) config = {...config, ...JSON.parse(raw)};
-            } catch(e) {}
-            const fields = {
-                'site-name':'site_name','site-email':'support_email','site-url':'site_url','site-logo':'logo_url',
-                'site-description':'description','site-instagram':'instagram_url','site-facebook':'facebook_url'
-            };
-            Object.entries(fields).forEach(([id,key]) => { const el=document.getElementById(id); if(el) el.value=config[key]||''; });
-            document.getElementById('site-maintenance').checked = !!config.maintenance;
-            const status=document.getElementById('website-settings-status');
-            status.textContent='Mode draft lokal: perubahan hanya tersimpan di browser ini dan belum diterapkan ke halaman publik.';
-            status.className='mt-4 text-xs text-amber-600 dark:text-amber-400';
-        }
-
-        function saveWebsiteSettings(event) {
-            event.preventDefault();
-            const config = {
-                site_name:document.getElementById('site-name').value.trim(),
-                support_email:document.getElementById('site-email').value.trim(),
-                site_url:document.getElementById('site-url').value.trim(),
-                logo_url:document.getElementById('site-logo').value.trim(),
-                description:document.getElementById('site-description').value.trim(),
-                instagram_url:document.getElementById('site-instagram').value.trim(),
-                facebook_url:document.getElementById('site-facebook').value.trim(),
-                maintenance:document.getElementById('site-maintenance').checked
-            };
-            localStorage.setItem(STORAGE_KEY_SITE_SETTINGS, JSON.stringify(config));
-            document.getElementById('website-settings-status').textContent='Draft pengaturan berhasil disimpan pada browser ini. Untuk menerapkan ke seluruh pengunjung, diperlukan integrasi penyimpanan server dan autentikasi admin.';
-            document.getElementById('website-settings-status').className='mt-4 text-xs text-amber-600 dark:text-amber-400';
-            showToast('Draft pengaturan website tersimpan di browser ini.', 'success');
-        }
-
-        function copySiteSettingsSql() {
-            const area=document.createElement('textarea');
-            area.value=document.getElementById('site-settings-sql').textContent;
-            document.body.appendChild(area); area.select(); document.execCommand('copy'); area.remove();
-            showToast('SQL pengaturan website disalin.', 'success');
-        }
-
-        async function checkRapidApiServerStatus() {
-            const statusEl = document.getElementById('rapidapi-server-status');
-            const hostEl = document.getElementById('rapidapi-server-host');
-            if (!statusEl || !hostEl) return;
-            statusEl.textContent = 'Memeriksa…';
-            try {
-                const response = await fetch('/api/rapidapi-status', { cache: 'no-store' });
-                const data = await response.json();
-                if (!response.ok) throw new Error(data.error || 'Status tidak tersedia');
-                statusEl.textContent = data.configured ? 'Aktif' : 'Belum dikonfigurasi';
-                statusEl.className = data.configured ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400';
-                hostEl.textContent = data.host || '—';
-            } catch (error) {
-                statusEl.textContent = 'Tidak dapat diperiksa';
-                statusEl.className = 'text-rose-600 dark:text-rose-400';
-                hostEl.textContent = '—';
-            }
         }
 
         function toggleAdminSidebar(forceState) {
@@ -817,7 +733,7 @@ CREATE POLICY "Public can read site settings" ON public.site_settings FOR SELECT
                 tbody.innerHTML = logs.map(log => {
                     const dateStr = new Date(log.created_at).toLocaleString('id-ID', { dateStyle: 'short', timeStyle: 'short' });
                     const badgeColor = log.platform === 'TikTok' ? 'bg-pink-100 text-brand-pink dark:bg-pink-950' :
-                                       log.platform === 'Instagram' ? 'bg-purple-100 text-purple-700 dark:bg-purple-950 dark:text-purple-400' :
+                                       log.platform === 'Suno AI' ? 'bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-400' :
                                        'bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-400';
                     return `
                         <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
@@ -829,7 +745,7 @@ CREATE POLICY "Public can read site settings" ON public.site_settings FOR SELECT
                                 <span class="px-2.5 py-1 rounded-lg text-xs font-semibold ${badgeColor}">${escapeHtml(log.platform)}</span>
                             </td>
                             <td class="py-3 px-4 text-xs text-slate-600 dark:text-slate-400">${escapeHtml(log.device_type || 'Mobile')}</td>
-                            <td class="py-3 px-4 text-xs font-mono text-emerald-600 dark:text-emerald-400">${escapeHtml(log.target_subdomain || 'tiktok.donldr.my.id')}</td>
+                            <td class="py-3 px-4 text-xs font-mono text-emerald-600 dark:text-emerald-400">${escapeHtml(log.target_subdomain || 'donldr.my.id')}</td>
                         </tr>
                     `;
                 }).join('');
@@ -899,7 +815,7 @@ CREATE POLICY "Public can read site settings" ON public.site_settings FOR SELECT
             platformChartInstance = new Chart(ctxPlatform, {
                 type: 'doughnut',
                 data: {
-                    labels: ['TikTok', 'Instagram', 'YouTube / Lainnya'],
+                    labels: ['TikTok', 'Instagram', 'Suno AI / Lainnya'],
                     datasets: [{
                         data: [countTK || 2, countIG || 1, countOther || 1],
                         backgroundColor: ['#fe2c55', '#a855f7', '#2563eb'],
