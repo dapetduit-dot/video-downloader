@@ -64,10 +64,7 @@
             <form id="admin-login-form" class="space-y-4">
                 <div><label class="block text-xs font-semibold uppercase text-slate-500 mb-1.5">Email Administrator</label><input type="email" id="admin-email-input" required autocomplete="username" value="damolkasepatu@gmail.com" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"></div>
                 <div><label class="block text-xs font-semibold uppercase text-slate-500 mb-1.5">Password</label><div class="relative"><input type="password" id="admin-password-input" required autocomplete="current-password" placeholder="Password Supabase" class="w-full px-4 py-3 pr-12 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"><button type="button" onclick="togglePasswordVisibility('admin-password-input', this)" aria-label="Tampilkan password" class="absolute inset-y-0 right-3 flex items-center text-slate-500"><i data-lucide="eye" class="w-4 h-4"></i></button></div></div>
-                <div id="login-sb-config-status" class="hidden rounded-xl border border-emerald-200 bg-emerald-50 dark:bg-emerald-950/30 dark:border-emerald-900 p-3">
-                    <div class="flex items-center justify-between gap-3"><p class="text-xs font-semibold text-emerald-700 dark:text-emerald-300"><i data-lucide="check-circle-2" class="inline w-4 h-4 mr-1"></i>Konfigurasi Supabase tersimpan di browser ini</p><button type="button" onclick="showSupabaseLoginConfig(true)" class="text-xs font-semibold underline text-emerald-700 dark:text-emerald-300">Ubah</button></div>
-                </div>
-                <div id="login-sb-config-panel" class="rounded-xl border border-slate-200 dark:border-slate-700 p-3 space-y-2"><p class="text-xs font-semibold">Pengaturan awal koneksi Supabase</p><input id="login-sb-url" type="url" value="https://fndwamuakkrpzjgglddb.supabase.co" class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs"><input id="login-sb-key" type="password" autocomplete="off" placeholder="Publishable key / anon public key" class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs"><p class="text-[11px] text-slate-500">Masukkan key publik satu kali. Key disimpan secara lokal di browser ini, bukan dikirim ke server DONLDR. Jangan gunakan service_role atau secret key.</p></div>
+                <div id="login-sb-config-status" class="rounded-xl border border-emerald-200 bg-emerald-50 dark:bg-emerald-950/30 dark:border-emerald-900 p-3"><p class="text-xs font-semibold text-emerald-700 dark:text-emerald-300"><i data-lucide="check-circle-2" class="inline w-4 h-4 mr-1"></i>Koneksi Supabase dikelola aman melalui konfigurasi Cloudflare.</p></div>
                 <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-brand-pink to-blue-600 text-white font-bold text-sm">Masuk ke Dashboard Portal</button>
             </form>
             <div class="mt-5 pt-4 border-t border-slate-200 dark:border-slate-800 text-center">
@@ -346,15 +343,15 @@
                                 <form id="supabase-form" class="space-y-4">
                                     <div>
                                         <label class="block text-xs font-semibold uppercase text-slate-500 mb-1.5">Supabase Project URL</label>
-                                        <input type="url" id="sb-url" placeholder="https://xyzcompany.supabase.co" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+                                        <input type="url" id="sb-url" readonly placeholder="Dikelola melalui Cloudflare" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
                                     </div>
                                     <div>
                                         <label class="block text-xs font-semibold uppercase text-slate-500 mb-1.5">Supabase Anon / Public Key</label>
-                                        <input type="password" id="sb-anon-key" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+                                        <input type="text" id="sb-anon-key" readonly placeholder="Dikelola melalui Cloudflare" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
                                     </div>
                                     <div class="flex items-center gap-3 pt-2">
                                         <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition">
-                                            Hubungkan & Simpan
+                                            Periksa Koneksi
                                         </button>
                                         <button type="button" onclick="disconnectSupabase()" class="px-4 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold text-sm transition">
                                             Reset
@@ -461,7 +458,6 @@ CREATE POLICY "Public can read site settings" ON public.site_settings FOR SELECT
     <script>
         const STORAGE_KEY_PORTAL_LOGS = 'donldr_portal_logs_v1';
         const STORAGE_KEY_PORTAL_ADS = 'donldr_portal_ads_v1';
-        const STORAGE_KEY_PORTAL_SB = 'donldr_portal_sb_v1';
 
         let supabaseClient = null;
         let trafficChartInstance = null;
@@ -474,13 +470,13 @@ CREATE POLICY "Public can read site settings" ON public.site_settings FOR SELECT
             { id: '4', input_url: 'https://youtu.be/dQw4w9WgXcQ', platform: 'YouTube', target_subdomain: 'yt.donldr.my.id', device_type: 'Mobile', created_at: new Date(Date.now() - 3600000 * 14).toISOString() }
         ];
 
-        document.addEventListener('DOMContentLoaded', () => {
+        document.addEventListener('DOMContentLoaded', async () => {
             lucide.createIcons();
             initTheme();
             if (!localStorage.getItem(STORAGE_KEY_PORTAL_LOGS)) {
                 localStorage.setItem(STORAGE_KEY_PORTAL_LOGS, JSON.stringify(seedPortalLogs));
             }
-            initSupabase();
+            await initSupabase();
             loadAdSenseConfig();
             checkAdminSession();
             setupAdminListeners();
@@ -570,55 +566,30 @@ CREATE POLICY "Public can read site settings" ON public.site_settings FOR SELECT
             showToast('Password administrator berhasil diperbarui.', 'success');
         }
 
-        function showSupabaseLoginConfig(show) {
-            const panel = document.getElementById('login-sb-config-panel');
-            const status = document.getElementById('login-sb-config-status');
-            if (!panel || !status) return;
-            panel.classList.toggle('hidden', !show);
-            status.classList.toggle('hidden', show);
-        }
-
-        function initSupabase() {
-            const raw = localStorage.getItem(STORAGE_KEY_PORTAL_SB);
-            if (!raw) { showSupabaseLoginConfig(true); return; }
+        async function initSupabase() {
             try {
-                const { url, key } = JSON.parse(raw);
-                if (url && key && window.supabase) {
-                    supabaseClient = window.supabase.createClient(url, key);
-                    document.getElementById('sb-url').value = url;
-                    document.getElementById('sb-anon-key').value = key;
-                    const badge = document.getElementById('db-status-badge');
-                    badge.textContent = 'Supabase Connected';
-                    badge.className = 'inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300';
-                    const badgeMob = document.getElementById('db-status-badge-mobile');
-                    if (badgeMob) {
-                        badgeMob.textContent = 'Supabase Connected';
-                        badgeMob.className = 'text-[11px] font-semibold text-emerald-600 dark:text-emerald-400';
-                    }
-                    showSupabaseLoginConfig(false);
-                    const loginUrl = document.getElementById('login-sb-url');
-                    if (loginUrl) loginUrl.value = url;
-                }
+                const response = await fetch('/api/config', { cache: 'no-store' });
+                if (!response.ok) throw new Error('Konfigurasi server tidak tersedia (' + response.status + ')');
+                const config = await response.json();
+                if (!config.supabaseUrl || !config.supabasePublishableKey || !window.supabase) throw new Error('Konfigurasi Supabase belum lengkap.');
+                supabaseClient = window.supabase.createClient(config.supabaseUrl, config.supabasePublishableKey);
+                document.getElementById('sb-url').value = config.supabaseUrl;
+                document.getElementById('sb-anon-key').value = 'Publishable key dikelola oleh Cloudflare';
+                const badge = document.getElementById('db-status-badge');
+                badge.textContent = 'Supabase Connected';
+                badge.className = 'inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300';
+                const badgeMob = document.getElementById('db-status-badge-mobile');
+                if (badgeMob) { badgeMob.textContent = 'Supabase Connected'; badgeMob.className = 'text-[11px] font-semibold text-emerald-600 dark:text-emerald-400'; }
             } catch (err) {
-                console.error(err);
+                supabaseClient = null;
+                console.error('Supabase initialization failed:', err);
+                const badge = document.getElementById('db-status-badge');
+                if (badge) { badge.textContent = 'Supabase Unavailable'; badge.className = 'inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-rose-100 text-rose-800'; }
             }
         }
 
         function disconnectSupabase() {
-            localStorage.removeItem(STORAGE_KEY_PORTAL_SB);
-            supabaseClient = null;
-            showSupabaseLoginConfig(true);
-            document.getElementById('sb-url').value = '';
-            document.getElementById('sb-anon-key').value = '';
-            const badge = document.getElementById('db-status-badge');
-            badge.textContent = 'Local Demo Mode';
-            badge.className = 'inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300';
-            const badgeMob = document.getElementById('db-status-badge-mobile');
-            if (badgeMob) {
-                badgeMob.textContent = 'Local Demo Mode';
-                badgeMob.className = 'text-[11px] font-semibold text-amber-600 dark:text-amber-400';
-            }
-            showToast('Koneksi Supabase direset ke mode lokal.', 'info');
+            showToast('Koneksi Supabase dikelola dari Cloudflare Pages. Ubah konfigurasi melalui environment variables.', 'info');
         }
 
         function loadAdSenseConfig() {
@@ -642,16 +613,9 @@ CREATE POLICY "Public can read site settings" ON public.site_settings FOR SELECT
                 e.preventDefault();
                 const email = document.getElementById('admin-email-input').value.trim().toLowerCase();
                 const password = document.getElementById('admin-password-input').value;
-                const url = document.getElementById('login-sb-url').value.trim();
-                let key = document.getElementById('login-sb-key').value.trim();
-                if (!key) { try { key = JSON.parse(localStorage.getItem(STORAGE_KEY_PORTAL_SB) || '{}').key || ''; } catch (_) {} }
                 if (!email || !password) return showToast('Email dan password wajib diisi.', 'error');
-                if (url !== 'https://fndwamuakkrpzjgglddb.supabase.co') return showToast('Gunakan project Supabase portal utama DONLDR.', 'error');
-                if (!key) return showToast('Masukkan publishable/anon key Supabase portal.', 'error');
+                if (!supabaseClient) return showToast('Koneksi Supabase belum siap. Muat ulang halaman.', 'error');
                 try {
-                    localStorage.setItem(STORAGE_KEY_PORTAL_SB, JSON.stringify({url, key}));
-                    initSupabase();
-                    showSupabaseLoginConfig(false);
                     const { error } = await supabaseClient.auth.signInWithPassword({email, password});
                     if (error) return showToast('Login gagal: ' + error.message, 'error');
                     const { data: { user }, error: userError } = await supabaseClient.auth.getUser();
@@ -661,7 +625,7 @@ CREATE POLICY "Public can read site settings" ON public.site_settings FOR SELECT
                     await checkAdminSession();
                     document.getElementById('admin-password-input').value = '';
                     showToast('Selamat datang di Portal Control Center!', 'success');
-                } catch (err) { showToast('Koneksi Supabase gagal: ' + err.message, 'error'); }
+                } catch (err) { showToast('Login gagal: ' + err.message, 'error'); }
             });
             document.getElementById('admin-new-password-form')?.addEventListener('submit', changeAdminPassword);
 
@@ -682,16 +646,7 @@ CREATE POLICY "Public can read site settings" ON public.site_settings FOR SELECT
 
             document.getElementById('supabase-form').addEventListener('submit', (e) => {
                 e.preventDefault();
-                const url = document.getElementById('sb-url').value.trim();
-                const key = document.getElementById('sb-anon-key').value.trim();
-                if (!url || !key) {
-                    showToast('URL dan Anon Key wajib diisi!', 'error');
-                    return;
-                }
-                localStorage.setItem(STORAGE_KEY_PORTAL_SB, JSON.stringify({ url, key }));
-                initSupabase();
-                refreshAdminDashboard();
-                showToast('Berhasil terhubung ke Supabase!', 'success');
+                showToast('Koneksi Supabase dikelola terpusat melalui Cloudflare Pages.', 'info');
             });
 
             document.getElementById('seo-form').addEventListener('submit', (e) => {
