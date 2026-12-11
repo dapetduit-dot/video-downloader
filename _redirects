@@ -1,1 +1,3 @@
+/blog-post /blog/ 301
+/blog-post/ /blog/ 301
 /artikel/* /blog-post.html?slug=:splat 200
