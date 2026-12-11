@@ -1294,6 +1294,34 @@
         async function fetchRealMediaFromEngines(urlInput, detected) {
             // RapidAPI credentials are intentionally not read from browser storage; use server-side Cloudflare secrets.
 
+            // LAYER 1: RapidAPI melalui Cloudflare Function (API Key tetap di server)
+            try {
+                const response = await fetch('/api/download', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ url: urlInput })
+                });
+                if (response.ok) {
+                    const rJson = await response.json();
+                    const mediaList = rJson?.medias || rJson?.data?.medias || [];
+                    if (mediaList.length > 0) {
+                        const hdVid = mediaList.find(m => (m.type === 'video' || m.videoAvailable) && (m.quality?.toLowerCase().includes('hd') || m.quality?.toLowerCase().includes('no_watermark'))) || mediaList.find(m => m.type === 'video' || m.videoAvailable) || mediaList[0];
+                        const aud = mediaList.find(m => m.type === 'audio' || m.extension === 'mp3' || (m.audioAvailable && !m.videoAvailable));
+                        return {
+                            engineName: 'RapidAPI Pro Engine (Server)',
+                            author: rJson.author ? '@' + String(rJson.author).replace(/^@/, '') : '@' + detected.id + '_creator',
+                            title: rJson.title || 'Konten ' + detected.name + ' Siap Diunduh',
+                            thumbnail: rJson.thumbnail || 'https://placehold.co/360x640/09090b/fe2c55?text=' + encodeURIComponent(detected.name),
+                            hdplay: hdVid?.url || null,
+                            play: hdVid?.url || null,
+                            music: aud?.url || hdVid?.url || null
+                        };
+                    }
+                }
+            } catch (error) {
+                console.warn('RapidAPI server tidak tersedia; menggunakan API gratis.', error);
+            }
+
             // LAYER 2A: Suno AI Direct Public CDN Extractor (Gratis Tanpa API Key)
             if (detected.id === 'suno') {
                 const uuidMatch = urlInput.match(/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/i);
