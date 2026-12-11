@@ -1,0 +1,1 @@
+DONLDR main portal hosting target: Cloudflare Pages project `donldr-portal`, production branch `main`, domain `donldr.my.id`. The TikTok downloader remains on its own subdomain.
