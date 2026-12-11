@@ -1055,6 +1055,7 @@
 
         document.addEventListener('DOMContentLoaded', () => {
             lucide.createIcons();
+            initSupabase();
             render16Platforms();
             render10Articles();
             initCaptionGenerator();
@@ -1101,15 +1102,17 @@
             });
         }
 
-        function initSupabase() {
-            const raw = localStorage.getItem(STORAGE_KEY_PORTAL_SB);
-            if (!raw) return;
+        async function initSupabase() {
             try {
-                const { url, key } = JSON.parse(raw);
-                if (url && key && window.supabase) {
-                    supabaseClient = window.supabase.createClient(url, key);
+                const response = await fetch('/api/config', { cache: 'no-store' });
+                if (!response.ok) return;
+                const config = await response.json();
+                if (config.supabaseUrl && config.supabasePublishableKey && window.supabase) {
+                    supabaseClient = window.supabase.createClient(config.supabaseUrl, config.supabasePublishableKey);
                 }
-            } catch (e) {}
+            } catch (error) {
+                console.warn('Portal analytics Supabase unavailable; local activity logging remains enabled.');
+            }
         }
 
         function loadAdSenseConfig() {
