@@ -1,0 +1,9 @@
+User-agent: *
+
+Allow: /
+
+Disallow: /dash.html
+
+
+
+Sitemap: https://donldr.my.id/sitemap.xml
