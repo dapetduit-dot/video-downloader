@@ -1,24 +1,42 @@
 {
-  "name": "SaveVidPro — All-in-One Video & Audio Downloader",
-  "short_name": "SaveVidPro",
-  "description": "Download video TikTok tanpa watermark, IG Reels, Facebook, YouTube & Shorts, X, Threads, Pinterest, SnackVideo & Suno AI.",
-  "start_url": "./index.html",
-  "display": "standalone",
-  "background_color": "#0F172A",
-  "theme_color": "#4F46E5",
-  "orientation": "portrait-primary",
-  "icons": [
-    {
-      "src": "https://placehold.co/192x192/4F46E5/FFFFFF?text=SV",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "https://placehold.co/512x512/4F46E5/FFFFFF?text=SaveVid",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
-    }
-  ]
+"name": "donldr.my.id - Portal Download Video & Audio Media Sosial",
+"short_name": "donldr.my.id",
+"description": "Portal utama pengunduh video dan musik gratis tanpa watermark untuk TikTok, Instagram, YouTube, Facebook, dan X dalam kualitas Full HD & MP3.",
+"start_url": "/?source=pwa",
+"scope": "/",
+"display": "standalone",
+"orientation": "portrait-primary",
+"background_color": "#09090b",
+"theme_color": "#fe2c55",
+"lang": "id-ID",
+"categories": ["utilities", "multimedia", "social"],
+"icons": [
+{
+"src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fe2c55'/%3E%3Cstop offset='100%25' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='192' height='192' rx='48' fill='%2309090b'/%3E%3Cpath d='M96 48v66m0 0l-27-27m27 27l27-27M54 138h84' stroke='url(%23g)' stroke-width='16' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E",
+"sizes": "192x192",
+"type": "image/svg+xml",
+"purpose": "any maskable"
+},
+{
+"src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fe2c55'/%3E%3Cstop offset='100%25' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='128' fill='%2309090b'/%3E%3Cpath d='M256 128v176m0 0l-72-72m72 72l72-72M144 368h224' stroke='url(%23g)' stroke-width='42' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E",
+"sizes": "512x512",
+"type": "image/svg+xml",
+"purpose": "any maskable"
+}
+],
+"shortcuts": [
+{
+"name": "TikTok Downloader HD",
+"short_name": "TikTok HD",
+"description": "Download video TikTok tanpa watermark",
+"url": "https://tiktok.donldr.my.id/",
+"icons": [
+{
+"src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' rx='24' fill='%2309090b'/%3E%3Cpath d='M48 24v33m0 0l-13.5-13.5M48 57l13.5-13.5M27 69h42' stroke='%23fe2c55' stroke-width='8' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E",
+"sizes": "96x96",
+"type": "image/svg+xml"
+}
+]
+}
+]
 }
