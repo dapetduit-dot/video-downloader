@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /portal_donldr.html
+
+Sitemap: https://donldr.my.id/sitemap.xml
