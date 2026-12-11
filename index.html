@@ -403,7 +403,268 @@
                 </details>
             </div>
         </section>
-    </main>
+    <!-- AD SLOT 1: TOP LEADERBOARD -->
+        <div id="ad-slot-top" class="max-w-5xl mx-auto px-4 pt-4">
+            <div class="text-[10px] uppercase tracking-widest text-slate-400 text-center mb-1">Advertisement</div>
+            <div class="ad-container min-h-[90px] w-full rounded-xl border border-dashed border-slate-300 dark:border-slate-700 flex items-center justify-center p-3 bg-white/50 dark:bg-slate-900/50" id="ad-render-top">
+                <span class="text-xs text-slate-400 font-medium">Google AdSense Responsive Leaderboard (728x90 / 320x100)</span>
+            </div>
+        </div>
+
+        <!-- HERO STANDALONE DOWNLOADER SECTION -->
+        <section class="py-10 sm:py-14 px-4 sm:px-6 max-w-5xl mx-auto text-center">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-pink-500/10 border border-pink-500/20 text-brand-pink text-xs font-bold mb-5">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                <span>16 Platform (Termasuk Suno AI) • Multi-API Engine • HD & MP3</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-4 leading-tight">
+                Download Video & Musik dari <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-pink to-blue-600">16 Platform Populer</span>
+            </h1>
+            <p class="text-slate-600 dark:text-slate-400 text-base sm:text-lg max-w-2xl mx-auto mb-8">
+                Cukup tempel tautan dari TikTok, Instagram, YouTube, Facebook, X, Suno AI, dan lainnya. Sistem akan otomatis mendeteksi platform dan mengambil tautan unduhan asli.
+            </p>
+
+            <!-- STANDALONE INPUT BOX -->
+            <div class="max-w-4xl mx-auto bg-white dark:bg-slate-900 p-3 sm:p-4 rounded-2xl shadow-xl shadow-slate-200/60 dark:shadow-none border-2 border-slate-200 dark:border-slate-800 glow-input transition-all">
+                <!-- Live Auto-Detect Indicator Bar -->
+                <div id="auto-detect-bar" class="hidden mb-2.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/90 flex items-center justify-between text-xs">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span class="text-slate-500 dark:text-slate-400">Platform terdeteksi otomatis:</span>
+                        <span id="detected-platform-pill" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-brand-pink text-white font-bold">
+                            <i class="fa-brands fa-tiktok"></i> TikTok
+                        </span>
+                    </div>
+                    <a id="detected-sub-link" href="https://tiktok.donldr.my.id" class="hidden text-brand-pink font-bold hover:underline items-center gap-1">
+                        <span>Buka tiktok.donldr.my.id</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                    </a>
+                </div>
+
+                <form id="portal-download-form" class="flex flex-col sm:flex-row gap-3">
+                    <div class="relative flex-grow flex items-center">
+                        <span id="input-prefix-icon" class="text-slate-400 absolute left-4 pointer-events-none text-base">
+                            <i class="fa-solid fa-link"></i>
+                        </span>
+                        <input 
+                            type="url" 
+                            id="allinone-url-input" 
+                            required
+                            placeholder="Tempel tautan TikTok, IG, YouTube, FB, X, Suno AI, CapCut, Threads..." 
+                            class="w-full pl-11 pr-24 py-3.5 sm:py-4 rounded-xl bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none text-sm sm:text-base"
+                        >
+                        <button 
+                            type="button" 
+                            id="paste-btn"
+                            class="absolute right-2 px-3 py-1.5 rounded-lg bg-slate-200/80 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-xs font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-1.5 transition"
+                        >
+                            <i data-lucide="clipboard-paste" class="w-3.5 h-3.5"></i>
+                            <span>Tempel</span>
+                        </button>
+                    </div>
+                    <button 
+                        type="submit" 
+                        id="submit-btn"
+                        class="px-7 py-3.5 sm:py-4 rounded-xl bg-gradient-to-r from-brand-pink to-blue-600 hover:opacity-95 text-white font-bold text-base shadow-lg shadow-pink-500/20 flex items-center justify-center gap-2 transition-all active:scale-95 shrink-0"
+                    >
+                        <i data-lucide="download" class="w-5 h-5"></i>
+                        <span>Proses & Unduh</span>
+                    </button>
+                </form>
+
+                <!-- Quick Platform Pills -->
+                <div class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap items-center justify-center gap-1.5 text-[11px] text-slate-50">
+                    <span class="font-semibold text-slate-400 mr-1">Coba cepat:</span>
+                    <button type="button" onclick="fillSampleUrl('tiktok')" class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 hover:text-brand-pink transition inline-flex items-center gap-1"><i class="fa-brands fa-tiktok"></i> TikTok</button>
+                    <button type="button" onclick="fillSampleUrl('suno')" class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 hover:text-amber-500 transition inline-flex items-center gap-1"><i class="fa-solid fa-music"></i> Suno AI</button>
+                    <button type="button" onclick="fillSampleUrl('instagram')" class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 hover:text-purple-500 transition inline-flex items-center gap-1"><i class="fa-brands fa-instagram"></i> Instagram</button>
+                    <button type="button" onclick="fillSampleUrl('youtube')" class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 hover:text-red-500 transition inline-flex items-center gap-1"><i class="fa-brands fa-youtube"></i> YouTube</button>
+                    <button type="button" onclick="fillSampleUrl('facebook')" class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 hover:text-blue-500 transition inline-flex items-center gap-1"><i class="fa-brands fa-facebook"></i> Facebook</button>
+                    <button type="button" onclick="fillSampleUrl('twitter')" class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 hover:text-sky-500 transition inline-flex items-center gap-1"><i class="fa-brands fa-x-twitter"></i> X</button>
+                </div>
+            </div>
+
+            <!-- RESULT CARD (MUNCUL SETELAH PROSES) -->
+            <div id="result-section" class="hidden max-w-4xl mx-auto mt-8 text-left bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden transition-all">
+                <div class="p-5 sm:p-6 flex flex-col md:flex-row gap-6 items-center">
+                    <!-- Thumbnail Preview -->
+                    <div class="relative w-40 sm:w-44 aspect-[9/16] rounded-xl overflow-hidden bg-slate-900 shrink-0 shadow-md">
+                        <img id="res-thumbnail" src="https://placehold.co/360x640/09090b/fe2c55?text=Media+HD" alt="Preview Media" class="w-full h-full object-cover">
+                        <span id="res-platform-badge" class="absolute top-2 left-2 px-2.5 py-0.5 rounded-md bg-brand-pink text-white text-[10px] font-extrabold uppercase shadow">TikTok</span>
+                        <span id="res-engine-badge" class="absolute bottom-2 left-2 right-2 text-center px-2 py-0.5 rounded bg-black/75 text-emerald-400 text-[9px] font-mono truncate">API Engine Ready</span>
+                    </div>
+
+                    <!-- Info & Download Options -->
+                    <div class="flex-grow w-full space-y-4">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-3">
+                                <img id="res-avatar" src="https://placehold.co/80x80/fe2c55/ffffff?text=D" alt="Creator" class="w-11 h-11 rounded-full border-2 border-brand-pink object-cover">
+                                <div>
+                                    <h2 id="res-author" class="font-bold text-base sm:text-lg text-slate-900 dark:text-white">@creator_media</h2>
+                                    <p id="res-stats" class="text-xs text-slate-500">Siap diunduh tanpa watermark</p>
+                                </div>
+                            </div>
+                            <a id="res-dedicated-link" href="https://tiktok.donldr.my.id" class="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-pink-50 dark:bg-pink-950/50 text-brand-pink text-xs font-bold hover:opacity-80 transition">
+                                <span>Buka Alat Khusus</span>
+                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            </a>
+                        </div>
+
+                        <p id="res-title" class="text-sm text-slate-600 dark:text-slate-300 line-clamp-2">
+                            Konten media sosial kualitas Full HD 1080p siap diunduh gratis melalui donldr.my.id.
+                        </p>
+
+                        <!-- HIGH-CTR IN-RESULT AD -->
+                        <div class="py-1">
+                            <div class="text-[10px] uppercase tracking-wider text-slate-400 mb-1">Sponsored Link</div>
+                            <div class="ad-container min-h-[75px] w-full rounded-xl border border-dashed border-slate-300 dark:border-slate-700 flex items-center justify-center p-2.5 bg-slate-50 dark:bg-slate-800/50">
+                                <span class="text-xs text-slate-400">Google AdSense High-CTR In-Result Display Unit</span>
+                            </div>
+                        </div>
+
+                        <!-- Download Buttons -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                            <button onclick="openDownloadModal('MP4 Full HD (1080p)')" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md shadow-emerald-600/20 transition">
+                                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                                <span>Download HD (No Watermark)</span>
+                            </button>
+                            <button onclick="openDownloadModal('MP4 Standard (720p)')" class="w-full py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm flex items-center justify-center gap-2 transition">
+                                <i data-lucide="video" class="w-4 h-4"></i>
+                                <span>Download MP4 (720p)</span>
+                            </button>
+                            <button onclick="openDownloadModal('Audio MP3 (320kbps)')" class="sm:col-span-2 w-full py-2.5 px-4 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-semibold text-sm flex items-center justify-center gap-2 border border-slate-200 dark:border-slate-700 transition">
+                                <i data-lucide="music" class="w-4 h-4 text-brand-pink"></i>
+                                <span>Ekstrak & Download Audio MP3 (320kbps)</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CAPTION & HASHTAG GENERATOR SECTION -->
+        <section id="caption-generator" class="py-12 bg-slate-100/70 dark:bg-slate-900/40 border-t border-slate-200 dark:border-slate-800">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6">
+                <div class="text-center max-w-2xl mx-auto mb-8">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-pink/10 text-brand-pink text-xs font-extrabold uppercase tracking-wider mb-2">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Creator Toolkit Gratis
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Caption & Hashtag Generator FYP</h2>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base mt-1.5">Buat caption menarik dan kombinasi hashtag viral untuk TikTok, Instagram Reels, YouTube Shorts, hingga lagu Suno AI dalam sekali klik.</p>
+                </div>
+
+                <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-lg">
+                    <form id="caption-gen-form" class="grid grid-cols-1 md:grid-cols-12 gap-4">
+                        <div class="md:col-span-5">
+                            <label class="block text-xs font-bold uppercase text-slate-500 mb-1.5">Topik / Kata Kunci Konten</label>
+                            <input type="text" id="cap-topic-input" required placeholder="Contoh: resep kopi susu gula aren, musik lofi..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-pink">
+                        </div>
+
+                        <div class="md:col-span-3">
+                            <label class="block text-xs font-bold uppercase text-slate-500 mb-1.5">Platform Tujuan</label>
+                            <select id="cap-platform-select" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-pink">
+                                <option value="tiktok">TikTok (FYP)</option>
+                                <option value="instagram">Instagram Reels</option>
+                                <option value="youtube">YouTube Shorts</option>
+                                <option value="suno">Suno AI Music</option>
+                                <option value="facebook">Facebook / Threads</option>
+                            </select>
+                        </div>
+
+                        <div class="md:col-span-2">
+                            <label class="block text-xs font-bold uppercase text-slate-500 mb-1.5">Gaya Bahasa</label>
+                            <select id="cap-tone-select" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-pink">
+                                <option value="viral">Viral & Santai</option>
+                                <option value="edukasi">Edukasi & Tips</option>
+                                <option value="estetik">Estetik & Singkat</option>
+                                <option value="lucu">Lucu & Relatable</option>
+                                <option value="promosi">Promosi / Jualan</option>
+                            </select>
+                        </div>
+
+                        <div class="md:col-span-2 flex items-end">
+                            <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-brand-pink to-blue-600 hover:opacity-95 text-white font-bold text-sm shadow-md flex items-center justify-center gap-2 transition active:scale-95">
+                                <i class="fa-solid fa-sparkles"></i>
+                                <span>Buat</span>
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Hasil Caption & Hashtag -->
+                    <div id="caption-result-box" class="mt-6 pt-6 border-t border-slate-200 dark:border-slate-800 grid grid-cols-1 lg:grid-cols-2 gap-5">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Pilihan Caption Siap Pakai</h3>
+                                <span class="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">3 Variasi</span>
+                            </div>
+                            <div id="generated-captions-list" class="space-y-2.5"></div>
+                        </div>
+
+                        <div class="flex flex-col justify-between bg-slate-50 dark:bg-slate-800/60 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-700/80">
+                            <div>
+                                <div class="flex items-center justify-between mb-2.5">
+                                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Hashtag Rekomendasi</h3>
+                                    <span id="hashtag-count-badge" class="px-2 py-0.5 rounded bg-brand-pink/10 text-brand-pink text-[10px] font-bold">12 Hashtags</span>
+                                </div>
+                                <div id="generated-hashtags-box" class="text-xs sm:text-sm font-mono text-blue-600 dark:text-sky-400 leading-relaxed bg-white dark:bg-slate-900 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 select-all">
+                                    #fyp #fypシ #viralindonesia #trending #kontenkreatif #donldrmyid
+                                </div>
+                            </div>
+
+                            <div class="mt-4 flex flex-wrap items-center gap-2">
+                                <button type="button" onclick="copyGeneratedHashtags()" class="flex-1 py-2.5 px-3.5 rounded-xl bg-zinc-950 dark:bg-brand-pink text-white text-xs font-bold hover:opacity-90 transition flex items-center justify-center gap-1.5">
+                                    <i class="fa-regular fa-copy"></i>
+                                    <span>Salin Semua Hashtag</span>
+                                </button>
+                                <button type="button" onclick="copyCaptionAndHashtags()" class="flex-1 py-2.5 px-3.5 rounded-xl bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-white text-xs font-bold hover:opacity-90 transition flex items-center justify-center gap-1.5">
+                                    <i class="fa-solid fa-check-double"></i>
+                                    <span>Salin Caption + Hashtag</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 16 SUPPORTED SOCIAL MEDIA & AI PLATFORMS GRID -->
+        <section id="platforms" class="py-12 bg-white dark:bg-slate-900/60 border-t border-slate-200 dark:border-slate-800">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-brand-pink">Ekosistem Multi-Platform & AI</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1 mb-3">16 Platform Media Sosial & Suno AI</h2>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base">Klik salah satu ikon platform di bawah ini untuk langsung memilih mode pengunduh atau menempelkan tautan Anda.</p>
+                </div>
+
+                <div id="platforms-grid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-4 gap-3.5 sm:gap-4"></div>
+
+                <!-- AD SLOT 2: MID-CONTENT MULTIPLEX -->
+                <div class="mt-12 max-w-4xl mx-auto">
+                    <div class="text-[10px] uppercase tracking-widest text-slate-400 text-center mb-1">Sponsored Content</div>
+                    <div class="ad-container min-h-[120px] w-full rounded-xl border border-dashed border-slate-300 dark:border-slate-700 flex items-center justify-center p-4 bg-slate-50 dark:bg-slate-900" id="ad-render-middle">
+                        <span class="text-xs text-slate-400">Google AdSense Multiplex / Display Responsive Unit</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10 SEO TUTORIAL ARTICLES SECTION -->
+        <section id="tutorial-articles" class="py-14 max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-blue-600 dark:text-blue-400">Pusat Edukasi & Panduan</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">10 Artikel Tutorial Seputar Downloader</h2>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm mt-1">Pelajari cara terbaik menyimpan video HD, ekstrak audio MP3, serta tips aman menggunakan alat pengunduh online.</p>
+                </div>
+                <span class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300 self-start sm:self-auto">
+                    10 Panduan Lengkap
+                </span>
+            </div>
+
+            <div id="articles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </section>
+</main>
 
     <!-- AD SLOT 3: STICKY ANCHOR AD (BOTTOM SCREEN) -->
     <div id="ad-anchor-wrapper" class="fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] transition-transform duration-300">
@@ -596,5 +857,835 @@
             }
         }
     </script>
+<div id="article-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-3xl max-h-[88vh] rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col overflow-hidden">
+            <div class="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-900/90">
+                <div class="flex items-center gap-2">
+                    <span id="art-modal-badge" class="px-2.5 py-1 rounded-lg bg-brand-pink/10 text-brand-pink text-xs font-bold">Tutorial</span>
+                    <span id="art-modal-readtime" class="text-xs text-slate-400">4 menit baca</span>
+                </div>
+                <button onclick="closeArticleModal()" aria-label="Tutup Artikel" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-200/50 dark:hover:bg-slate-800 transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-6 sm:p-8 overflow-y-auto space-y-5 text-slate-700 dark:text-slate-300 leading-relaxed">
+                <h2 id="art-modal-title" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white leading-snug">Judul Artikel</h2>
+                <div class="flex items-center gap-3 text-xs text-slate-400 pb-4 border-b border-slate-200 dark:border-slate-800">
+                    <span>Oleh <strong>Tim Editorial donldr.my.id</strong></span>
+                    <span>•</span>
+                    <span>Diperbarui Desember 2026</span>
+                </div>
+
+                <div class="ad-container min-h-[90px] w-full rounded-xl border border-dashed border-slate-300 dark:border-slate-700 flex items-center justify-center p-3 bg-slate-50 dark:bg-slate-800/40">
+                    <span class="text-xs text-slate-400">Google AdSense In-Article Responsive Unit</span>
+                </div>
+
+                <div id="art-modal-body" class="space-y-4 text-sm sm:text-base"></div>
+            </div>
+
+            <div class="p-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/90 flex items-center justify-between gap-3">
+                <button onclick="useArticlePlatform()" class="px-4 py-2 rounded-xl bg-brand-pink text-white text-xs sm:text-sm font-bold hover:opacity-90 transition flex items-center gap-1.5">
+                    <i data-lucide="download" class="w-4 h-4"></i>
+                    <span>Coba Downloader Sekarang</span>
+                </button>
+                <button onclick="closeArticleModal()" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-bold hover:opacity-90 transition">
+                    Tutup Artikel
+                </button>
+            </div>
+        </div>
+    </div>
+<div id="download-ready-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+            <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-900/90">
+                <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <h3 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">Tautan Unduhan Siap!</h3>
+                </div>
+                <button onclick="closeDownloadModal()" aria-label="Tutup Popup" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-200/50 dark:hover:bg-slate-800 transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-5 space-y-4 text-center">
+                <div class="text-xs text-slate-500 dark:text-slate-400">
+                    Platform: <strong id="modal-platform-label" class="text-brand-pink">TikTok</strong> • Format: <strong id="modal-format-label">MP4 HD</strong>
+                </div>
+
+                <div class="py-1">
+                    <div class="text-[10px] uppercase tracking-widest text-slate-400 mb-1">Advertisement</div>
+                    <div class="ad-container min-h-[250px] w-full rounded-xl border border-dashed border-slate-300 dark:border-slate-700 flex items-center justify-center p-3 bg-slate-50 dark:bg-slate-800/60">
+                        <span class="text-xs text-slate-400">Google AdSense Native / Medium Rectangle (300x250)</span>
+                    </div>
+                </div>
+
+                <div class="pt-1">
+                    <button id="confirm-download-btn" disabled class="w-full py-3.5 px-5 rounded-xl bg-emerald-600 disabled:bg-slate-300 dark:disabled:bg-slate-800 disabled:text-slate-500 hover:bg-emerald-500 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/20 transition">
+                        <i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i>
+                        <span>Menyiapkan File (3d)...</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+<script>
+(function donldrAllInOneFeatures(){
+
+        const STORAGE_KEY_PORTAL_LOGS = 'donldr_portal_logs_v1';
+        const STORAGE_KEY_PORTAL_ADS = 'donldr_portal_ads_v1';
+        const STORAGE_KEY_PORTAL_SB = 'donldr_portal_sb_v1';
+        const STORAGE_KEY_PORTAL_API = 'donldr_portal_api_v1';
+
+        let supabaseClient = null;
+        let currentMediaData = null;
+        let pendingFormatLabel = 'MP4 Full HD (1080p)';
+        let downloadCountdownTimer = null;
+
+        const PLATFORMS_16 = [
+            { id: 'tiktok', name: 'TikTok', icon: 'fa-brands fa-tiktok', desc: 'Video No WM & MP3', domains: ['tiktok.com', 'vt.tiktok.com'], sample: 'https://www.tiktok.com/@tiktok/video/739102931', color: 'bg-zinc-950 text-white', badge: 'HD + MP3', dedicatedUrl: 'https://tiktok.donldr.my.id' },
+            { id: 'suno', name: 'Suno AI', icon: 'fa-solid fa-music', desc: 'Lagu AI MP3 & Video', domains: ['suno.com', 'suno.ai'], sample: 'https://suno.com/song/8a7b6c5d-1234-5678-90ab-cdef12345678', color: 'bg-gradient-to-br from-amber-500 to-orange-600 text-white', badge: 'AI MP3 / MP4', dedicatedUrl: null },
+            { id: 'instagram', name: 'Instagram', icon: 'fa-brands fa-instagram', desc: 'Reels, Post & Story', domains: ['instagram.com', 'instagr.am'], sample: 'https://www.instagram.com/reel/C9x812abc/', color: 'bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 text-white', badge: 'Reels HD', dedicatedUrl: null },
+            { id: 'youtube', name: 'YouTube', icon: 'fa-brands fa-youtube', desc: 'Shorts, Video & MP3', domains: ['youtube.com', 'youtu.be'], sample: 'https://www.youtube.com/shorts/dQw4w9WgXcQ', color: 'bg-red-600 text-white', badge: '1080p / MP3', dedicatedUrl: null },
+            { id: 'facebook', name: 'Facebook', icon: 'fa-brands fa-facebook-f', desc: 'Reels & Video Publik', domains: ['facebook.com', 'fb.watch'], sample: 'https://www.facebook.com/watch/?v=1029384756', color: 'bg-blue-600 text-white', badge: 'Full HD', dedicatedUrl: null },
+            { id: 'twitter', name: 'X (Twitter)', icon: 'fa-brands fa-x-twitter', desc: 'Video Tweet & GIF', domains: ['twitter.com', 'x.com'], sample: 'https://x.com/elonmusk/status/1829384756', color: 'bg-slate-900 text-white', badge: 'MP4 HD', dedicatedUrl: null },
+            { id: 'pinterest', name: 'Pinterest', icon: 'fa-brands fa-pinterest-p', desc: 'Idea Pin & Video HD', domains: ['pinterest.com', 'pin.it'], sample: 'https://id.pinterest.com/pin/123456789/', color: 'bg-rose-600 text-white', badge: 'No WM', dedicatedUrl: null },
+            { id: 'threads', name: 'Threads', icon: 'fa-brands fa-threads', desc: 'Video & Foto Meta', domains: ['threads.net'], sample: 'https://www.threads.net/@zuck/post/C9x123', color: 'bg-neutral-900 text-white', badge: 'Original', dedicatedUrl: null },
+            { id: 'capcut', name: 'CapCut', icon: 'fa-solid fa-scissors', desc: 'Template Tanpa WM', domains: ['capcut.com'], sample: 'https://www.capcut.com/t/Zs829102/', color: 'bg-zinc-900 text-white', badge: 'Clean HD', dedicatedUrl: null },
+            { id: 'snackvideo', name: 'SnackVideo', icon: 'fa-solid fa-clapperboard', desc: 'Video Pendek No WM', domains: ['snackvideo.com', 'sck.io'], sample: 'https://sck.io/p/d928172', color: 'bg-amber-500 text-white', badge: 'No WM', dedicatedUrl: null },
+            { id: 'likee', name: 'Likee', icon: 'fa-solid fa-heart', desc: 'Video Pendek HD', domains: ['likee.video'], sample: 'https://likee.video/@creator/video/728192', color: 'bg-pink-500 text-white', badge: 'MP4 HD', dedicatedUrl: null },
+            { id: 'reddit', name: 'Reddit', icon: 'fa-brands fa-reddit-alien', desc: 'Video + Audio Gabung', domains: ['reddit.com', 'redd.it'], sample: 'https://www.reddit.com/r/videos/comments/1abc23/', color: 'bg-orange-600 text-white', badge: 'HD + Sound', dedicatedUrl: null },
+            { id: 'vimeo', name: 'Vimeo', icon: 'fa-brands fa-vimeo-v', desc: 'Video Kreatif HD', domains: ['vimeo.com'], sample: 'https://vimeo.com/76979871', color: 'bg-sky-500 text-white', badge: '1080p', dedicatedUrl: null },
+            { id: 'soundcloud', name: 'SoundCloud', icon: 'fa-brands fa-soundcloud', desc: 'Musik & Podcast MP3', domains: ['soundcloud.com'], sample: 'https://soundcloud.com/artist/track-demo', color: 'bg-orange-500 text-white', badge: 'MP3 320k', dedicatedUrl: null },
+            { id: 'dailymotion', name: 'Dailymotion', icon: 'fa-solid fa-play', desc: 'Video & Berita HD', domains: ['dailymotion.com', 'dai.ly'], sample: 'https://www.dailymotion.com/video/x8abcde', color: 'bg-indigo-600 text-white', badge: 'MP4 HD', dedicatedUrl: null },
+            { id: 'linkedin', name: 'LinkedIn', icon: 'fa-brands fa-linkedin-in', desc: 'Video Edukasi & Bisnis', domains: ['linkedin.com'], sample: 'https://www.linkedin.com/posts/user_video-123', color: 'bg-blue-700 text-white', badge: 'MP4 HD', dedicatedUrl: null }
+        ];
+
+        const TUTORIAL_ARTICLES_10 = [
+            {
+                id: 1,
+                category: 'TikTok Tutorial',
+                readTime: '3 menit baca',
+                platformSample: 'https://www.tiktok.com/@tiktok/video/739102931',
+                title: 'Cara Download Video TikTok Tanpa Watermark Kualitas Full HD 1080p di HP & PC',
+                excerpt: 'Panduan lengkap menyimpan video TikTok bersih tanpa logo pengguna yang bergerak agar mudah diedit ulang atau ditonton offline.',
+                content: `<p>Mengunduh video TikTok langsung melalui fitur bawaan aplikasi biasanya menyertakan tanda air (watermark). Dengan menggunakan layanan gratis di <strong>donldr.my.id</strong>, Anda dapat menghilangkan watermark tersebut secara otomatis.</p><ol class="list-decimal pl-5 space-y-2"><li>Buka aplikasi TikTok dan ketuk <strong>Bagikan &gt; Salin Tautan</strong>.</li><li>Tempel tautan di kolom pencarian <strong>donldr.my.id</strong>.</li><li>Klik <strong>Proses & Unduh</strong> lalu pilih <strong>Download HD (No Watermark)</strong>.</li></ol>`
+            },
+            {
+                id: 2,
+                category: 'Instagram Guide',
+                readTime: '4 menit baca',
+                platformSample: 'https://www.instagram.com/reel/C9x812abc/',
+                title: 'Cara Menyimpan Instagram Reels & Video Feed ke Galeri Tanpa Aplikasi Tambahan',
+                excerpt: 'Tidak perlu menginstal aplikasi pihak ketiga yang memberatkan memori HP. Pelajari cara menyimpan Reels IG langsung lewat browser.',
+                content: `<p>Instagram Reels kini menjadi sumber inspirasi video pendek yang sangat populer. Salin tautan postingan Reels dari menu Share di Instagram, lalu tempelkan ke <strong>donldr.my.id</strong> untuk mengunduh file MP4 1080p lengkap dengan audionya.</p>`
+            },
+            {
+                id: 3,
+                category: 'Audio & Musik',
+                readTime: '3 menit baca',
+                platformSample: 'https://www.youtube.com/shorts/dQw4w9WgXcQ',
+                title: 'Cara Mengubah Video YouTube Shorts & TikTok Menjadi File Audio MP3 320kbps',
+                excerpt: 'Ingin menyimpan musik latar viral, podcast, atau efek suara dari video pendek menjadi file MP3 jernih? Ikuti panduan praktis berikut.',
+                content: `<p>Fitur ekstraksi audio di <strong>donldr.my.id</strong> memungkinkan Anda mengonversi aliran video menjadi format <strong>MP3 320kbps</strong> secara instan. Cukup tempel tautan dan pilih tombol <strong>Ekstrak & Download Audio MP3</strong>.</p>`
+            },
+            {
+                id: 4,
+                category: 'Suno AI Music',
+                readTime: '3 menit baca',
+                platformSample: 'https://suno.com/song/8a7b6c5d-1234-5678-90ab-cdef12345678',
+                title: 'Cara Download Lagu MP3 & Video Lirik dari Suno AI Tanpa Login',
+                excerpt: 'Simpan lagu buatan AI dari Suno.com ke format MP3 berkualitas tinggi atau video lirik MP4 langsung ke perangkat Anda.',
+                content: `<p>Cukup salin tautan lagu publik dari <code>suno.com/song/...</code> dan tempelkan di <strong>donldr.my.id</strong>. Sistem kami otomatis mengekstrak ID lagu dan memberikan tautan langsung ke file audio MP3 maupun video MP4.</p>`
+            },
+            {
+                id: 5,
+                category: 'X / Twitter',
+                readTime: '3 menit baca',
+                platformSample: 'https://x.com/elonmusk/status/1829384756',
+                title: 'Cara Download Video & GIF dari X (Twitter) dengan Mudah di Safari & Chrome',
+                excerpt: 'Platform X tidak menyediakan tombol simpan video secara default. Gunakan trik salin tautan postingan untuk mengunduhnya dalam hitungan detik.',
+                content: `<p>Baik tautan <code>twitter.com</code> maupun <code>x.com</code> didukung penuh oleh <strong>donldr.my.id</strong>. Ketuk ikon Bagikan di bawah postingan X, pilih <strong>Salin tautan</strong>, lalu proses di halaman ini.</p>`
+            },
+            {
+                id: 6,
+                category: 'CapCut & Kreatif',
+                readTime: '4 menit baca',
+                platformSample: 'https://www.capcut.com/t/Zs829102/',
+                title: 'Cara Download Video Template CapCut Tanpa Watermark Pojok Kanan Atas',
+                excerpt: 'Dapatkan hasil ekspor template CapCut yang bersih tanpa tanda air sehingga siap diunggah ulang ke berbagai platform sosial media.',
+                content: `<p>Tempelkan URL berbagi dari CapCut ke <strong>donldr.my.id</strong> untuk mengunduh pratinjau video bersih dalam resolusi tinggi tanpa tanda air.</p>`
+            },
+            {
+                id: 7,
+                category: 'Pinterest & Threads',
+                readTime: '3 menit baca',
+                platformSample: 'https://id.pinterest.com/pin/123456789/',
+                title: 'Cara Menyimpan Video Idea Pin Pinterest & Postingan Video Threads Meta',
+                excerpt: 'Kumpulkan referensi desain, DIY, dan video inspiratif dari Pinterest maupun Threads ke folder offline komputer atau smartphone Anda.',
+                content: `<p>Salin URL Pin dari Pinterest (<code>pin.it</code>) atau tautan postingan dari <code>threads.net</code>, lalu tempel di kolom pencarian utama untuk menyimpan videonya.</p>`
+            },
+            {
+                id: 8,
+                category: 'Tips Browser & iOS',
+                readTime: '5 menit baca',
+                platformSample: 'https://www.tiktok.com/@tiktok/video/739102931',
+                title: 'Cara Menyimpan Video Hasil Unduhan Langsung ke Galeri Foto iPhone (iOS)',
+                excerpt: 'Pengguna iPhone sering bingung mencari lokasi file yang diunduh lewat Safari. Simak cara memindahkannya ke aplikasi Foto dengan cepat.',
+                content: `<p>Buka aplikasi <strong>File (Files) &gt; Unduhan (Downloads)</strong> di iPhone Anda, ketuk video yang baru diunduh, tekan ikon <strong>Bagikan</strong> di pojok kiri bawah, lalu pilih <strong>Simpan Video (Save Video)</strong>.</p>`
+            },
+            {
+                id: 9,
+                category: 'Perbandingan Format',
+                readTime: '4 menit baca',
+                platformSample: 'https://www.youtube.com/shorts/dQw4w9WgXcQ',
+                title: 'Perbedaan MP4 1080p Full HD vs 720p HD: Mana yang Sebaiknya Anda Pilih?',
+                excerpt: 'Memahami perbedaan resolusi, bitrate, dan ukuran file video agar penyimpanan ponsel tetap lega tanpa mengorbankan ketajaman gambar.',
+                content: `<p><strong>MP4 1080p</strong> direkomendasikan untuk pengeditan ulang dan layar besar, sedangkan <strong>MP4 720p</strong> 40% lebih hemat kuota dan cepat diunduh.</p>`
+            },
+            {
+                id: 10,
+                category: 'Keamanan & Etika',
+                readTime: '4 menit baca',
+                platformSample: 'https://www.tiktok.com/@tiktok/video/739102931',
+                title: 'Tips Aman Menggunakan Web Downloader Online & Menghormati Hak Cipta Kreator',
+                excerpt: 'Kenali ciri-ciri situs downloader yang aman tanpa malware serta etika penggunaan ulang konten video dari media sosial.',
+                content: `<p>Situs pengunduh yang aman seperti <strong>donldr.my.id</strong> tidak pernah meminta instalasi aplikasi mencurigakan maupun kata sandi akun Anda. Selalu cantumkan kredit kreator asli apabila membagikan ulang konten.</p>`
+            }
+        ];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            render16Platforms();
+            render10Articles();
+            initCaptionGenerator();
+            setupPortalEvents();
+            const params = new URLSearchParams(window.location.search);
+            const incomingUrl = params.get('url');
+            if (incomingUrl) {
+                const input = document.getElementById('allinone-url-input');
+                if (input) {
+                    input.value = incomingUrl;
+                    handleAutoDetectUI(incomingUrl);
+                    document.getElementById('portal-download-form').dispatchEvent(new Event('submit'));
+                }
+            }
+        });
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = {
+                success: 'bg-emerald-600 text-white',
+                error: 'bg-rose-600 text-white',
+                info: 'bg-slate-900 dark:bg-slate-800 text-white border border-slate-700'
+            };
+            toast.className = `${colors[type] || colors.info} px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center justify-between gap-3 pointer-events-auto transform transition-all duration-300 translate-y-2 opacity-0`;
+            toast.innerHTML = `<span>${message}</span>`;
+            container.appendChild(toast);
+            requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        function initTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+            }
+            document.getElementById('theme-toggle').addEventListener('click', () => {
+                document.documentElement.classList.toggle('dark');
+                const isDark = document.documentElement.classList.contains('dark');
+                localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            });
+        }
+
+        function initSupabase() {
+            const raw = localStorage.getItem(STORAGE_KEY_PORTAL_SB);
+            if (!raw) return;
+            try {
+                const { url, key } = JSON.parse(raw);
+                if (url && key && window.supabase) {
+                    supabaseClient = window.supabase.createClient(url, key);
+                }
+            } catch (e) {}
+        }
+
+        function loadAdSenseConfig() {
+            const raw = localStorage.getItem(STORAGE_KEY_PORTAL_ADS);
+            if (!raw) return;
+            try {
+                const config = JSON.parse(raw);
+                const topSlot = document.getElementById('ad-slot-top');
+                const anchorWrapper = document.getElementById('ad-anchor-wrapper');
+                if (!config.enabled) {
+                    if (topSlot) topSlot.classList.add('hidden');
+                    if (anchorWrapper) anchorWrapper.classList.add('hidden');
+                    return;
+                }
+                if (config.codeTop?.trim()) document.getElementById('ad-render-top').innerHTML = config.codeTop;
+                if (config.codeMiddle?.trim()) document.getElementById('ad-render-middle').innerHTML = config.codeMiddle;
+                if (config.codeAnchor?.trim()) document.getElementById('ad-render-anchor').innerHTML = config.codeAnchor;
+            } catch (e) {}
+        }
+
+        async function logPortalActivity(url, platform, target) {
+            const isMobile = /Mobi|Android/i.test(navigator.userAgent);
+            const entry = {
+                id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
+                input_url: url,
+                platform: platform,
+                target_subdomain: target,
+                device_type: isMobile ? 'Mobile' : 'Desktop',
+                created_at: new Date().toISOString()
+            };
+            const logs = JSON.parse(localStorage.getItem(STORAGE_KEY_PORTAL_LOGS) || '[]');
+            logs.unshift(entry);
+            localStorage.setItem(STORAGE_KEY_PORTAL_LOGS, JSON.stringify(logs.slice(0, 200)));
+
+            if (supabaseClient) {
+                try {
+                    await supabaseClient.from('portal_logs').insert([{
+                        input_url: entry.input_url,
+                        platform: entry.platform,
+                        target_subdomain: entry.target_subdomain,
+                        device_type: entry.device_type
+                    }]);
+                } catch (e) {}
+            }
+        }
+
+        function render16Platforms() {
+            const grid = document.getElementById('platforms-grid');
+            grid.innerHTML = PLATFORMS_16.map(p => `
+                <button type="button" onclick="selectPlatformCard('${p.id}')" class="group text-left bg-slate-50 dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 hover:border-brand-pink/60 shadow-xs hover:shadow-md transition-all flex flex-col justify-between">
+                    <div class="flex items-start justify-between gap-2 mb-3">
+                        <div class="w-11 h-11 rounded-xl ${p.color} flex items-center justify-center text-lg shadow-sm group-hover:scale-105 transition-transform">
+                            <i class="${p.icon}"></i>
+                        </div>
+                        <span class="px-2 py-0.5 rounded-md bg-slate-200/80 dark:bg-slate-800 text-[10px] font-bold text-slate-600 dark:text-slate-300">
+                            ${p.badge}
+                        </span>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white group-hover:text-brand-pink transition-colors flex items-center gap-1.5">
+                            <span>${p.name}</span>
+                            ${p.dedicatedUrl ? '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500" title="Subdomain Khusus Tersedia"></span>' : ''}
+                        </h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${p.desc}</p>
+                    </div>
+                </button>
+            `).join('');
+        }
+
+        function selectPlatformCard(platformId) {
+            const p = PLATFORMS_16.find(item => item.id === platformId);
+            if (!p) return;
+            const input = document.getElementById('allinone-url-input');
+            input.placeholder = `Tempel tautan ${p.name} di sini (contoh: ${p.sample})`;
+            input.focus();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            showToast(`Mode ${p.name} dipilih! Tempel tautan Anda di kolom atas.`, 'info');
+        }
+
+        function fillSampleUrl(platformId) {
+            const p = PLATFORMS_16.find(item => item.id === platformId);
+            if (!p) return;
+            const input = document.getElementById('allinone-url-input');
+            input.value = p.sample;
+            handleAutoDetectUI(p.sample);
+            showToast(`Contoh tautan ${p.name} terdeteksi & siap diproses!`, 'info');
+        }
+
+        function render10Articles() {
+            const grid = document.getElementById('articles-grid');
+            grid.innerHTML = TUTORIAL_ARTICLES_10.map(art => `
+                <article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-xs hover:shadow-lg transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-pink-50 dark:bg-pink-950/50 text-brand-pink text-[11px] font-bold">${art.category}</span>
+                            <span class="text-[11px] text-slate-400">${art.readTime}</span>
+                        </div>
+                        <h3 onclick="openArticleModal(${art.id})" class="font-bold text-base sm:text-lg text-slate-900 dark:text-white hover:text-brand-pink cursor-pointer transition-colors leading-snug mb-2">
+                            ${art.title}
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 line-clamp-3 leading-relaxed mb-4">
+                            ${art.excerpt}
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                        <button onclick="openArticleModal(${art.id})" class="text-xs font-bold text-brand-pink hover:underline flex items-center gap-1">
+                            <span>Baca Panduan</span>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </button>
+                        <span class="text-[11px] text-slate-400">#${art.id}</span>
+                    </div>
+                </article>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        let activeArticleSampleUrl = '';
+        function openArticleModal(articleId) {
+            const art = TUTORIAL_ARTICLES_10.find(a => a.id === articleId);
+            if (!art) return;
+            activeArticleSampleUrl = art.platformSample;
+            document.getElementById('art-modal-badge').textContent = art.category;
+            document.getElementById('art-modal-readtime').textContent = art.readTime;
+            document.getElementById('art-modal-title').textContent = art.title;
+            document.getElementById('art-modal-body').innerHTML = art.content;
+            document.getElementById('article-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeArticleModal() {
+            document.getElementById('article-modal').classList.add('hidden');
+        }
+
+        function useArticlePlatform() {
+            closeArticleModal();
+            const input = document.getElementById('allinone-url-input');
+            if (activeArticleSampleUrl) input.value = activeArticleSampleUrl;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            input.focus();
+        }
+
+        function detectPlatformFromUrl(url) {
+            const lower = url.toLowerCase();
+            for (const p of PLATFORMS_16) {
+                if (p.domains.some(d => lower.includes(d))) {
+                    return p;
+                }
+            }
+            return { id: 'web', name: 'Media Sosial', icon: 'fa-solid fa-globe', color: 'bg-brand-pink text-white', badge: 'MP4 HD', dedicatedUrl: null };
+        }
+
+        function handleAutoDetectUI(urlVal) {
+            const bar = document.getElementById('auto-detect-bar');
+            const pill = document.getElementById('detected-platform-pill');
+            const subLink = document.getElementById('detected-sub-link');
+            const prefixIcon = document.getElementById('input-prefix-icon');
+
+            if (!urlVal || urlVal.trim().length < 5) {
+                bar.classList.add('hidden');
+                prefixIcon.innerHTML = `<i class="fa-solid fa-link"></i>`;
+                return;
+            }
+
+            const detected = detectPlatformFromUrl(urlVal);
+            bar.classList.remove('hidden');
+            pill.innerHTML = `<i class="${detected.icon}"></i> <span>${detected.name}</span>`;
+            prefixIcon.innerHTML = `<i class="${detected.icon} text-brand-pink"></i>`;
+
+            if (detected.dedicatedUrl) {
+                subLink.href = `${detected.dedicatedUrl}/?url=${encodeURIComponent(urlVal)}`;
+                subLink.classList.remove('hidden');
+                subLink.classList.add('inline-flex');
+            } else {
+                subLink.classList.add('hidden');
+                subLink.classList.remove('inline-flex');
+            }
+        }
+
+        // =========================================================================
+        // MULTI-LAYER REAL DOWNLOADER ENGINE (RAPIDAPI + FREE PUBLIC APIs)
+        // =========================================================================
+        async function fetchRealMediaFromEngines(urlInput, detected) {
+            // RapidAPI credentials are intentionally not read from browser storage; use server-side Cloudflare secrets.
+
+            // LAYER 2A: Suno AI Direct Public CDN Extractor (Gratis Tanpa API Key)
+            if (detected.id === 'suno') {
+                const uuidMatch = urlInput.match(/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/i);
+                if (uuidMatch && uuidMatch[1]) {
+                    const songId = uuidMatch[1];
+                    return {
+                        engineName: 'Suno CDN Direct API',
+                        author: '@suno_ai_creator',
+                        title: `Suno AI Track (${songId.slice(0, 8)}...) — Audio MP3 & Video MP4`,
+                        thumbnail: `https://cdn2.suno.ai/image_${songId}.jpeg`,
+                        hdplay: `https://cdn1.suno.ai/${songId}.mp4`,
+                        play: `https://cdn1.suno.ai/${songId}.mp4`,
+                        music: `https://cdn1.suno.ai/${songId}.mp3`
+                    };
+                }
+            }
+
+            // LAYER 2B: TikTok Free Dual-Server API (TikWM & TiklyDown - Tanpa API Key)
+            if (detected.id === 'tiktok') {
+                try {
+                    const res1 = await fetch(`https://www.tikwm.com/api/?url=${encodeURIComponent(urlInput)}&hd=1`);
+                    const json1 = await res1.json();
+                    if (json1 && json1.code === 0 && json1.data) {
+                        const d = json1.data;
+                        return {
+                            engineName: 'TikWM Free HD API',
+                            author: '@' + (d.author?.unique_id || 'tiktok_user'),
+                            title: d.title || 'Video TikTok Tanpa Watermark HD',
+                            thumbnail: d.cover,
+                            avatar: d.author?.avatar,
+                            hdplay: d.hdplay || d.play,
+                            play: d.play,
+                            music: d.music
+                        };
+                    }
+                } catch (err) {}
+
+                try {
+                    const res2 = await fetch(`https://api.tiklydown.eu.org/api/download?url=${encodeURIComponent(urlInput)}`);
+                    const json2 = await res2.json();
+                    if (json2 && json2.video) {
+                        return {
+                            engineName: 'TiklyDown Free API',
+                            author: '@' + (json2.author?.unique_id || 'tiktok_creator'),
+                            title: json2.title || 'Video TikTok Tanpa Watermark',
+                            thumbnail: json2.video?.cover,
+                            avatar: json2.author?.avatar,
+                            hdplay: json2.video?.noWatermark,
+                            play: json2.video?.noWatermark,
+                            music: json2.music?.play_url
+                        };
+                    }
+                } catch (err) {}
+            }
+
+            // LAYER 3: Multi-Platform Free Public API (Cobalt Open Instances untuk IG, YT, FB, X, Reddit, SoundCloud, Vimeo, Pinterest, Threads)
+            const cobaltInstances = [
+                'https://api.cobalt.tools/',
+                'https://cobalt-api.kwiatekmiki.com/'
+            ];
+            for (const endpoint of cobaltInstances) {
+                try {
+                    const cRes = await fetch(endpoint, {
+                        method: 'POST',
+                        headers: {
+                            'Accept': 'application/json',
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            url: urlInput,
+                            videoQuality: '1080',
+                            audioFormat: 'mp3'
+                        })
+                    });
+                    const cJson = await cRes.json();
+                    if (cJson && (cJson.url || (cJson.picker && cJson.picker.length > 0))) {
+                        const directFile = cJson.url || cJson.picker[0]?.url;
+                        return {
+                            engineName: 'Cobalt Multi-Platform API',
+                            author: `@${detected.id}_creator`,
+                            title: cJson.filename || `Konten ${detected.name} Full HD Siap Unduh`,
+                            thumbnail: cJson.picker?.[0]?.thumb || `https://placehold.co/360x640/09090b/fe2c55?text=${encodeURIComponent(detected.name + ' HD')}`,
+                            hdplay: directFile,
+                            play: directFile,
+                            music: directFile
+                        };
+                    }
+                } catch (err) {
+                    // Lanjut ke instance berikutnya jika diblokir CORS
+                }
+            }
+
+            return null;
+        }
+
+        function setupPortalEvents() {
+            const urlInputEl = document.getElementById('allinone-url-input');
+
+            urlInputEl.addEventListener('input', (e) => {
+                handleAutoDetectUI(e.target.value);
+            });
+
+            urlInputEl.addEventListener('paste', () => {
+                setTimeout(() => {
+                    const val = urlInputEl.value.trim();
+                    handleAutoDetectUI(val);
+                    if (val.startsWith('http')) {
+                        document.getElementById('portal-download-form').dispatchEvent(new Event('submit'));
+                    }
+                }, 80);
+            });
+
+            document.getElementById('paste-btn').addEventListener('click', async () => {
+                try {
+                    const text = await navigator.clipboard.readText();
+                    urlInputEl.value = text;
+                    handleAutoDetectUI(text);
+                    showToast('Tautan ditempel & terdeteksi otomatis!', 'success');
+                    if (text.trim().startsWith('http')) {
+                        document.getElementById('portal-download-form').dispatchEvent(new Event('submit'));
+                    }
+                } catch (err) {
+                    showToast('Tempel tautan secara manual (Ctrl+V / Tekan Lama).', 'info');
+                }
+            });
+
+            document.getElementById('portal-download-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const urlInput = urlInputEl.value.trim();
+                if (!urlInput) return;
+
+                handleAutoDetectUI(urlInput);
+                const detected = detectPlatformFromUrl(urlInput);
+                const submitBtn = document.getElementById('submit-btn');
+                const originalHtml = submitBtn.innerHTML;
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = `<i data-lucide="loader-2" class="w-5 h-5 animate-spin"></i><span>Mengambil ${detected.name}...</span>`;
+                lucide.createIcons();
+
+                await logPortalActivity(urlInput, detected.name, detected.dedicatedUrl || 'donldr.my.id');
+
+                const apiData = await fetchRealMediaFromEngines(urlInput, detected);
+
+                const mediaResult = {
+                    url: urlInput,
+                    platform: detected.name,
+                    dedicatedUrl: detected.dedicatedUrl,
+                    engineName: apiData?.engineName || 'Smart Link Resolver',
+                    author: apiData?.author || `@kreator_${detected.id}`,
+                    title: apiData?.title || `Konten ${detected.name} Kualitas Full HD 1080p siap diunduh di donldr.my.id`,
+                    thumbnail: apiData?.thumbnail || `https://placehold.co/360x640/09090b/fe2c55?text=${encodeURIComponent(detected.name + ' Ready')}`,
+                    avatar: apiData?.avatar || `https://placehold.co/80x80/fe2c55/ffffff?text=${detected.name.substring(0, 2).toUpperCase()}`,
+                    stats: `${detected.name} • ${apiData?.engineName || 'Terdeteksi Otomatis'}`,
+                    hdplay: apiData?.hdplay || null,
+                    play: apiData?.play || null,
+                    music: apiData?.music || null
+                };
+
+                currentMediaData = mediaResult;
+                renderStandaloneResult(mediaResult);
+
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalHtml;
+                lucide.createIcons();
+            });
+        }
+
+        function renderStandaloneResult(data) {
+            document.getElementById('res-thumbnail').src = data.thumbnail;
+            document.getElementById('res-avatar').src = data.avatar;
+            document.getElementById('res-platform-badge').textContent = data.platform;
+            document.getElementById('res-engine-badge').textContent = data.engineName;
+            document.getElementById('res-author').textContent = data.author;
+            document.getElementById('res-title').textContent = data.title;
+            document.getElementById('res-stats').textContent = data.stats;
+
+            const dedicatedLink = document.getElementById('res-dedicated-link');
+            if (data.dedicatedUrl) {
+                dedicatedLink.href = `${data.dedicatedUrl}/?url=${encodeURIComponent(data.url)}`;
+                dedicatedLink.classList.remove('hidden');
+                dedicatedLink.classList.add('sm:inline-flex');
+            } else {
+                dedicatedLink.classList.add('hidden');
+            }
+
+            const resSection = document.getElementById('result-section');
+            resSection.classList.remove('hidden');
+            resSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            showToast(`Konten ${data.platform} siap diunduh!`, 'success');
+        }
+
+        function openDownloadModal(formatLabel) {
+            if (!currentMediaData) return;
+            pendingFormatLabel = formatLabel;
+            document.getElementById('modal-platform-label').textContent = currentMediaData.platform;
+            document.getElementById('modal-format-label').textContent = formatLabel;
+
+            const modal = document.getElementById('download-ready-modal');
+            const confirmBtn = document.getElementById('confirm-download-btn');
+            modal.classList.remove('hidden');
+            clearInterval(downloadCountdownTimer);
+
+            let sec = 3;
+            confirmBtn.disabled = true;
+            confirmBtn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Menyiapkan File (${sec}d)...</span>`;
+            lucide.createIcons();
+
+            downloadCountdownTimer = setInterval(() => {
+                sec--;
+                if (sec > 0) {
+                    confirmBtn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Menyiapkan File (${sec}d)...</span>`;
+                    lucide.createIcons();
+                } else {
+                    clearInterval(downloadCountdownTimer);
+                    confirmBtn.disabled = false;
+                    confirmBtn.innerHTML = `<i data-lucide="download" class="w-4 h-4"></i><span>Mulai Unduh Sekarang</span>`;
+                    lucide.createIcons();
+                    confirmBtn.onclick = executeStandaloneDownload;
+                }
+            }, 1000);
+        }
+
+        function closeDownloadModal() {
+            clearInterval(downloadCountdownTimer);
+            document.getElementById('download-ready-modal').classList.add('hidden');
+        }
+
+        function executeStandaloneDownload() {
+            if (!currentMediaData) return;
+            closeDownloadModal();
+
+            const isMp3 = pendingFormatLabel.includes('MP3');
+            const directUrl = isMp3 ? currentMediaData.music : (currentMediaData.hdplay || currentMediaData.play);
+
+            if (directUrl) {
+                window.open(directUrl, '_blank', 'noopener,noreferrer');
+                showToast(`Mengunduh ${currentMediaData.platform} (${pendingFormatLabel})...`, 'success');
+            } else {
+                // Fallback cerdas ke Cobalt Web dengan prefilled URL jika semua API CORS diblokir browser
+                const fallbackUrl = `https://cobalt.tools/#${encodeURIComponent(currentMediaData.url)}`;
+                window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
+                showToast(`Membuka server cadangan untuk ${currentMediaData.platform}...`, 'info');
+            }
+        }
+
+        function dismissAnchorAd() {
+            document.getElementById('ad-anchor-wrapper')?.classList.add('translate-y-full');
+        }
+
+        // CAPTION & HASHTAG GENERATOR
+        let latestCaptions = [];
+        let latestHashtagsText = '';
+
+        function initCaptionGenerator() {
+            generateCaptionsAndHashtags('video viral hari ini', 'tiktok', 'viral');
+            document.getElementById('caption-gen-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const topic = document.getElementById('cap-topic-input').value.trim() || 'konten menarik';
+                const platform = document.getElementById('cap-platform-select').value;
+                const tone = document.getElementById('cap-tone-select').value;
+                generateCaptionsAndHashtags(topic, platform, tone);
+                showToast('Caption & Hashtag baru berhasil dibuat!', 'success');
+            });
+        }
+
+        function generateCaptionsAndHashtags(topic, platform, tone) {
+            const cleanTopic = topic.trim();
+            const slugWords = cleanTopic.toLowerCase().replace(/[^a-z0-9\s]/g, '').split(/\s+/).filter(w => w.length > 2);
+            const joinedTag = slugWords.slice(0, 3).join('');
+            const wordTags = slugWords.slice(0, 4).map(w => `#${w}`);
+
+            const templates = {
+                viral: [
+                    `Jujur baru tahu soal ${cleanTopic} ini! 🔥 Wajib tonton sampai habis biar nggak ketinggalan. Setuju nggak? 👇`,
+                    `Lagi rame banget bahas ${cleanTopic}! Simpan dulu videonya sebelum lewat beranda kamu ✨`,
+                    `POV: Kamu nemu ${cleanTopic} terbaik hari ini 😍 Tag teman kamu yang wajib lihat ini!`
+                ],
+                edukasi: [
+                    `Panduan singkat & praktis seputar ${cleanTopic} 📌 Simpan postingan ini supaya gampang dicari lagi nanti!`,
+                    `3 hal penting tentang ${cleanTopic} yang jarang dibahas orang. Semoga bermanfaat! 💡`,
+                    `Masih bingung soal ${cleanTopic}? Simak penjelasan lengkapnya di video ini sampai selesai ✅`
+                ],
+                estetik: [
+                    `Tentang ${cleanTopic}, dan momen-momen kecil yang berarti. ✨🌿`,
+                    `${cleanTopic} — sederhana, tenang, dan berkesan. 🤍`,
+                    `Menikmati proses di balik ${cleanTopic}. 🎞️✨`
+                ],
+                lucu: [
+                    `Niatnya cuma lihat ${cleanTopic} sebentar, eh malah keterusan sampai jam 2 pagi 😭😂`,
+                    `Ketika ${cleanTopic} berjalan di luar ekspektasi... ada yang pernah ngalamin juga? 🤡👇`,
+                    `Definisi sesungguhnya dari ${cleanTopic}, nggak ada obat! 🤣🔥`
+                ],
+                promosi: [
+                    `Solusi terbaik buat kamu yang lagi cari ${cleanTopic}! Stok terbatas, cek detailnya sekarang sebelum kehabisan 🚀✨`,
+                    `Kenapa harus pilih yang biasa kalau bisa dapat ${cleanTopic} berkualitas? Klik link di bio untuk info lengkap! 🛒`,
+                    `Promo spesial ${cleanTopic} hari ini! Jangan sampai kelewatan kesempatan terbaiknya 🔥👇`
+                ]
+            };
+
+            const platformTags = {
+                tiktok: ['#fyp', '#fypシ', '#fypindonesia', '#tiktokviral', '#masukberanda'],
+                instagram: ['#reelsinstagram', '#reelsindonesia', '#explorepage', '#instagood', '#kontenkreator'],
+                youtube: ['#shorts', '#youtubeshorts', '#shortsvideo', '#trendingindonesia', '#subscribe'],
+                suno: ['#sunoai', '#aimusic', '#laguai', '#musikindonesia', '#aiartist'],
+                facebook: ['#fbreels', '#reelsviral', '#videoviral', '#komunitas', '#berbagi']
+            };
+
+            latestCaptions = templates[tone] || templates.viral;
+            const combinedTags = [...(joinedTag ? [`#${joinedTag}`] : []), ...wordTags, ...(platformTags[platform] || platformTags.tiktok), '#viralindonesia'];
+            const uniqueTags = [...new Set(combinedTags)].slice(0, 12);
+            latestHashtagsText = uniqueTags.join(' ');
+
+            const listEl = document.getElementById('generated-captions-list');
+            listEl.innerHTML = latestCaptions.map((cap, idx) => `
+                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 flex items-start justify-between gap-3 group">
+                    <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">${cap}</p>
+                    <button type="button" onclick="copySingleCaption(${idx})" title="Salin Caption" class="shrink-0 p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-500 hover:text-brand-pink transition">
+                        <i class="fa-regular fa-copy text-xs"></i>
+                    </button>
+                </div>
+            `).join('');
+
+            document.getElementById('generated-hashtags-box').textContent = latestHashtagsText;
+            document.getElementById('hashtag-count-badge').textContent = `${uniqueTags.length} Hashtags`;
+        }
+
+        function copyTextHelper(text, successMsg) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast(successMsg, 'success');
+        }
+
+        function copySingleCaption(index) {
+            if (!latestCaptions[index]) return;
+            copyTextHelper(latestCaptions[index], `Caption #${index + 1} berhasil disalin!`);
+        }
+
+        function copyGeneratedHashtags() {
+            if (!latestHashtagsText) return;
+            copyTextHelper(latestHashtagsText, 'Semua hashtag berhasil disalin ke clipboard!');
+        }
+
+        function copyCaptionAndHashtags() {
+            if (!latestCaptions.length) return;
+            const fullText = `${latestCaptions[0]}\n\n${latestHashtagsText}`;
+            copyTextHelper(fullText, 'Caption utama & hashtag berhasil disalin!');
+        }
+
+        function openLegalModal(tab = 'privacy') {
+            document.getElementById('legal-modal').classList.remove('hidden');
+            switchLegalTab(tab);
+        }
+
+        function closeLegalModal() {
+            document.getElementById('legal-modal').classList.add('hidden');
+        }
+
+        function switchLegalTab(tab) {
+            const privacyContent = document.getElementById('legal-content-privacy');
+            const termsContent = document.getElementById('legal-content-terms');
+            const privacyBtn = document.getElementById('legal-tab-privacy');
+            const termsBtn = document.getElementById('legal-tab-terms');
+
+            if (tab === 'privacy') {
+                privacyContent.classList.remove('hidden');
+                termsContent.classList.add('hidden');
+                privacyBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-brand-pink text-white transition';
+                termsBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition';
+            } else {
+                termsContent.classList.remove('hidden');
+                privacyContent.classList.add('hidden');
+                termsBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-brand-pink text-white transition';
+                privacyBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition';
+            }
+        }
+    
+window.fillSampleUrl = fillSampleUrl;
+window.selectPlatformCard = selectPlatformCard;
+window.openArticleModal = openArticleModal;
+window.closeArticleModal = closeArticleModal;
+window.copySingleCaption = copySingleCaption;
+window.copyGeneratedHashtags = copyGeneratedHashtags;
+window.copyCaptionAndHashtags = copyCaptionAndHashtags;
+window.openDownloadModal = openDownloadModal;
+window.closeDownloadModal = closeDownloadModal;
+window.executeStandaloneDownload = executeStandaloneDownload;
+
+})();
+</script>
 </body>
 </html>
