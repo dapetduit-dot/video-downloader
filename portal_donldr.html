@@ -158,6 +158,10 @@
                                 <i data-lucide="search" class="w-4 h-4 text-purple-500"></i>
                                 <span>Pengaturan SEO</span>
                             </button>
+                            <button onclick="switchAdminTab('website')" id="tab-btn-website" class="admin-tab-btn w-full px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-3 transition">
+                                <i data-lucide="settings-2" class="w-4 h-4 text-brand-pink"></i>
+                                <span>Pengaturan Website</span>
+                            </button>
                         </nav>
                     </div>
 
@@ -404,6 +408,42 @@ CREATE POLICY "Allow public read portal_logs" ON portal_logs FOR SELECT USING (t
                             </form>
                         </div>
                     </div>
+
+                    <div id="admin-tab-website" class="admin-tab-content hidden space-y-6">
+                        <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm max-w-4xl">
+                            <h2 class="text-lg font-bold mb-1">Pengaturan Identitas & Kontak Website</h2>
+                            <p class="text-xs text-slate-500 mb-5">Simpan konfigurasi portal utama. Untuk penyimpanan lintas perangkat, hubungkan Supabase dan jalankan SQL tabel pengaturan di bawah.</p>
+                            <form id="website-settings-form" class="space-y-4">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div><label class="block text-xs font-semibold uppercase text-slate-500 mb-1.5">Nama Website</label><input id="site-name" required maxlength="80" value="DONLDR" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"></div>
+                                    <div><label class="block text-xs font-semibold uppercase text-slate-500 mb-1.5">Email Dukungan</label><input id="site-email" type="email" value="support@donldr.my.id" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"></div>
+                                    <div><label class="block text-xs font-semibold uppercase text-slate-500 mb-1.5">URL Website Utama</label><input id="site-url" type="url" value="https://donldr.my.id" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"></div>
+                                    <div><label class="block text-xs font-semibold uppercase text-slate-500 mb-1.5">URL Logo (opsional)</label><input id="site-logo" type="url" placeholder="https://donldr.my.id/assets/logo.png" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"></div>
+                                </div>
+                                <div><label class="block text-xs font-semibold uppercase text-slate-500 mb-1.5">Deskripsi Singkat</label><textarea id="site-description" rows="3" maxlength="300" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">Portal utama DONLDR untuk mengakses alat pengunduh media sosial.</textarea></div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div><label class="block text-xs font-semibold uppercase text-slate-500 mb-1.5">URL Instagram (opsional)</label><input id="site-instagram" type="url" placeholder="https://instagram.com/..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"></div>
+                                    <div><label class="block text-xs font-semibold uppercase text-slate-500 mb-1.5">URL Facebook (opsional)</label><input id="site-facebook" type="url" placeholder="https://facebook.com/..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"></div>
+                                </div>
+                                <label class="flex items-center gap-3 text-sm"><input id="site-maintenance" type="checkbox" class="w-4 h-4 accent-rose-500"> Mode pemeliharaan (hanya penanda pengaturan; tidak memblokir pengunjung)</label>
+                                <div class="flex flex-wrap gap-3 pt-2"><button type="submit" class="px-6 py-2.5 rounded-xl bg-brand-pink hover:bg-rose-600 text-white font-semibold text-sm">Simpan Pengaturan Website</button><button type="button" onclick="loadWebsiteSettings()" class="px-5 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-sm font-semibold">Muat Ulang</button></div>
+                            </form>
+                            <div id="website-settings-status" class="mt-4 text-xs text-amber-600 dark:text-amber-400">Belum tersambung ke penyimpanan cloud. Data lokal hanya tersimpan di browser ini.</div>
+                        </div>
+                        <div class="bg-slate-900 text-slate-200 p-6 rounded-2xl border border-slate-800 shadow-sm max-w-4xl">
+                            <h3 class="font-bold text-sm text-brand-cyan mb-2">SQL Pengaturan Website</h3>
+                            <p class="text-xs text-slate-400 mb-3">Jalankan sekali di Supabase SQL Editor. Kebijakan membaca data publik dan hanya admin terautentikasi yang boleh mengubahnya perlu disesuaikan sebelum penggunaan produksi.</p>
+                            <pre id="site-settings-sql" class="text-[11px] font-mono bg-slate-950 p-3.5 rounded-xl overflow-x-auto text-emerald-400 border border-slate-800 leading-relaxed">CREATE TABLE IF NOT EXISTS public.site_settings (
+  key TEXT PRIMARY KEY,
+  value JSONB NOT NULL DEFAULT '{}'::jsonb,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+ALTER TABLE public.site_settings ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Public can read site settings" ON public.site_settings FOR SELECT USING (true);
+-- Jangan buat policy UPDATE/INSERT publik. Gunakan autentikasi admin dan policy berbasis role sebelum mengaktifkan penyimpanan cloud.</pre>
+                            <button type="button" onclick="copySiteSettingsSql()" class="mt-3 px-4 py-2 rounded-lg bg-slate-800 text-xs font-semibold">Salin SQL</button>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -588,6 +628,76 @@ CREATE POLICY "Allow public read portal_logs" ON portal_logs FOR SELECT USING (t
                 e.preventDefault();
                 showToast('Pengaturan SEO Portal berhasil disimpan!', 'success');
             });
+            document.getElementById('website-settings-form').addEventListener('submit', saveWebsiteSettings);
+            loadWebsiteSettings();
+        }
+
+        const STORAGE_KEY_SITE_SETTINGS = 'donldr_site_settings_v1';
+        const DEFAULT_SITE_SETTINGS = {
+            site_name:'DONLDR', support_email:'support@donldr.my.id', site_url:'https://donldr.my.id',
+            logo_url:'', description:'Portal utama DONLDR untuk mengakses alat pengunduh media sosial.',
+            instagram_url:'', facebook_url:'', maintenance:false
+        };
+
+        async function loadWebsiteSettings() {
+            let config = {...DEFAULT_SITE_SETTINGS};
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY_SITE_SETTINGS);
+                if (raw) config = {...config, ...JSON.parse(raw)};
+            } catch(e) {}
+            if (supabaseClient) {
+                try {
+                    const {data,error} = await supabaseClient.from('site_settings').select('value').eq('key','main').maybeSingle();
+                    if (!error && data?.value) {
+                        config = {...config, ...data.value};
+                        localStorage.setItem(STORAGE_KEY_SITE_SETTINGS, JSON.stringify(config));
+                        document.getElementById('website-settings-status').textContent = 'Pengaturan berhasil dimuat dari Supabase.';
+                        document.getElementById('website-settings-status').className = 'mt-4 text-xs text-emerald-600';
+                    }
+                } catch(e) {}
+            }
+            const fields = {
+                'site-name':'site_name','site-email':'support_email','site-url':'site_url','site-logo':'logo_url',
+                'site-description':'description','site-instagram':'instagram_url','site-facebook':'facebook_url'
+            };
+            Object.entries(fields).forEach(([id,key]) => { const el=document.getElementById(id); if(el) el.value=config[key]||''; });
+            document.getElementById('site-maintenance').checked = !!config.maintenance;
+        }
+
+        async function saveWebsiteSettings(event) {
+            event.preventDefault();
+            const config = {
+                site_name:document.getElementById('site-name').value.trim(),
+                support_email:document.getElementById('site-email').value.trim(),
+                site_url:document.getElementById('site-url').value.trim(),
+                logo_url:document.getElementById('site-logo').value.trim(),
+                description:document.getElementById('site-description').value.trim(),
+                instagram_url:document.getElementById('site-instagram').value.trim(),
+                facebook_url:document.getElementById('site-facebook').value.trim(),
+                maintenance:document.getElementById('site-maintenance').checked
+            };
+            localStorage.setItem(STORAGE_KEY_SITE_SETTINGS, JSON.stringify(config));
+            if (supabaseClient) {
+                const {error} = await supabaseClient.from('site_settings').upsert({key:'main',value:config,updated_at:new Date().toISOString()},{onConflict:'key'});
+                if (error) {
+                    document.getElementById('website-settings-status').textContent = 'Gagal menyimpan ke Supabase: '+error.message+'. Salinan lokal tetap tersimpan.';
+                    showToast('Tersimpan lokal, tetapi Supabase menolak perubahan.', 'error');
+                    return;
+                }
+                document.getElementById('website-settings-status').textContent = 'Pengaturan berhasil disimpan ke Supabase.';
+                document.getElementById('website-settings-status').className = 'mt-4 text-xs text-emerald-600';
+                showToast('Pengaturan website tersimpan di Supabase.', 'success');
+            } else {
+                document.getElementById('website-settings-status').textContent = 'Tersimpan hanya di browser ini. Hubungkan Supabase untuk penyimpanan cloud.';
+                showToast('Pengaturan tersimpan lokal. Hubungkan Supabase untuk sinkronisasi.', 'info');
+            }
+        }
+
+        function copySiteSettingsSql() {
+            const area=document.createElement('textarea');
+            area.value=document.getElementById('site-settings-sql').textContent;
+            document.body.appendChild(area); area.select(); document.execCommand('copy'); area.remove();
+            showToast('SQL pengaturan website disalin.', 'success');
         }
 
         function toggleAdminSidebar(forceState) {
