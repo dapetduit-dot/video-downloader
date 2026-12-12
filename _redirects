@@ -12,4 +12,4 @@
 /blog/hak-cipta-dan-penggunaan-konten-digital.html /blog/hak-cipta-dan-penggunaan-konten-digital/ 301
 
 # Blog SPA fallback: serve the blog app without changing the requested URL
-/blog/* /blog/index.html 200
+/blog/* /blog-route.html 200
