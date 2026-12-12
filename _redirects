@@ -1,5 +1,6 @@
 /blog-post /blog/ 301
 /blog-post/ /blog/ 301
+/blog-post.html /blog/ 301
 /blog.html /blog/ 301
 /artikel/:slug /blog/:slug/ 301
 /blog/panduan-menggunakan-downloader-dengan-aman.html /blog/panduan-menggunakan-downloader-dengan-aman/ 301
