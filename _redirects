@@ -1,9 +1,10 @@
 /blog-post /blog/ 301
 /blog-post/ /blog/ 301
+/blog.html /blog/ 301
 /artikel/:slug /blog/:slug/ 301
-/blog/:slug /blog/:slug/ 301
 /blog/panduan-menggunakan-downloader-dengan-aman.html /blog/panduan-menggunakan-downloader-dengan-aman/ 301
 /blog/memahami-format-video-dan-audio.html /blog/memahami-format-video-dan-audio/ 301
 /blog/cara-memeriksa-tautan-media.html /blog/cara-memeriksa-tautan-media/ 301
 /blog/hak-cipta-dan-penggunaan-konten-digital.html /blog/hak-cipta-dan-penggunaan-konten-digital/ 301
+/blog/:slug /blog/:slug/ 301
 /blog/* /blog/index.html 200
