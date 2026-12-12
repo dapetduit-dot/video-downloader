@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- HIGH SEO META TAGS -->
+    <title id="page-meta-title">Blog & Panduan Tutorial Downloader Media Sosial - donldr.my.id</title>
+    <meta name="description" id="page-meta-desc" content="Kumpulan artikel tutorial, panduan cara download video TikTok tanpa watermark, Instagram Reels, YouTube MP3, Suno AI, dan tips kreator konten di donldr.my.id.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" id="blog-canonical" href="https://donldr.my.id/blog/">
+    <meta property="og:type" content="website"><meta property="og:site_name" content="DONLDR Blog"><meta property="og:title" id="og-title" content="Blog & Panduan DONLDR"><meta property="og:description" id="og-description" content="Panduan downloader, edukasi digital, dan tips kreator dari DONLDR."><meta property="og:image" id="og-image" content=""><meta name="twitter:card" content="summary_large_image"><script id="blog-structured-data" type="application/ld+json">{}</script>
+
+    <!-- Favicon Portal Utama donldr.my.id -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fe2c55'/%3E%3Cstop offset='100%25' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2309090b'/%3E%3Cpath d='M32 16v22m0 0l-9-9m9 9l9-9M18 46h28' stroke='url(%23g)' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        brand: { pink: '#fe2c55', cyan: '#25f4ee', blue: '#2563eb', dark: '#0f172a' }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Supabase JavaScript client required for loading published articles -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Google AdSense Auto Ads -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7047639203505198" crossorigin="anonymous"></script>
+
+    <style>
+        .ad-container {
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 16px 16px;
+        }
+        .dark .ad-container {
+            background-image: radial-gradient(#334155 1px, transparent 1px);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 flex flex-col min-h-screen">
+
+    <!-- NAVBAR -->
+    <header class="sticky top-0 z-40 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="/" class="flex items-center gap-2.5 group">
+                <div class="w-9 h-9 rounded-xl bg-zinc-950 border border-zinc-800 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
+                        <defs>
+                            <linearGradient id="navGrad" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#fe2c55"/>
+                                <stop offset="100%" stop-color="#38bdf8"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14" stroke="url(#navGrad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <span class="font-extrabold text-lg sm:text-xl tracking-tight">donldr<span class="text-brand-pink">.my.id</span> <span class="text-xs font-bold px-2 py-0.5 rounded-md bg-blue-500/10 text-blue-600 dark:text-blue-400 ml-1">BLOG</span></span>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+                <a href="/" class="hover:text-brand-pink transition-colors">Downloader Utama</a>
+                <a href="/blog/" class="text-brand-pink font-bold">Semua Artikel</a>
+                <a href="/#caption-generator" class="hover:text-brand-pink transition-colors">Caption Generator</a>
+                <a href="https://tiktok.donldr.my.id" class="hover:text-brand-pink transition-colors">TikTok Khusus</a>
+            </nav>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <a href="/" class="px-3.5 py-2 rounded-xl bg-brand-pink text-white text-xs font-bold hover:opacity-90 transition flex items-center gap-1.5 shadow-sm">
+                    <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                    <span>Mulai Unduh</span>
+                </a>
+                <button id="theme-toggle" aria-label="Toggle Dark Mode" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+                    <i data-lucide="moon" class="w-5 h-5 dark:hidden"></i>
+                    <i data-lucide="sun" class="w-5 h-5 hidden dark:block text-amber-400"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-grow">
+        <!-- AD SLOT 1: TOP LEADERBOARD -->
+        <div class="max-w-5xl mx-auto px-4 pt-4">
+            <div class="text-[10px] uppercase tracking-widest text-slate-400 text-center mb-1">Advertisement</div>
+            <div class="ad-container min-h-[90px] w-full rounded-xl border border-dashed border-slate-300 dark:border-slate-700 flex items-center justify-center p-3 bg-white/50 dark:bg-slate-900/50" id="ad-render-top">
+                <span class="text-xs text-slate-400 font-medium">Google AdSense Responsive Leaderboard (728x90 / 320x100)</span>
+            </div>
+        </div>
+
+        <!-- VIEW 1: DAFTAR ARTIKEL BLOG -->
+        <section id="blog-list-view" class="py-10 sm:py-12 max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="text-center max-w-2xl mx-auto mb-8">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 text-xs font-extrabold uppercase tracking-wider mb-2">
+                    <i class="fa-solid fa-book-open"></i> Pusat Edukasi & Panduan
+                </span>
+                <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mb-3">Blog & Tutorial Downloader</h1>
+                <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base">
+                    Panduan lengkap cara menyimpan video HD tanpa watermark, konversi audio MP3, serta tips aman bagi kreator media sosial.
+                </p>
+            </div>
+
+            <!-- Search & Filter Bar -->
+            <div class="max-w-3xl mx-auto mb-10 flex flex-col sm:flex-row gap-3">
+                <div class="relative flex-grow">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" id="blog-search-input" placeholder="Cari tutorial (contoh: TikTok, Suno AI, MP3, iPhone)..." class="w-full pl-11 pr-4 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-brand-pink shadow-xs">
+                </div>
+                <select id="blog-category-filter" class="px-4 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-pink shadow-xs">
+                    <option value="all">Semua Kategori</option>
+                </select>
+            </div>
+
+            <!-- Grid Artikel -->
+            <div id="blog-articles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </section>
+
+        <!-- VIEW 2: HALAMAN BACA ARTIKEL LENGKAP (STANDALONE READER) -->
+        <article id="blog-reader-view" class="hidden py-8 sm:py-12 max-w-4xl mx-auto px-4 sm:px-6">
+            <div class="mb-6">
+                <button onclick="showBlogList()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 hover:border-brand-pink transition shadow-xs">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    <span>Kembali ke Daftar Artikel</span>
+                </button>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-10 shadow-xl">
+                <div class="flex flex-wrap items-center gap-3 mb-4">
+                    <span id="reader-category" class="px-3 py-1 rounded-lg bg-brand-pink/10 text-brand-pink text-xs font-extrabold">Tutorial</span>
+                    <span id="reader-readtime" class="text-xs text-slate-400">3 menit baca</span>
+                    <span class="text-xs text-slate-400">•</span>
+                    <span id="reader-date" class="text-xs text-slate-400">Desember 2026</span><span class="text-xs text-slate-400">•</span><span id="reader-author" class="text-xs text-slate-400">Redaksi DONLDR</span>
+                </div>
+
+                <h1 id="reader-title" class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white leading-tight mb-6">
+                    Judul Artikel Tutorial
+                </h1>
+
+                <!-- In-Article Top Ad -->
+                <div class="my-6">
+                    <div class="text-[10px] uppercase tracking-widest text-slate-400 text-center mb-1">Advertisement</div>
+                    <div class="ad-container min-h-[90px] w-full rounded-xl border border-dashed border-slate-300 dark:border-slate-700 flex items-center justify-center p-3 bg-slate-50 dark:bg-slate-800/40" id="ad-render-article-top">
+                        <span class="text-xs text-slate-400">Google AdSense In-Article Responsive Unit</span>
+                    </div>
+                </div>
+
+                <!-- Isi Artikel -->
+                <div id="reader-content" class="prose prose-slate dark:prose-invert max-w-none space-y-4 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+                </div>
+
+                <!-- Call To Action Box -->
+                <div class="mt-8 p-6 rounded-2xl bg-gradient-to-r from-slate-900 to-zinc-900 text-white flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div>
+                        <h3 class="font-extrabold text-base sm:text-lg">Siap Mencoba Panduan Ini?</h3>
+                        <p class="text-xs text-slate-300 mt-1">Gunakan pengunduh gratis 16 media sosial & Suno AI tanpa watermark langsung di halaman utama.</p>
+                    </div>
+                    <a id="reader-try-btn" href="/" class="px-5 py-3 rounded-xl bg-brand-pink hover:bg-rose-600 text-white text-xs sm:text-sm font-bold shrink-0 transition shadow-lg">
+                        Buka Downloader Sekarang &rarr;
+                    </a>
+                </div>
+            </div>
+
+            <div id="ad-render-article-bottom" class="my-7"></div><!-- Artikel Terkait -->
+            <div class="mt-12">
+                <h2 class="text-xl font-extrabold mb-5">Panduan & Artikel Lainnya</h2>
+                <div id="related-articles-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+            </div>
+        </article>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-8 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+            <div class="flex items-center gap-2">
+                <span class="font-bold text-slate-800 dark:text-slate-200">donldr.my.id</span>
+                <span>&copy; 2026. Blog & Pusat Panduan Downloader.</span>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-5">
+                <a href="/" class="hover:text-brand-pink transition font-semibold">Beranda Utama</a>
+                <a href="/blog/" class="hover:text-brand-pink transition font-semibold">Blog & Artikel</a>
+                <a href="https://tiktok.donldr.my.id" class="hover:text-brand-pink transition">TikTok Downloader</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+let blogDb=null,allArticles=[],activeAds=[];
+const BLOG_HOME='/blog/';
+document.addEventListener('DOMContentLoaded',async()=>{
+ if(window.lucide)lucide.createIcons();initTheme();setBlogLoading();
+ try{
+  const cr=await fetch('/api/config',{cache:'no-store'});if(!cr.ok)throw new Error('Konfigurasi layanan tidak tersedia.');
+  const cfg=await cr.json();if(!cfg.supabaseUrl||!cfg.supabasePublishableKey||!window.supabase)throw new Error('Koneksi database belum tersedia.');
+  blogDb=window.supabase.createClient(cfg.supabaseUrl,cfg.supabasePublishableKey);
+  const results=await Promise.all([blogDb.from('blog_posts').select('id,title,slug,excerpt,category,content_html,author_name,status,seo_title,seo_description,featured_image,published_at,updated_at,created_at').eq('status','published').order('published_at',{ascending:false,nullsFirst:false}).order('created_at',{ascending:false}),blogDb.from('ad_slots').select('slot_key,label,ad_client,ad_slot,format,responsive,enabled').eq('enabled',true)]);
+  if(results[0].error)throw results[0].error;
+  allArticles=results[0].data||[];activeAds=results[1].error?[]:(results[1].data||[]);
+  populateCategoryFilter();renderAdSlot('blog_top','ad-render-top');
+  const slug=getArticleSlugFromUrl();if(slug)openSingleArticle(slug,false);else renderArticlesList();
+  document.getElementById('blog-search-input')?.addEventListener('input',renderArticlesList);
+  document.getElementById('blog-category-filter')?.addEventListener('change',renderArticlesList);
+  window.addEventListener('popstate',handleBlogPopState);
+ }catch(e){console.error(e);document.getElementById('blog-articles-grid').innerHTML='<div class="col-span-full p-6 text-center text-rose-600">Artikel belum dapat dimuat. Silakan muat ulang.</div>';}
+});
+function setBlogLoading(){const g=document.getElementById('blog-articles-grid');if(g)g.innerHTML='<div class="col-span-full py-12 text-center text-slate-500">Memuat artikel DONLDR…</div>';}
+function initTheme(){const t=localStorage.getItem('theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark');document.getElementById('theme-toggle')?.addEventListener('click',()=>{document.documentElement.classList.toggle('dark');localStorage.setItem('theme',document.documentElement.classList.contains('dark')?'dark':'light');});}
+function getArticleSlugFromUrl(){const q=new URLSearchParams(location.search),s=q.get('article')||q.get('slug');if(s)return s;const p=location.pathname.split('/').filter(Boolean);return p.length>1&&p[0]==='blog'?decodeURIComponent(p[1]):'';}
+function populateCategoryFilter(){const s=document.getElementById('blog-category-filter');if(!s)return;s.querySelectorAll('option:not([value="all"])').forEach(o=>o.remove());[...new Set(allArticles.map(a=>a.category).filter(Boolean))].sort().forEach(cat=>{const o=document.createElement('option');o.value=cat;o.textContent=cat;s.appendChild(o);});}
+function formatDate(v){if(!v)return 'Artikel DONLDR';const d=new Date(v);return isNaN(d)?'Artikel DONLDR':d.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});}
+function estimateReadTime(h){const w=(String(h||'').replace(/<[^>]*>/g,' ').match(/[\\p{L}\\p{N}]+/gu)||[]).length;return Math.max(1,Math.ceil(w/200))+' menit baca';}
+function articleUrl(s){return BLOG_HOME+encodeURIComponent(s)+'/';}
+function renderArticlesList(){
+ const q=(document.getElementById('blog-search-input')?.value||'').toLowerCase().trim(),cat=document.getElementById('blog-category-filter')?.value||'all';
+ const rows=allArticles.filter(a=>(cat==='all'||a.category===cat)&&(!q||[a.title,a.excerpt,a.category].join(' ').toLowerCase().includes(q)));
+ const g=document.getElementById('blog-articles-grid');if(!rows.length){g.innerHTML='<div class="col-span-full text-center py-12 text-slate-400">Belum ada artikel yang cocok.</div>';return;}
+ g.innerHTML=rows.map(a=>{const img=a.featured_image?'<img src="'+escapeHtml(a.featured_image)+'" alt="'+escapeHtml(a.title)+'" loading="lazy" class="w-full h-44 object-cover rounded-xl mb-4">':'';const url=articleUrl(a.slug),date=formatDate(a.published_at||a.updated_at||a.created_at),slug=JSON.stringify(a.slug);return '<article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-xs hover:shadow-xl transition-all flex flex-col justify-between"><div>'+img+'<div class="flex items-center justify-between gap-2 mb-3"><span class="px-2.5 py-1 rounded-lg bg-pink-50 dark:bg-pink-950/50 text-brand-pink text-[11px] font-bold">'+escapeHtml(a.category||'Panduan')+'</span><span class="text-[11px] text-slate-400">'+estimateReadTime(a.content_html)+'</span></div><h2 class="font-bold text-lg text-slate-900 dark:text-white leading-snug mb-2.5"><a href="'+url+'" onclick="return openArticleLink(event,'+slug+')">'+escapeHtml(a.title)+'</a></h2><p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 line-clamp-3 leading-relaxed mb-5">'+escapeHtml(a.excerpt||'Baca panduan lengkap dari redaksi DONLDR.')+'</p></div><div class="pt-3.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between"><a href="'+url+'" onclick="return openArticleLink(event,'+slug+')" class="text-xs font-bold text-brand-pink hover:underline">Baca Selengkapnya →</a><span class="text-[11px] text-slate-400">'+date+'</span></div></article>';}).join('');if(window.lucide)lucide.createIcons();
+}
+function openArticleLink(e,s){e.preventDefault();openSingleArticle(s,true);return false;}
+function renderAdSlot(key,id){const t=document.getElementById(id);if(!t)return;const a=activeAds.find(x=>x.slot_key===key&&x.enabled&&x.ad_client&&x.ad_slot);if(!a){t.innerHTML='';t.classList.add('hidden');return;}t.classList.remove('hidden');t.innerHTML='<div class="text-[10px] uppercase tracking-widest text-slate-400 text-center mb-1">Advertisement</div><ins class="adsbygoogle" style="display:block;min-height:90px" data-ad-client="'+escapeHtml(a.ad_client)+'" data-ad-slot="'+escapeHtml(a.ad_slot)+'" data-ad-format="'+(a.format==='fluid'?'fluid':'auto')+'" data-full-width-responsive="'+(a.responsive===false?'false':'true')+'"></ins>';try{(window.adsbygoogle=window.adsbygoogle||[]).push({});}catch(e){console.warn(e);}}
+function renderInlineAd(key){const a=activeAds.find(x=>x.slot_key===key&&x.enabled&&x.ad_client&&x.ad_slot);if(!a)return '';return '<div class="my-7 text-center"><div class="text-[10px] uppercase tracking-widest text-slate-400 mb-1">Advertisement</div><ins class="adsbygoogle" style="display:block;min-height:90px" data-ad-client="'+escapeHtml(a.ad_client)+'" data-ad-slot="'+escapeHtml(a.ad_slot)+'" data-ad-format="'+(a.format==='fluid'?'fluid':'auto')+'" data-full-width-responsive="true"></ins></div>';}
+function activateInlineAds(root){root.querySelectorAll('ins.adsbygoogle').forEach(el=>{if(el.dataset.activated)return;el.dataset.activated='1';try{(window.adsbygoogle=window.adsbygoogle||[]).push({});}catch(e){console.warn(e);}});}
+function openSingleArticle(slug,push=true){
+ const a=allArticles.find(x=>x.slug===slug||x.id===slug);
+ if(!a){document.getElementById('blog-list-view').classList.add('hidden');document.getElementById('blog-reader-view').classList.remove('hidden');document.getElementById('reader-title').textContent='Artikel tidak ditemukan';document.getElementById('reader-content').innerHTML='<p>Artikel belum diterbitkan atau alamatnya berubah.</p><a class="text-brand-pink underline" href="/blog/">Kembali ke blog</a>';return;}
+ const title=a.seo_title||a.title,desc=a.seo_description||a.excerpt||'Panduan dan informasi dari DONLDR.';
+ document.title=title+' | Blog DONLDR';document.getElementById('page-meta-title').textContent=document.title;document.getElementById('page-meta-desc').content=desc;document.getElementById('blog-canonical').href='https://donldr.my.id'+articleUrl(a.slug);document.getElementById('og-title')?.setAttribute('content',title);document.getElementById('og-description')?.setAttribute('content',desc);if(a.featured_image)document.getElementById('og-image')?.setAttribute('content',a.featured_image);else document.getElementById('og-image')?.removeAttribute('content');document.getElementById('reader-author').textContent=a.author_name||'Redaksi DONLDR';const schema={ '@context':'https://schema.org','@type':'Article',headline:a.title,description:desc,datePublished:a.published_at||a.created_at,dateModified:a.updated_at||a.published_at||a.created_at,author:{'@type':'Organization',name:a.author_name||'Redaksi DONLDR'},publisher:{'@type':'Organization',name:'DONLDR',url:'https://donldr.my.id'},mainEntityOfPage:'https://donldr.my.id'+articleUrl(a.slug),image:a.featured_image?[a.featured_image]:undefined};document.getElementById('blog-structured-data').textContent=JSON.stringify(schema);
+ document.getElementById('reader-category').textContent=a.category||'Panduan';document.getElementById('reader-readtime').textContent=estimateReadTime(a.content_html);document.getElementById('reader-date').textContent=formatDate(a.published_at||a.updated_at||a.created_at);document.getElementById('reader-title').textContent=a.title;
+ const content=document.getElementById('reader-content');content.innerHTML=a.content_html||'<p>Konten artikel belum tersedia.</p>';
+ const mid=activeAds.some(x=>x.slot_key==='article_middle'&&x.enabled&&x.ad_slot);if(mid){const kids=[...content.children],pos=Math.max(1,Math.ceil(kids.length/2)),wrap=document.createElement('div');wrap.innerHTML=renderInlineAd('article_middle');content.insertBefore(wrap,content.children[pos]||null);}
+ document.getElementById('reader-try-btn').href='/';
+ document.getElementById('related-articles-grid').innerHTML=allArticles.filter(x=>x.id!==a.id).slice(0,4).map(x=>'<a href="'+articleUrl(x.slug)+'" onclick="return openArticleLink(event,'+JSON.stringify(x.slug)+')" class="block bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-brand-pink transition"><span class="text-[10px] font-bold uppercase text-brand-pink">'+escapeHtml(x.category||'Panduan')+'</span><h3 class="font-bold text-sm mt-1">'+escapeHtml(x.title)+'</h3></a>').join('');
+ document.getElementById('blog-list-view').classList.add('hidden');document.getElementById('blog-reader-view').classList.remove('hidden');renderAdSlot('article_top','ad-render-article-top');renderAdSlot('article_bottom','ad-render-article-bottom');activateInlineAds(content);
+ if(push)history.pushState({article:a.slug},'',articleUrl(a.slug));window.scrollTo({top:0,behavior:'smooth'});if(window.lucide)lucide.createIcons();
+}
+function showBlogList(push=true){document.getElementById('blog-reader-view').classList.add('hidden');document.getElementById('blog-list-view').classList.remove('hidden');document.title='Blog & Panduan Tutorial Downloader Media Sosial - donldr.my.id';document.getElementById('page-meta-title').textContent=document.title;document.getElementById('page-meta-desc').content='Kumpulan artikel tutorial, edukasi digital, dan panduan kreator dari DONLDR.';document.getElementById('blog-canonical').href='https://donldr.my.id/blog/';if(push)history.pushState({},'','/blog/');renderAdSlot('blog_top','ad-render-top');window.scrollTo({top:0,behavior:'smooth'});}
+function handleBlogPopState(){const s=getArticleSlugFromUrl();if(s)openSingleArticle(s,false);else showBlogList(false);}
+function escapeHtml(s){if(s===null||s===undefined)return '';return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
+    </script>
+</body>
+</html>
