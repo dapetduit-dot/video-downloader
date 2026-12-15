@@ -6,4 +6,4 @@
 - Static entry point: `/index.html`
 - Primary hostname: `donldr.my.id`
 
-The TikTok downloader remains a separate application at `tiktok.donldr.my.id`. Do not point this portal project at that hostname.
+The TikTok downloader remains a separate application at `tik.donldr.my.id`. Do not point this portal project at that hostname.
