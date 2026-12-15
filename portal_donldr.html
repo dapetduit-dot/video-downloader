@@ -168,7 +168,7 @@
                     </div>
 
                     <div class="p-5 border-t border-slate-200 dark:border-slate-800 space-y-2">
-                        <a href="https://tiktok.donldr.my.id/dash.html" target="_blank" class="w-full px-3.5 py-2 rounded-xl bg-pink-50 dark:bg-pink-950/40 text-brand-pink text-xs font-bold flex items-center justify-center gap-1.5 hover:opacity-90 transition">
+                        <a href="https://tik.donldr.my.id/dash.html" target="_blank" class="w-full px-3.5 py-2 rounded-xl bg-pink-50 dark:bg-pink-950/40 text-brand-pink text-xs font-bold flex items-center justify-center gap-1.5 hover:opacity-90 transition">
                             <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Admin TikTok Subdomain
                         </a>
                         <a href="index.html" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-sm font-semibold flex items-center justify-center gap-2 transition">
@@ -483,7 +483,7 @@ CREATE POLICY "Allow public read portal_logs" ON portal_logs FOR SELECT USING (t
         let platformChartInstance = null;
 
         const seedPortalLogs = [
-            { id: '1', input_url: 'https://vt.tiktok.com/ZSY12345/', platform: 'TikTok', target_subdomain: 'tiktok.donldr.my.id', device_type: 'Mobile', created_at: new Date(Date.now() - 3600000 * 1).toISOString() },
+            { id: '1', input_url: 'https://vt.tiktok.com/ZSY12345/', platform: 'TikTok', target_subdomain: 'tik.donldr.my.id', device_type: 'Mobile', created_at: new Date(Date.now() - 3600000 * 1).toISOString() },
             { id: '2', input_url: 'https://www.instagram.com/reel/C9x812/', platform: 'Instagram', target_subdomain: 'donldr.my.id', device_type: 'Mobile', created_at: new Date(Date.now() - 3600000 * 3).toISOString() },
             { id: '3', input_url: 'https://suno.com/song/8a7b6c5d-1234', platform: 'Suno AI', target_subdomain: 'donldr.my.id', device_type: 'Desktop', created_at: new Date(Date.now() - 3600000 * 6).toISOString() },
             { id: '4', input_url: 'https://youtu.be/dQw4w9WgXcQ', platform: 'YouTube', target_subdomain: 'donldr.my.id', device_type: 'Mobile', created_at: new Date(Date.now() - 3600000 * 14).toISOString() }
