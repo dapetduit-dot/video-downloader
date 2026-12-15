@@ -5,4 +5,4 @@ The public portal is deployed from the repository root to Cloudflare Pages proje
 Production branch: `main`
 Primary domain: `donldr.my.id`
 
-The TikTok downloader remains separate at `tiktok.donldr.my.id`.
+The TikTok downloader remains separate at `tik.donldr.my.id`.
