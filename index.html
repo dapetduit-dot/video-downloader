@@ -27,21 +27,21 @@
 
     <!-- Schema.org JSON-LD -->
     <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "donldr.my.id All-in-One Downloader",
-      "url": "https://donldr.my.id/",
-      "description": "Aplikasi web mandiri untuk mengunduh video dan audio dari 16 platform media sosial & Suno AI tanpa watermark.",
-      "applicationCategory": "MultimediaApplication",
-      "operatingSystem": "All",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "IDR"
-      },
-      }
-    </script>
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "donldr.my.id All-in-One Downloader",
+  "url": "https://donldr.my.id/",
+  "description": "Aplikasi web mandiri untuk mengunduh video dan audio dari 16 platform media sosial dan Suno AI.",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "IDR"
+  }
+}
+</script>
 
     <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -141,7 +141,7 @@
     <!-- MAIN CONTENT -->
     <main class="flex-grow">
         <!-- AD SLOT 1: TOP LEADERBOARD -->
-        <div id="ad-slot-top" class="max-w-5xl mx-auto px-4 pt-4">
+        <div id="ad-slot-top" class="hidden max-w-5xl mx-auto px-4 pt-4">
             <div class="text-[10px] uppercase tracking-widest text-slate-400 text-center mb-1">Advertisement</div>
             <div class="ad-container min-h-[90px] w-full rounded-xl border border-dashed border-slate-300 dark:border-slate-700 flex items-center justify-center p-3 bg-white/50 dark:bg-slate-900/50" id="ad-render-top">
                 <span class="text-xs text-slate-400 font-medium">Google AdSense Responsive Leaderboard (728x90 / 320x100)</span>
@@ -251,14 +251,6 @@
                         <p id="res-title" class="text-sm text-slate-600 dark:text-slate-300 line-clamp-2">
                             Konten media sosial kualitas Full HD 1080p siap diunduh gratis melalui donldr.my.id.
                         </p>
-
-                        <!-- HIGH-CTR IN-RESULT AD -->
-                        <div class="py-1">
-                            <div class="text-[10px] uppercase tracking-wider text-slate-400 mb-1">Sponsored Link</div>
-                            <div class="ad-container min-h-[75px] w-full rounded-xl border border-dashed border-slate-300 dark:border-slate-700 flex items-center justify-center p-2.5 bg-slate-50 dark:bg-slate-800/50">
-                                <span class="text-xs text-slate-400">Google AdSense High-CTR In-Result Display Unit</span>
-                            </div>
-                        </div>
 
                         <!-- Download Buttons -->
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
@@ -379,7 +371,7 @@
                 <!-- AD SLOT 2: MID-CONTENT MULTIPLEX -->
                 <div class="mt-12 max-w-4xl mx-auto">
                     <div class="text-[10px] uppercase tracking-widest text-slate-400 text-center mb-1">Sponsored Content</div>
-                    <div class="ad-container min-h-[120px] w-full rounded-xl border border-dashed border-slate-300 dark:border-slate-700 flex items-center justify-center p-4 bg-slate-50 dark:bg-slate-900" id="ad-render-middle">
+                    <div class="ad-container min-h-[120px] w-full rounded-xl border border-dashed border-slate-300 dark:border-slate-700 flex items-center justify-center p-4 bg-slate-50 dark:bg-slate-900" id="ad-render-middle" hidden>
                         <span class="text-xs text-slate-400">Google AdSense Multiplex / Display Responsive Unit</span>
                     </div>
                 </div>
@@ -424,9 +416,7 @@
                     <span>Diperbarui Desember 2026</span>
                 </div>
 
-                <div class="ad-container min-h-[90px] w-full rounded-xl border border-dashed border-slate-300 dark:border-slate-700 flex items-center justify-center p-3 bg-slate-50 dark:bg-slate-800/40">
-                    <span class="text-xs text-slate-400">Google AdSense In-Article Responsive Unit</span>
-                </div>
+                
 
                 <div id="art-modal-body" class="space-y-4 text-sm sm:text-base"></div>
             </div>
@@ -461,12 +451,7 @@
                     Platform: <strong id="modal-platform-label" class="text-brand-pink">TikTok</strong> • Format: <strong id="modal-format-label">MP4 HD</strong>
                 </div>
 
-                <div class="py-1">
-                    <div class="text-[10px] uppercase tracking-widest text-slate-400 mb-1">Advertisement</div>
-                    <div class="ad-container min-h-[250px] w-full rounded-xl border border-dashed border-slate-300 dark:border-slate-700 flex items-center justify-center p-3 bg-slate-50 dark:bg-slate-800/60">
-                        <span class="text-xs text-slate-400">Google AdSense Native / Medium Rectangle (300x250)</span>
-                    </div>
-                </div>
+                
 
                 <div class="pt-1">
                     <button id="confirm-download-btn" disabled class="w-full py-3.5 px-5 rounded-xl bg-emerald-600 disabled:bg-slate-300 dark:disabled:bg-slate-800 disabled:text-slate-500 hover:bg-emerald-500 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/20 transition">
@@ -479,7 +464,7 @@
     </div>
 
     <!-- STICKY ANCHOR AD -->
-    <div id="ad-anchor-wrapper" class="fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] transition-transform duration-300">
+    <div id="ad-anchor-wrapper" class="hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] transition-transform duration-300">
         <div class="max-w-4xl mx-auto px-3 py-1.5 relative flex items-center justify-center">
             <button onclick="dismissAnchorAd()" aria-label="Tutup Iklan Bawah" class="absolute -top-6 right-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-500 hover:text-slate-800 dark:hover:text-white rounded-t-lg px-2 py-0.5 text-[10px] font-bold shadow-sm flex items-center gap-1">
                 <span>Tutup</span>
@@ -770,21 +755,29 @@
         }
 
         function loadAdSenseConfig() {
+            const topSlot = document.getElementById('ad-slot-top');
+            const middleSlot = document.getElementById('ad-render-middle');
+            const anchorWrapper = document.getElementById('ad-anchor-wrapper');
+            const slots = [
+                [topSlot, document.getElementById('ad-render-top'), 'codeTop'],
+                [middleSlot, middleSlot, 'codeMiddle'],
+                [anchorWrapper, document.getElementById('ad-render-anchor'), 'codeAnchor']
+            ];
+            slots.forEach(([wrapper]) => wrapper?.classList.add('hidden'));
             const raw = localStorage.getItem(STORAGE_KEY_PORTAL_ADS);
             if (!raw) return;
             try {
                 const config = JSON.parse(raw);
-                const topSlot = document.getElementById('ad-slot-top');
-                const anchorWrapper = document.getElementById('ad-anchor-wrapper');
-                if (!config.enabled) {
-                    if (topSlot) topSlot.classList.add('hidden');
-                    if (anchorWrapper) anchorWrapper.classList.add('hidden');
-                    return;
-                }
-                if (config.codeTop?.trim()) document.getElementById('ad-render-top').innerHTML = config.codeTop;
-                if (config.codeMiddle?.trim()) document.getElementById('ad-render-middle').innerHTML = config.codeMiddle;
-                if (config.codeAnchor?.trim()) document.getElementById('ad-render-anchor').innerHTML = config.codeAnchor;
-            } catch (e) {}
+                if (!config.enabled) return;
+                slots.forEach(([wrapper, target, key]) => {
+                    const code = typeof config[key] === 'string' ? config[key].trim() : '';
+                    if (!wrapper || !target || !code) return;
+                    target.innerHTML = code;
+                    wrapper.classList.remove('hidden');
+                });
+            } catch (e) {
+                console.warn('Konfigurasi iklan tidak valid; slot iklan dinonaktifkan.');
+            }
         }
 
         async function logPortalActivity(url, platform, target) {
